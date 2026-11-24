@@ -27,9 +27,15 @@ class Neo4jSettings(BaseModel):
 class LLMSettings(BaseModel):
     """LLM provider settings."""
 
-    provider: str = Field(default="openai", description="LLM provider: openai or anthropic")
+    provider: str = Field(
+        default="local",
+        description="LLM provider: openai, anthropic, openai_compatible, or local",
+    )
     model: str = Field(default="gpt-4o", description="Model name for extraction")
     api_key: str = Field(default="", description="API key for the LLM provider")
+    base_url: str | None = Field(
+        default=None, description="Optional base URL for local vLLM/Ollama OpenAI API"
+    )
     temperature: float = Field(default=0.0, description="Sampling temperature")
     max_tokens: int = Field(default=4096, description="Max tokens per response")
 
@@ -85,10 +91,15 @@ def get_settings() -> Settings:
         password=os.getenv("NEO4J_PASSWORD", "aerograph_dev"),
         database=os.getenv("NEO4J_DATABASE", "neo4j"),
     )
+    openai_key = os.getenv("OPENAI_API_KEY", "")
+    anthropic_key = os.getenv("ANTHROPIC_API_KEY", "")
+    default_provider = "openai" if openai_key else ("anthropic" if anthropic_key else "local")
+
     llm = LLMSettings(
-        provider=os.getenv("LLM_PROVIDER", "openai"),
+        provider=os.getenv("LLM_PROVIDER", default_provider),
         model=os.getenv("LLM_MODEL", "gpt-4o"),
-        api_key=os.getenv("OPENAI_API_KEY", ""),
+        api_key=openai_key or anthropic_key,
+        base_url=os.getenv("LLM_BASE_URL") or None,
         temperature=float(os.getenv("LLM_TEMPERATURE", "0.0")),
         max_tokens=int(os.getenv("LLM_MAX_TOKENS", "4096")),
     )

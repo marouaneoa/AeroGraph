@@ -200,8 +200,8 @@
     rdfs:label "ENABLES direction constraint" ;
     rdfs:comment """
         Validates that the :enables relationship only links HFACS factors
-        from a higher level (organizational) to a lower level (unsafe acts),
-        preventing invalid causal directions.
+        from a higher level (organizational = 4) to a lower level (unsafe acts = 1),
+        preventing invalid reverse causal directions or self-loops.
     """ ;
 
     sh:property [
@@ -209,6 +209,69 @@
         sh:class :HFACSFactor ;
         sh:name "Enables Target" ;
         sh:message "ENABLES target must be an HFACSFactor." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Invalid causal direction: HFACS :enables must flow from a higher level (e.g., 4->3->2->1) to a strictly lower HFACS level." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "aero" ;
+                sh:namespace "http://aerograph.dev/ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this ?target ?srcLevel ?tgtLevel
+            WHERE {
+                $this aero:enables ?target .
+                $this aero:hfacs_level ?srcLevel .
+                ?target aero:hfacs_level ?tgtLevel .
+                FILTER (?srcLevel <= ?tgtLevel)
+            }
+        """ ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# FlightPhase & Causal Link Shapes
+# -----------------------------------------------------------------------------
+
+:FlightPhaseShape a sh:NodeShape ;
+    sh:targetClass :FlightPhase ;
+    rdfs:label "Flight Phase validation shape" ;
+
+    sh:property [
+        sh:path :adrep_phase ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "standing" "taxi" "takeoff" "initial_climb" "en_route"
+            "cruise" "descent" "approach" "landing" "maneuvering" "unknown"
+        ) ;
+        sh:name "ADREP Phase" ;
+        sh:message "FlightPhase must use a valid ICAO ADREP phase code." ;
+    ] .
+
+:ContributedToShape a sh:NodeShape ;
+    sh:targetClass :HFACSFactor ;
+    rdfs:label "CONTRIBUTED_TO relationship shape" ;
+
+    sh:property [
+        sh:path :contributed_to ;
+        sh:class :OccurrenceCategory ;
+        sh:name "Contributed To Occurrence" ;
+        sh:message "CONTRIBUTED_TO target must be a valid CICTT OccurrenceCategory." ;
+    ] .
+
+:PrecursorForShape a sh:NodeShape ;
+    sh:targetClass :IncidentReport ;
+    rdfs:label "PRECURSOR_FOR relationship shape" ;
+
+    sh:property [
+        sh:path :precursor_for ;
+        sh:class :OccurrenceCategory ;
+        sh:name "Precursor For Occurrence" ;
+        sh:message "PRECURSOR_FOR target must be a valid CICTT OccurrenceCategory." ;
     ] .
 
 # -----------------------------------------------------------------------------

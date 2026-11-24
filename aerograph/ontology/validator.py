@@ -1,37 +1,145 @@
-"""Ontology loading and SHACL validation for AeroGraph.
+"""Ontology loading and neuro-symbolic SHACL validation for AeroGraph.
 
 This module handles:
 1. Loading the OWL/Turtle ontology (aerograph.ttl)
 2. Loading SHACL shapes (shapes.shacl.ttl)
-3. Validating RDF data graphs against SHACL shapes before Neo4j ingestion
+3. Converting Pydantic domain models & ExtractionResults to RDF graphs
+4. Running pyshacl validation gates (including SHACL-SPARQL causal direction rules)
+5. Filtering & quarantining rejected triples before Neo4j ingestion
 """
 
 from __future__ import annotations
 
+import json
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pyshacl import validate as shacl_validate
 from rdflib import RDF, XSD, Graph, Literal, Namespace, URIRef
 
 from aerograph.config import get_settings
+from aerograph.models.domain import (
+    CausalTriple,
+    CICTTCode,
+    ExtractionResult,
+    FlightPhaseCode,
+    HFACSCategory,
+)
 from aerograph.utils.logging import get_logger
 
 if TYPE_CHECKING:
-    from aerograph.models.domain import HFACSFactor, Investigation
+    from aerograph.models.domain import (
+        Aircraft,
+        Claim,
+        EvidenceSpan,
+        FlightPhase,
+        HFACSFactor,
+        IncidentReport,
+        Investigation,
+        OccurrenceCategory,
+    )
 
 logger = get_logger(__name__)
 
 # AeroGraph namespace
 AERO = Namespace("http://aerograph.dev/ontology#")
+DATA = Namespace("http://aerograph.dev/data/")
+
+# Canonical HFACS tier lookup for neuro-symbolic rule checks
+HFACS_LEVEL_MAP: dict[str, int] = {
+    "ORG-RM": 4,
+    "ORG-OC": 4,
+    "ORG-OP": 4,
+    "SUP-IS": 3,
+    "SUP-PIO": 3,
+    "SUP-FTC": 3,
+    "SUP-SV": 3,
+    "PRE-AMS": 2,
+    "PRE-APS": 2,
+    "PRE-PML": 2,
+    "PRE-CRM": 2,
+    "PRE-PR": 2,
+    "PRE-PE": 2,
+    "PRE-TE": 2,
+    "ACT-SBE": 1,
+    "ACT-DE": 1,
+    "ACT-PE": 1,
+    "ACT-RV": 1,
+    "ACT-EV": 1,
+}
+
+
+@dataclass
+class SHACLViolation:
+    """Represents a single SHACL validation violation."""
+
+    focus_node: str
+    path: str
+    message: str
+    severity: str
+
+    def __repr__(self) -> str:
+        return f"SHACLViolation(node={self.focus_node}, path={self.path}, msg={self.message})"
+
+
+@dataclass
+class ValidationResult:
+    """Result of SHACL validation."""
+
+    conforms: bool
+    violations: list[SHACLViolation]
+    report_text: str
+
+    @property
+    def is_valid(self) -> bool:
+        return self.conforms
+
+    def __repr__(self) -> str:
+        status = "VALID" if self.conforms else f"INVALID ({len(self.violations)} violations)"
+        return f"ValidationResult({status})"
+
+
+@dataclass
+class RejectedTriple:
+    """A causal triple or entity rejected by the neuro-symbolic validation gate."""
+
+    triple: CausalTriple
+    reason: str
+    rule: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "subject_type": self.triple.subject_type,
+            "subject_id": self.triple.subject_id,
+            "predicate": self.triple.predicate,
+            "object_type": self.triple.object_type,
+            "object_id": self.triple.object_id,
+            "reason": self.reason,
+            "rule": self.rule,
+        }
+
+
+@dataclass
+class ExtractionValidationReport:
+    """Result of validating and filtering an ExtractionResult."""
+
+    validated_result: ExtractionResult
+    validation_result: ValidationResult
+    rejected_triples: list[RejectedTriple] = field(default_factory=list)
+    rejected_claims: list[str] = field(default_factory=list)
+
+    @property
+    def accepted_count(self) -> int:
+        return len(self.validated_result.causal_triples)
+
+    @property
+    def rejected_count(self) -> int:
+        return len(self.rejected_triples) + len(self.rejected_claims)
 
 
 class OntologyManager:
-    """Manages the AeroGraph OWL ontology and SHACL validation.
-
-    Loads ontology and shape files, provides methods to convert Pydantic
-    domain models into RDF and validate them against SHACL constraints.
-    """
+    """Manages the AeroGraph OWL ontology and SHACL validation."""
 
     def __init__(
         self,
@@ -69,19 +177,13 @@ class OntologyManager:
             logger.warning(f"SHACL shapes file not found: {self.shapes_path}")
 
     def validate_data_graph(self, data_graph: Graph) -> ValidationResult:
-        """Validate a data graph against SHACL shapes.
-
-        Args:
-            data_graph: RDF graph containing extracted data to validate.
-
-        Returns:
-            ValidationResult with conformance status, violations, and report.
-        """
+        """Validate an RDF data graph against SHACL shapes (including SHACL-SPARQL)."""
         conforms, results_graph, results_text = shacl_validate(
             data_graph,
             shacl_graph=self.shapes_graph,
             ont_graph=self.ontology_graph,
             inference="rdfs",
+            advanced=True,
             abort_on_first=False,
         )
 
@@ -99,14 +201,14 @@ class OntologyManager:
 
     def _extract_violations(self, results_graph: Graph) -> list[SHACLViolation]:
         """Extract structured violation information from SHACL results graph."""
-        violations = []
-        SH = Namespace("http://www.w3.org/ns/shacl#")
+        violations: list[SHACLViolation] = []
+        sh = Namespace("http://www.w3.org/ns/shacl#")
 
-        for result in results_graph.subjects(RDF.type, SH.ValidationResult):
-            focus_node = str(results_graph.value(result, SH.focusNode) or "unknown")
-            path = str(results_graph.value(result, SH.resultPath) or "unknown")
-            message = str(results_graph.value(result, SH.resultMessage) or "No message")
-            severity = str(results_graph.value(result, SH.resultSeverity) or "Violation")
+        for result in results_graph.subjects(RDF.type, sh.ValidationResult):
+            focus_node = str(results_graph.value(result, sh.focusNode) or "unknown")
+            path = str(results_graph.value(result, sh.resultPath) or "unknown")
+            message = str(results_graph.value(result, sh.resultMessage) or "No message")
+            severity = str(results_graph.value(result, sh.resultSeverity) or "Violation")
 
             violations.append(
                 SHACLViolation(
@@ -119,99 +221,319 @@ class OntologyManager:
 
         return violations
 
-    def investigation_to_rdf(self, investigation: Investigation) -> Graph:
-        """Convert an Investigation Pydantic model to an RDF data graph.
+    def validate_extraction_result(
+        self,
+        result: ExtractionResult,
+        source_text: str | None = None,
+        rejection_log_path: Path | None = None,
+    ) -> ExtractionValidationReport:
+        """Neuro-symbolic validation gate for ExtractionResult before graph ingestion.
 
-        Args:
-            investigation: Investigation domain model.
-
-        Returns:
-            RDF graph containing the investigation as triples.
+        1. Checks individual causal triples against ontology & causal direction rules
+        2. Checks that claims are grounded by verbatim EvidenceSpans
+        3. Converts the filtered ExtractionResult to RDF and runs full pyshacl validation
+        4. Logs any rejected triples to `rejection_log_path` if provided
         """
+        valid_cictt = {c.value for c in CICTTCode}
+        valid_hfacs = {h.value for h in HFACSCategory}
+        valid_phases = {p.value for p in FlightPhaseCode}
+
+        accepted_triples: list[CausalTriple] = []
+        rejected_triples: list[RejectedTriple] = []
+        rejected_claims: list[str] = []
+
+        for triple in result.causal_triples:
+            rejection = self._check_triple_rules(triple, valid_cictt, valid_hfacs, valid_phases)
+            if rejection is not None:
+                rejected_triples.append(rejection)
+            else:
+                accepted_triples.append(triple)
+
+        # Grounding check for claims & evidence spans
+        valid_spans = []
+        for span in result.evidence_spans:
+            if len(span.verbatim_quote.strip()) < 5:
+                continue
+            if source_text and not self._quote_in_source(span.verbatim_quote, source_text):
+                logger.warning(
+                    f"Dropping ungrounded EvidenceSpan for {result.source_id}: "
+                    f"{span.verbatim_quote[:50]!r}"
+                )
+                continue
+            valid_spans.append(span)
+
+        accepted_claims = []
+        for claim in result.claims:
+            if len(claim.statement.strip()) < 10:
+                rejected_claims.append(f"Claim too short: {claim.statement!r}")
+                continue
+            if not valid_spans:
+                rejected_claims.append(
+                    f"Claim lacks supporting verbatim EvidenceSpan: {claim.statement[:60]!r}"
+                )
+                continue
+            accepted_claims.append(claim)
+
+        sanitized = result.model_copy(
+            update={
+                "causal_triples": accepted_triples,
+                "evidence_spans": valid_spans,
+                "claims": accepted_claims,
+            }
+        )
+
+        # Run full SHACL validation over RDF graph of sanitized extraction
+        rdf_graph = self.extraction_result_to_rdf(sanitized)
+        shacl_result = self.validate_data_graph(rdf_graph)
+
+        if rejected_triples or rejected_claims:
+            logger.warning(
+                f"Quarantined {len(rejected_triples)} triple(s) and "
+                f"{len(rejected_claims)} claim(s) for {result.source_id}"
+            )
+            if rejection_log_path is not None:
+                self._append_rejection_log(
+                    rejection_log_path, result.source_id, rejected_triples, rejected_claims
+                )
+
+        return ExtractionValidationReport(
+            validated_result=sanitized,
+            validation_result=shacl_result,
+            rejected_triples=rejected_triples,
+            rejected_claims=rejected_claims,
+        )
+
+    @staticmethod
+    def _check_triple_rules(
+        triple: CausalTriple,
+        valid_cictt: set[str],
+        valid_hfacs: set[str],
+        valid_phases: set[str],
+    ) -> RejectedTriple | None:
+        """Apply symbolic ontology checks to a single triple."""
+        pred = triple.predicate.upper()
+
+        if pred == "ENABLES":
+            if triple.subject_id not in valid_hfacs:
+                return RejectedTriple(
+                    triple,
+                    f"Unknown source HFACS code: {triple.subject_id}",
+                    "UnknownHFACSCode",
+                )
+            if triple.object_id not in valid_hfacs:
+                return RejectedTriple(
+                    triple,
+                    f"Unknown target HFACS code: {triple.object_id}",
+                    "UnknownHFACSCode",
+                )
+            src_lvl = HFACS_LEVEL_MAP[triple.subject_id]
+            tgt_lvl = HFACS_LEVEL_MAP[triple.object_id]
+            if src_lvl <= tgt_lvl:
+                return RejectedTriple(
+                    triple,
+                    (
+                        f"Invalid causal direction {triple.subject_id} (L{src_lvl}) "
+                        f"-> {triple.object_id} (L{tgt_lvl}): must flow from higher to lower tier."
+                    ),
+                    "EnablesDirectionConstraint",
+                )
+
+        elif pred == "CONTRIBUTED_TO":
+            if triple.subject_id not in valid_hfacs:
+                return RejectedTriple(
+                    triple,
+                    f"Unknown HFACS code: {triple.subject_id}",
+                    "UnknownHFACSCode",
+                )
+            if triple.object_id not in valid_cictt:
+                return RejectedTriple(
+                    triple,
+                    f"Untyped CICTT occurrence code: {triple.object_id}",
+                    "UnknownCICTTCode",
+                )
+
+        elif pred in ("CLASSIFIED_AS", "PRECURSOR_FOR"):
+            if triple.object_id not in valid_cictt:
+                return RejectedTriple(
+                    triple,
+                    f"Untyped CICTT occurrence code: {triple.object_id}",
+                    "UnknownCICTTCode",
+                )
+
+        elif pred == "OCCURRED_IN_PHASE" and triple.object_id not in valid_phases:
+            return RejectedTriple(
+                triple,
+                f"Invalid ADREP flight phase: {triple.object_id}",
+                "UnknownFlightPhase",
+            )
+
+        return None
+
+    @staticmethod
+    def _quote_in_source(quote: str, source_text: str) -> bool:
+        """Verify that a quote appears in source_text (whitespace-normalized)."""
+        norm_quote = " ".join(quote.lower().split())
+        norm_src = " ".join(source_text.lower().split())
+        return norm_quote in norm_src
+
+    @staticmethod
+    def _append_rejection_log(
+        log_path: Path,
+        source_id: str,
+        rejected_triples: list[RejectedTriple],
+        rejected_claims: list[str],
+    ) -> None:
+        """Write rejected triples and claims to a JSONL audit log."""
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(log_path, "a", encoding="utf-8") as f:
+            for rej in rejected_triples:
+                entry = {"source_id": source_id, "type": "triple", **rej.to_dict()}
+                f.write(json.dumps(entry) + "\n")
+            for claim_err in rejected_claims:
+                entry = {"source_id": source_id, "type": "claim", "reason": claim_err}
+                f.write(json.dumps(entry) + "\n")
+
+    def extraction_result_to_rdf(self, result: ExtractionResult) -> Graph:
+        """Convert a full ExtractionResult into an RDF graph for SHACL validation."""
         g = Graph()
         g.bind("aero", AERO)
+        g.bind("data", DATA)
 
-        node = URIRef(f"http://aerograph.dev/data/investigation/{investigation.ntsb_id}")
-        g.add((node, RDF.type, AERO.Investigation))
-        g.add((node, AERO.ntsb_id, Literal(investigation.ntsb_id, datatype=XSD.string)))
-        g.add((node, AERO.event_date, Literal(str(investigation.event_date), datatype=XSD.date)))
-        g.add((node, AERO.location, Literal(investigation.location, datatype=XSD.string)))
-        g.add((node, AERO.severity, Literal(investigation.severity.value, datatype=XSD.string)))
+        for inv in result.investigations:
+            self._add_investigation(g, inv)
+            inv_uri = URIRef(f"http://aerograph.dev/data/investigation/{inv.ntsb_id}")
+            for ac in result.aircraft:
+                ac_uri = self._add_aircraft(g, ac)
+                g.add((inv_uri, AERO.involved_aircraft, ac_uri))
+            for occ in result.occurrence_categories:
+                occ_uri = self._add_occurrence(g, occ)
+                g.add((inv_uri, AERO.classified_as, occ_uri))
+            for fp in result.flight_phases:
+                fp_uri = self._add_flight_phase(g, fp)
+                g.add((inv_uri, AERO.occurred_in_phase, fp_uri))
 
-        if investigation.probable_cause_text:
-            g.add(
-                (
-                    node,
-                    AERO.probable_cause_text,
-                    Literal(investigation.probable_cause_text, datatype=XSD.string),
-                )
-            )
-        if investigation.report_url:
-            g.add(
-                (
-                    node,
-                    AERO.report_url,
-                    Literal(investigation.report_url, datatype=XSD.anyURI),
-                )
-            )
+        for rep in result.incident_reports:
+            rep_uri = self._add_incident_report(g, rep)
+            for occ in result.occurrence_categories:
+                occ_uri = self._add_occurrence(g, occ)
+                g.add((rep_uri, AERO.precursor_for, occ_uri))
 
+        for factor in result.hfacs_factors:
+            self._add_hfacs_factor(g, factor)
+
+        for occ in result.occurrence_categories:
+            self._add_occurrence(g, occ)
+
+        span_uris: list[URIRef] = []
+        for idx, span in enumerate(result.evidence_spans):
+            span_uris.append(self._add_evidence_span(g, span, idx))
+
+        for idx, claim in enumerate(result.claims):
+            claim_uri = self._add_claim(g, claim, result.source_id, idx)
+            if span_uris:
+                g.add((claim_uri, AERO.supported_by, span_uris[min(idx, len(span_uris) - 1)]))
+
+        for triple in result.causal_triples:
+            pred = triple.predicate.upper()
+            if pred == "ENABLES":
+                src = URIRef(f"http://aerograph.dev/data/hfacs/{triple.subject_id}")
+                tgt = URIRef(f"http://aerograph.dev/data/hfacs/{triple.object_id}")
+                g.add((src, AERO.enables, tgt))
+            elif pred == "CONTRIBUTED_TO":
+                src = URIRef(f"http://aerograph.dev/data/hfacs/{triple.subject_id}")
+                tgt = URIRef(f"http://aerograph.dev/data/cictt/{triple.object_id}")
+                g.add((src, AERO.contributed_to, tgt))
+
+        return g
+
+    def investigation_to_rdf(self, investigation: Investigation) -> Graph:
+        """Convert an Investigation Pydantic model to an RDF data graph."""
+        g = Graph()
+        g.bind("aero", AERO)
+        self._add_investigation(g, investigation)
         return g
 
     def hfacs_factor_to_rdf(self, factor: HFACSFactor) -> Graph:
         """Convert an HFACSFactor Pydantic model to an RDF data graph."""
         g = Graph()
         g.bind("aero", AERO)
+        self._add_hfacs_factor(g, factor)
+        return g
 
+    @staticmethod
+    def _add_investigation(g: Graph, inv: Investigation) -> URIRef:
+        node = URIRef(f"http://aerograph.dev/data/investigation/{inv.ntsb_id}")
+        g.add((node, RDF.type, AERO.Investigation))
+        g.add((node, AERO.ntsb_id, Literal(inv.ntsb_id)))
+        g.add((node, AERO.event_date, Literal(str(inv.event_date), datatype=XSD.date)))
+        g.add((node, AERO.location, Literal(inv.location)))
+        g.add((node, AERO.severity, Literal(inv.severity.value)))
+        if inv.probable_cause_text:
+            g.add((node, AERO.probable_cause_text, Literal(inv.probable_cause_text)))
+        if inv.report_url:
+            g.add((node, AERO.report_url, Literal(inv.report_url, datatype=XSD.anyURI)))
+        return node
+
+    @staticmethod
+    def _add_incident_report(g: Graph, rep: IncidentReport) -> URIRef:
+        node = URIRef(f"http://aerograph.dev/data/incident/{rep.asrs_acn}")
+        g.add((node, RDF.type, AERO.IncidentReport))
+        g.add((node, AERO.asrs_acn, Literal(rep.asrs_acn)))
+        g.add((node, AERO.synopsis, Literal(rep.synopsis)))
+        if rep.narrative:
+            g.add((node, AERO.narrative, Literal(rep.narrative)))
+        if rep.primary_problem:
+            g.add((node, AERO.primary_problem, Literal(rep.primary_problem)))
+        return node
+
+    @staticmethod
+    def _add_aircraft(g: Graph, ac: Aircraft) -> URIRef:
+        key = f"{ac.make}_{ac.model}_{ac.registration or 'unknown'}".replace(" ", "_")
+        node = URIRef(f"http://aerograph.dev/data/aircraft/{key}")
+        g.add((node, RDF.type, AERO.Aircraft))
+        g.add((node, AERO.make, Literal(ac.make)))
+        g.add((node, AERO.model, Literal(ac.model)))
+        g.add((node, AERO.category, Literal(ac.category.value)))
+        g.add((node, AERO.propulsion_type, Literal(ac.propulsion_type.value)))
+        return node
+
+    @staticmethod
+    def _add_flight_phase(g: Graph, fp: FlightPhase) -> URIRef:
+        node = URIRef(f"http://aerograph.dev/data/phase/{fp.adrep_phase.value}")
+        g.add((node, RDF.type, AERO.FlightPhase))
+        g.add((node, AERO.adrep_phase, Literal(fp.adrep_phase.value)))
+        return node
+
+    @staticmethod
+    def _add_occurrence(g: Graph, occ: OccurrenceCategory) -> URIRef:
+        node = URIRef(f"http://aerograph.dev/data/cictt/{occ.cictt_code.value}")
+        g.add((node, RDF.type, AERO.OccurrenceCategory))
+        g.add((node, AERO.cictt_code, Literal(occ.cictt_code.value)))
+        return node
+
+    @staticmethod
+    def _add_hfacs_factor(g: Graph, factor: HFACSFactor) -> URIRef:
         node = URIRef(f"http://aerograph.dev/data/hfacs/{factor.code.value}")
         g.add((node, RDF.type, AERO.HFACSFactor))
         g.add((node, AERO.hfacs_level, Literal(factor.level.value, datatype=XSD.integer)))
-        g.add((node, AERO.hfacs_code, Literal(factor.code.value, datatype=XSD.string)))
-        g.add((node, AERO.label, Literal(factor.label, datatype=XSD.string)))
+        g.add((node, AERO.hfacs_code, Literal(factor.code.value)))
+        g.add((node, AERO.label, Literal(factor.label)))
+        return node
 
-        return g
+    @staticmethod
+    def _add_evidence_span(g: Graph, span: EvidenceSpan, idx: int) -> URIRef:
+        node = URIRef(f"http://aerograph.dev/data/evidence/{span.source_doc_id}_{idx}")
+        g.add((node, RDF.type, AERO.EvidenceSpan))
+        g.add((node, AERO.source_doc_id, Literal(span.source_doc_id)))
+        g.add((node, AERO.verbatim_quote, Literal(span.verbatim_quote)))
+        if span.section:
+            g.add((node, AERO.section, Literal(span.section)))
+        return node
 
-
-# =============================================================================
-# Data classes for validation results
-# =============================================================================
-
-
-class SHACLViolation:
-    """Represents a single SHACL validation violation."""
-
-    def __init__(
-        self,
-        focus_node: str,
-        path: str,
-        message: str,
-        severity: str,
-    ) -> None:
-        self.focus_node = focus_node
-        self.path = path
-        self.message = message
-        self.severity = severity
-
-    def __repr__(self) -> str:
-        return f"SHACLViolation(node={self.focus_node}, path={self.path}, msg={self.message})"
-
-
-class ValidationResult:
-    """Result of SHACL validation."""
-
-    def __init__(
-        self,
-        conforms: bool,
-        violations: list[SHACLViolation],
-        report_text: str,
-    ) -> None:
-        self.conforms = conforms
-        self.violations = violations
-        self.report_text = report_text
-
-    @property
-    def is_valid(self) -> bool:
-        return self.conforms
-
-    def __repr__(self) -> str:
-        status = "VALID" if self.conforms else f"INVALID ({len(self.violations)} violations)"
-        return f"ValidationResult({status})"
+    @staticmethod
+    def _add_claim(g: Graph, claim: Claim, source_id: str, idx: int) -> URIRef:
+        node = URIRef(f"http://aerograph.dev/data/claim/{source_id}_{idx}")
+        g.add((node, RDF.type, AERO.Claim))
+        g.add((node, AERO.statement, Literal(claim.statement)))
+        g.add((node, AERO.claim_status, Literal(claim.status.value)))
+        return node
