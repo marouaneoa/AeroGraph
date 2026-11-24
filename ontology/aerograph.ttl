@@ -1,0 +1,408 @@
+@prefix : <http://aerograph.dev/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# =============================================================================
+# Ontology Header
+# =============================================================================
+
+<http://aerograph.dev/ontology> a owl:Ontology ;
+    dcterms:title "AeroGraph Aviation Safety Ontology" ;
+    dcterms:description """
+        An OWL ontology for aviation safety knowledge graphs, grounding
+        extracted knowledge in CAST/ICAO CICTT occurrence categories and
+        the HFACS human factors analysis framework.
+    """ ;
+    dcterms:creator "AeroGraph Project" ;
+    dcterms:license <https://opensource.org/licenses/MIT> ;
+    owl:versionInfo "0.1.0" .
+
+# =============================================================================
+# Core Classes
+# =============================================================================
+
+:Investigation a owl:Class ;
+    rdfs:label "Investigation" ;
+    rdfs:comment "An NTSB accident or incident investigation record." ;
+    skos:definition "A formal investigation into an aviation accident or incident conducted by the NTSB." .
+
+:IncidentReport a owl:Class ;
+    rdfs:label "Incident Report" ;
+    rdfs:comment "A voluntary near-miss or incident report from NASA ASRS." ;
+    skos:definition "A de-identified, voluntary report submitted to the Aviation Safety Reporting System." .
+
+:Aircraft a owl:Class ;
+    rdfs:label "Aircraft" ;
+    rdfs:comment "An aircraft involved in an investigation or incident." .
+
+:FlightPhase a owl:Class ;
+    rdfs:label "Flight Phase" ;
+    rdfs:comment "An ICAO ADREP standardized phase of flight." ;
+    skos:definition "A specific segment of a flight operation as defined by the ADREP taxonomy." .
+
+:OccurrenceCategory a owl:Class ;
+    rdfs:label "Occurrence Category" ;
+    rdfs:comment "A CICTT standardized occurrence category code." ;
+    skos:definition "A category from the CAST/ICAO Common Taxonomy Team for classifying aviation occurrences." .
+
+:HFACSFactor a owl:Class ;
+    rdfs:label "HFACS Factor" ;
+    rdfs:comment "A human factor from the Human Factors Analysis and Classification System." ;
+    skos:definition "A factor in the HFACS framework based on Reason's Swiss Cheese model." .
+
+:Claim a owl:Class ;
+    rdfs:label "Claim" ;
+    rdfs:comment "An extracted causal claim with temporal validity." ;
+    skos:definition "A statement about causation extracted from investigation reports, with tracking of preliminary vs. final findings." .
+
+:EvidenceSpan a owl:Class ;
+    rdfs:label "Evidence Span" ;
+    rdfs:comment "A verbatim quote from a source document." ;
+    skos:definition "An exact text span from a source document that provides evidence for a claim." .
+
+# =============================================================================
+# Data Properties
+# =============================================================================
+
+# Investigation properties
+:ntsb_id a owl:DatatypeProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range xsd:string ;
+    rdfs:label "NTSB ID" .
+
+:event_date a owl:DatatypeProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range xsd:date ;
+    rdfs:label "Event Date" .
+
+:location a owl:DatatypeProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range xsd:string ;
+    rdfs:label "Location" .
+
+:severity a owl:DatatypeProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range xsd:string ;
+    rdfs:label "Severity" .
+
+:probable_cause_text a owl:DatatypeProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range xsd:string ;
+    rdfs:label "Probable Cause Text" .
+
+:report_url a owl:DatatypeProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "Report URL" .
+
+# IncidentReport properties
+:asrs_acn a owl:DatatypeProperty ;
+    rdfs:domain :IncidentReport ;
+    rdfs:range xsd:string ;
+    rdfs:label "ASRS Accession Number" .
+
+:synopsis a owl:DatatypeProperty ;
+    rdfs:domain :IncidentReport ;
+    rdfs:range xsd:string ;
+    rdfs:label "Synopsis" .
+
+:narrative a owl:DatatypeProperty ;
+    rdfs:domain :IncidentReport ;
+    rdfs:range xsd:string ;
+    rdfs:label "Narrative" .
+
+:primary_problem a owl:DatatypeProperty ;
+    rdfs:domain :IncidentReport ;
+    rdfs:range xsd:string ;
+    rdfs:label "Primary Problem" .
+
+# Aircraft properties
+:make a owl:DatatypeProperty ;
+    rdfs:domain :Aircraft ;
+    rdfs:range xsd:string ;
+    rdfs:label "Make" .
+
+:model a owl:DatatypeProperty ;
+    rdfs:domain :Aircraft ;
+    rdfs:range xsd:string ;
+    rdfs:label "Model" .
+
+:category a owl:DatatypeProperty ;
+    rdfs:domain :Aircraft ;
+    rdfs:range xsd:string ;
+    rdfs:label "Category" .
+
+:propulsion_type a owl:DatatypeProperty ;
+    rdfs:domain :Aircraft ;
+    rdfs:range xsd:string ;
+    rdfs:label "Propulsion Type" .
+
+# FlightPhase properties
+:adrep_phase a owl:DatatypeProperty ;
+    rdfs:domain :FlightPhase ;
+    rdfs:range xsd:string ;
+    rdfs:label "ADREP Phase Code" .
+
+# OccurrenceCategory properties
+:cictt_code a owl:DatatypeProperty ;
+    rdfs:domain :OccurrenceCategory ;
+    rdfs:range xsd:string ;
+    rdfs:label "CICTT Code" .
+
+# HFACSFactor properties
+:hfacs_level a owl:DatatypeProperty ;
+    rdfs:domain :HFACSFactor ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HFACS Level" .
+
+:hfacs_code a owl:DatatypeProperty ;
+    rdfs:domain :HFACSFactor ;
+    rdfs:range xsd:string ;
+    rdfs:label "HFACS Code" .
+
+:label a owl:DatatypeProperty ;
+    rdfs:domain :HFACSFactor ;
+    rdfs:range xsd:string ;
+    rdfs:label "Label" .
+
+# Claim properties
+:statement a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:string ;
+    rdfs:label "Claim Statement" .
+
+:valid_from a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:date ;
+    rdfs:label "Valid From" .
+
+:valid_to a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:date ;
+    rdfs:label "Valid To" .
+
+:claim_status a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:string ;
+    rdfs:label "Claim Status" .
+
+# EvidenceSpan properties
+:source_doc_id a owl:DatatypeProperty ;
+    rdfs:domain :EvidenceSpan ;
+    rdfs:range xsd:string ;
+    rdfs:label "Source Document ID" .
+
+:section a owl:DatatypeProperty ;
+    rdfs:domain :EvidenceSpan ;
+    rdfs:range xsd:string ;
+    rdfs:label "Section" .
+
+:verbatim_quote a owl:DatatypeProperty ;
+    rdfs:domain :EvidenceSpan ;
+    rdfs:range xsd:string ;
+    rdfs:label "Verbatim Quote" .
+
+# =============================================================================
+# Object Properties (Relationships)
+# =============================================================================
+
+:involved_aircraft a owl:ObjectProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range :Aircraft ;
+    rdfs:label "Involved Aircraft" ;
+    rdfs:comment "Links an investigation to the aircraft involved." .
+
+:occurred_in_phase a owl:ObjectProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range :FlightPhase ;
+    rdfs:label "Occurred In Phase" ;
+    rdfs:comment "Links an investigation to the flight phase during which it occurred." .
+
+:classified_as a owl:ObjectProperty ;
+    rdfs:domain :Investigation ;
+    rdfs:range :OccurrenceCategory ;
+    rdfs:label "Classified As" ;
+    rdfs:comment "Links an investigation to its CICTT occurrence category." .
+
+:enables a owl:ObjectProperty ;
+    rdfs:domain :HFACSFactor ;
+    rdfs:range :HFACSFactor ;
+    rdfs:label "Enables" ;
+    rdfs:comment "Causal chain link between HFACS factors across tiers." .
+
+:contributed_to a owl:ObjectProperty ;
+    rdfs:domain :HFACSFactor ;
+    rdfs:range :OccurrenceCategory ;
+    rdfs:label "Contributed To" ;
+    rdfs:comment "Links an HFACS factor to the occurrence category it contributed to." .
+
+:precursor_for a owl:ObjectProperty ;
+    rdfs:domain :IncidentReport ;
+    rdfs:range :OccurrenceCategory ;
+    rdfs:label "Precursor For" ;
+    rdfs:comment "Cross-dataset link: ASRS near-miss as precursor for NTSB occurrence type." .
+
+:supported_by a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :EvidenceSpan ;
+    rdfs:label "Supported By" ;
+    rdfs:comment "Links a claim to the evidence span that supports it." .
+
+:superseded_by a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :Claim ;
+    rdfs:label "Superseded By" ;
+    rdfs:comment "Tracks preliminary vs. final docket revisions." .
+
+# =============================================================================
+# CICTT Occurrence Category Individuals
+# =============================================================================
+
+:CICTT_ARC a :OccurrenceCategory ; :cictt_code "ARC" ;
+    rdfs:label "Abnormal Runway Contact" .
+:CICTT_BIRD a :OccurrenceCategory ; :cictt_code "BIRD" ;
+    rdfs:label "Birdstrike / Wildlife" .
+:CICTT_CFIT a :OccurrenceCategory ; :cictt_code "CFIT" ;
+    rdfs:label "Controlled Flight Into Terrain" .
+:CICTT_CTOL a :OccurrenceCategory ; :cictt_code "CTOL" ;
+    rdfs:label "Collision with Obstacle During Takeoff/Landing" .
+:CICTT_EVAC a :OccurrenceCategory ; :cictt_code "EVAC" ;
+    rdfs:label "Evacuation" .
+:CICTT_F_NI a :OccurrenceCategory ; :cictt_code "F-NI" ;
+    rdfs:label "Fire/Smoke (Non-Impact)" .
+:CICTT_F_POST a :OccurrenceCategory ; :cictt_code "F-POST" ;
+    rdfs:label "Fire/Smoke (Post-Impact)" .
+:CICTT_GCOL a :OccurrenceCategory ; :cictt_code "GCOL" ;
+    rdfs:label "Ground Collision" .
+:CICTT_ICE a :OccurrenceCategory ; :cictt_code "ICE" ;
+    rdfs:label "Icing" .
+:CICTT_LOC_G a :OccurrenceCategory ; :cictt_code "LOC-G" ;
+    rdfs:label "Loss of Control - Ground" .
+:CICTT_LOC_I a :OccurrenceCategory ; :cictt_code "LOC-I" ;
+    rdfs:label "Loss of Control - Inflight" .
+:CICTT_LALT a :OccurrenceCategory ; :cictt_code "LALT" ;
+    rdfs:label "Low Altitude Operations" .
+:CICTT_MED a :OccurrenceCategory ; :cictt_code "MED" ;
+    rdfs:label "Medical" .
+:CICTT_NAV a :OccurrenceCategory ; :cictt_code "NAV" ;
+    rdfs:label "Navigation Errors" .
+:CICTT_OTHR a :OccurrenceCategory ; :cictt_code "OTHR" ;
+    rdfs:label "Other" .
+:CICTT_RE a :OccurrenceCategory ; :cictt_code "RE" ;
+    rdfs:label "Runway Excursion" .
+:CICTT_RI a :OccurrenceCategory ; :cictt_code "RI" ;
+    rdfs:label "Runway Incursion" .
+:CICTT_SEC a :OccurrenceCategory ; :cictt_code "SEC" ;
+    rdfs:label "Security Related" .
+:CICTT_SCF_NP a :OccurrenceCategory ; :cictt_code "SCF-NP" ;
+    rdfs:label "System/Component Failure (Non-Powerplant)" .
+:CICTT_SCF_PP a :OccurrenceCategory ; :cictt_code "SCF-PP" ;
+    rdfs:label "System/Component Failure (Powerplant)" .
+:CICTT_TURB a :OccurrenceCategory ; :cictt_code "TURB" ;
+    rdfs:label "Turbulence Encounter" .
+:CICTT_USOS a :OccurrenceCategory ; :cictt_code "USOS" ;
+    rdfs:label "Undershoot / Overshoot" .
+:CICTT_UIMC a :OccurrenceCategory ; :cictt_code "UIMC" ;
+    rdfs:label "Unintended Flight into IMC" .
+:CICTT_UNK a :OccurrenceCategory ; :cictt_code "UNK" ;
+    rdfs:label "Unknown / Undetermined" .
+:CICTT_WSTRW a :OccurrenceCategory ; :cictt_code "WSTRW" ;
+    rdfs:label "Windshear / Thunderstorm" .
+
+# =============================================================================
+# HFACS Factor Individuals
+# =============================================================================
+
+# Level 4: Organizational Influences
+:HFACS_ORG_RM a :HFACSFactor ; :hfacs_level 4 ; :hfacs_code "ORG-RM" ;
+    rdfs:label "Resource Management" ;
+    rdfs:comment "Corporate allocation and maintenance of resources." .
+:HFACS_ORG_OC a :HFACSFactor ; :hfacs_level 4 ; :hfacs_code "ORG-OC" ;
+    rdfs:label "Organizational Climate" ;
+    rdfs:comment "Corporate culture, working atmosphere, and unwritten rules." .
+:HFACS_ORG_OP a :HFACSFactor ; :hfacs_level 4 ; :hfacs_code "ORG-OP" ;
+    rdfs:label "Organizational Process" ;
+    rdfs:comment "High-level operational governance and standard procedures." .
+
+# Level 3: Unsafe Supervision
+:HFACS_SUP_IS a :HFACSFactor ; :hfacs_level 3 ; :hfacs_code "SUP-IS" ;
+    rdfs:label "Inadequate Supervision" ;
+    rdfs:comment "Failing to provide proper guidance, oversight, or training." .
+:HFACS_SUP_PIO a :HFACSFactor ; :hfacs_level 3 ; :hfacs_code "SUP-PIO" ;
+    rdfs:label "Planned Inappropriate Operations" ;
+    rdfs:comment "Failure to properly manage risk or scheduling." .
+:HFACS_SUP_FTC a :HFACSFactor ; :hfacs_level 3 ; :hfacs_code "SUP-FTC" ;
+    rdfs:label "Failure to Correct Problem" ;
+    rdfs:comment "Allowing known hazards or violations to persist." .
+:HFACS_SUP_SV a :HFACSFactor ; :hfacs_level 3 ; :hfacs_code "SUP-SV" ;
+    rdfs:label "Supervisory Violations" ;
+    rdfs:comment "Supervisors intentionally ignoring rules and regulations." .
+
+# Level 2: Preconditions for Unsafe Acts
+:HFACS_PRE_AMS a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-AMS" ;
+    rdfs:label "Adverse Mental State" ;
+    rdfs:comment "Loss of situational awareness, cognitive fatigue, task saturation." .
+:HFACS_PRE_APS a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-APS" ;
+    rdfs:label "Adverse Physiological State" ;
+    rdfs:comment "Medical illness, fatigue, hypoxia, physical limitations." .
+:HFACS_PRE_PML a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-PML" ;
+    rdfs:label "Physical/Mental Limitation" ;
+    rdfs:comment "Mismatch between operator capability and vehicle design." .
+:HFACS_PRE_CRM a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-CRM" ;
+    rdfs:label "CRM Failure" ;
+    rdfs:comment "Communication, coordination, and leadership breakdowns." .
+:HFACS_PRE_PR a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-PR" ;
+    rdfs:label "Personal Readiness" ;
+    rdfs:comment "Inadequate training, currency, or preparation." .
+:HFACS_PRE_PE a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-PE" ;
+    rdfs:label "Physical Environment" ;
+    rdfs:comment "Weather, turbulence, night operations, lighting." .
+:HFACS_PRE_TE a :HFACSFactor ; :hfacs_level 2 ; :hfacs_code "PRE-TE" ;
+    rdfs:label "Technological Environment" ;
+    rdfs:comment "Poor cockpit design, confusing automation, equipment." .
+
+# Level 1: Unsafe Acts
+:HFACS_ACT_SBE a :HFACSFactor ; :hfacs_level 1 ; :hfacs_code "ACT-SBE" ;
+    rdfs:label "Skill-Based Error" ;
+    rdfs:comment "Routine mechanical errors occurring without conscious thought." .
+:HFACS_ACT_DE a :HFACSFactor ; :hfacs_level 1 ; :hfacs_code "ACT-DE" ;
+    rdfs:label "Decision Error" ;
+    rdfs:comment "Intentional behavior with poor plan or inadequate action." .
+:HFACS_ACT_PE a :HFACSFactor ; :hfacs_level 1 ; :hfacs_code "ACT-PE" ;
+    rdfs:label "Perceptual Error" ;
+    rdfs:comment "Misperceptions due to degraded sensory input." .
+:HFACS_ACT_RV a :HFACSFactor ; :hfacs_level 1 ; :hfacs_code "ACT-RV" ;
+    rdfs:label "Routine Violation" ;
+    rdfs:comment "Habitual departures from rules, often tacitly condoned." .
+:HFACS_ACT_EV a :HFACSFactor ; :hfacs_level 1 ; :hfacs_code "ACT-EV" ;
+    rdfs:label "Exceptional Violation" ;
+    rdfs:comment "Isolated, extreme departures from rules." .
+
+# =============================================================================
+# Flight Phase Individuals
+# =============================================================================
+
+:PHASE_STANDING a :FlightPhase ; :adrep_phase "standing" ;
+    rdfs:label "Standing" .
+:PHASE_TAXI a :FlightPhase ; :adrep_phase "taxi" ;
+    rdfs:label "Taxi" .
+:PHASE_TAKEOFF a :FlightPhase ; :adrep_phase "takeoff" ;
+    rdfs:label "Takeoff" .
+:PHASE_INITIAL_CLIMB a :FlightPhase ; :adrep_phase "initial_climb" ;
+    rdfs:label "Initial Climb" .
+:PHASE_EN_ROUTE a :FlightPhase ; :adrep_phase "en_route" ;
+    rdfs:label "En Route" .
+:PHASE_CRUISE a :FlightPhase ; :adrep_phase "cruise" ;
+    rdfs:label "Cruise" .
+:PHASE_DESCENT a :FlightPhase ; :adrep_phase "descent" ;
+    rdfs:label "Descent" .
+:PHASE_APPROACH a :FlightPhase ; :adrep_phase "approach" ;
+    rdfs:label "Approach" .
+:PHASE_LANDING a :FlightPhase ; :adrep_phase "landing" ;
+    rdfs:label "Landing" .
+:PHASE_MANEUVERING a :FlightPhase ; :adrep_phase "maneuvering" ;
+    rdfs:label "Maneuvering" .

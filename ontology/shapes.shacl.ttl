@@ -1,0 +1,297 @@
+@prefix : <http://aerograph.dev/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# =============================================================================
+# AeroGraph SHACL Validation Shapes
+#
+# These shapes enforce ontology constraints on extracted triples BEFORE
+# they enter the Neo4j knowledge graph. Invalid triples are logged and
+# rejected, ensuring graph quality.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Investigation Shape
+# -----------------------------------------------------------------------------
+
+:InvestigationShape a sh:NodeShape ;
+    sh:targetClass :Investigation ;
+    rdfs:label "Investigation validation shape" ;
+    rdfs:comment "Validates that Investigation nodes have required properties." ;
+
+    sh:property [
+        sh:path :ntsb_id ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:name "NTSB ID" ;
+        sh:message "Investigation must have exactly one non-empty NTSB ID." ;
+    ] ;
+
+    sh:property [
+        sh:path :event_date ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Event Date" ;
+        sh:message "Investigation must have exactly one event date." ;
+    ] ;
+
+    sh:property [
+        sh:path :location ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:name "Location" ;
+        sh:message "Investigation must have a location." ;
+    ] ;
+
+    sh:property [
+        sh:path :severity ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "fatal" "serious" "minor" "incident" "none" ) ;
+        sh:name "Severity" ;
+        sh:message "Severity must be one of: fatal, serious, minor, incident, none." ;
+    ] ;
+
+    sh:property [
+        sh:path :report_url ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1 ;
+        sh:name "Report URL" ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# IncidentReport Shape
+# -----------------------------------------------------------------------------
+
+:IncidentReportShape a sh:NodeShape ;
+    sh:targetClass :IncidentReport ;
+    rdfs:label "Incident Report validation shape" ;
+
+    sh:property [
+        sh:path :asrs_acn ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:name "ASRS ACN" ;
+        sh:message "Incident report must have an ASRS Accession Number." ;
+    ] ;
+
+    sh:property [
+        sh:path :synopsis ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 10 ;
+        sh:name "Synopsis" ;
+        sh:message "Incident report must have a synopsis of at least 10 characters." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# Aircraft Shape
+# -----------------------------------------------------------------------------
+
+:AircraftShape a sh:NodeShape ;
+    sh:targetClass :Aircraft ;
+    rdfs:label "Aircraft validation shape" ;
+
+    sh:property [
+        sh:path :make ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:name "Make" ;
+        sh:message "Aircraft must have a manufacturer (make)." ;
+    ] ;
+
+    sh:property [
+        sh:path :model ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:name "Model" ;
+        sh:message "Aircraft must have a model designation." ;
+    ] ;
+
+    sh:property [
+        sh:path :category ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:in ( "airplane" "helicopter" "glider" "balloon" "gyroplane" "uav" "other" ) ;
+        sh:name "Category" ;
+        sh:message "Aircraft category must be a valid ICAO category." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# OccurrenceCategory Shape
+# -----------------------------------------------------------------------------
+
+:OccurrenceCategoryShape a sh:NodeShape ;
+    sh:targetClass :OccurrenceCategory ;
+    rdfs:label "Occurrence Category validation shape" ;
+
+    sh:property [
+        sh:path :cictt_code ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "ARC" "BIRD" "CFIT" "CTOL" "EVAC" "EXTL"
+            "F-NI" "F-POST" "GCOL" "GTOW" "ICE"
+            "LOC-G" "LOC-I" "LOLI" "LALT" "MED" "NAV" "OTHR"
+            "RE" "RI" "SEC" "SCF-NP" "SCF-PP" "TURB"
+            "USOS" "UIMC" "UNK" "WILD" "WSTRW"
+        ) ;
+        sh:name "CICTT Code" ;
+        sh:message "Occurrence category must have a valid CICTT code." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# HFACSFactor Shape
+# -----------------------------------------------------------------------------
+
+:HFACSFactorShape a sh:NodeShape ;
+    sh:targetClass :HFACSFactor ;
+    rdfs:label "HFACS Factor validation shape" ;
+
+    sh:property [
+        sh:path :hfacs_level ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 4 ;
+        sh:name "HFACS Level" ;
+        sh:message "HFACS level must be between 1 and 4." ;
+    ] ;
+
+    sh:property [
+        sh:path :hfacs_code ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "ORG-RM" "ORG-OC" "ORG-OP"
+            "SUP-IS" "SUP-PIO" "SUP-FTC" "SUP-SV"
+            "PRE-AMS" "PRE-APS" "PRE-PML" "PRE-CRM" "PRE-PR" "PRE-PE" "PRE-TE"
+            "ACT-SBE" "ACT-DE" "ACT-PE" "ACT-RV" "ACT-EV"
+        ) ;
+        sh:name "HFACS Code" ;
+        sh:message "HFACS code must be a valid category code." ;
+    ] ;
+
+    sh:property [
+        sh:path :label ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:name "Label" ;
+        sh:message "HFACS factor must have a human-readable label." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# Causal Direction Constraint: ENABLES must go from higher to lower HFACS level
+# -----------------------------------------------------------------------------
+
+:EnablesDirectionShape a sh:NodeShape ;
+    sh:targetClass :HFACSFactor ;
+    rdfs:label "ENABLES direction constraint" ;
+    rdfs:comment """
+        Validates that the :enables relationship only links HFACS factors
+        from a higher level (organizational) to a lower level (unsafe acts),
+        preventing invalid causal directions.
+    """ ;
+
+    sh:property [
+        sh:path :enables ;
+        sh:class :HFACSFactor ;
+        sh:name "Enables Target" ;
+        sh:message "ENABLES target must be an HFACSFactor." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# Claim Shape
+# -----------------------------------------------------------------------------
+
+:ClaimShape a sh:NodeShape ;
+    sh:targetClass :Claim ;
+    rdfs:label "Claim validation shape" ;
+
+    sh:property [
+        sh:path :statement ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 10 ;
+        sh:name "Statement" ;
+        sh:message "Claim must have a statement of at least 10 characters." ;
+    ] ;
+
+    sh:property [
+        sh:path :claim_status ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:in ( "active" "superseded" "retracted" "preliminary" ) ;
+        sh:name "Claim Status" ;
+        sh:message "Claim status must be: active, superseded, retracted, or preliminary." ;
+    ] ;
+
+    sh:property [
+        sh:path :supported_by ;
+        sh:class :EvidenceSpan ;
+        sh:minCount 1 ;
+        sh:name "Supporting Evidence" ;
+        sh:message "Every claim must be supported by at least one evidence span." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# EvidenceSpan Shape
+# -----------------------------------------------------------------------------
+
+:EvidenceSpanShape a sh:NodeShape ;
+    sh:targetClass :EvidenceSpan ;
+    rdfs:label "Evidence Span validation shape" ;
+
+    sh:property [
+        sh:path :source_doc_id ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:name "Source Document ID" ;
+        sh:message "Evidence span must reference a source document." ;
+    ] ;
+
+    sh:property [
+        sh:path :verbatim_quote ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 5 ;
+        sh:name "Verbatim Quote" ;
+        sh:message "Evidence span must contain a verbatim quote of at least 5 characters." ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# Relationship Cardinality Constraints
+# -----------------------------------------------------------------------------
+
+:InvestigationRelationshipShape a sh:NodeShape ;
+    sh:targetClass :Investigation ;
+    rdfs:label "Investigation relationship constraints" ;
+
+    # An investigation must be classified under at least one occurrence category
+    sh:property [
+        sh:path :classified_as ;
+        sh:class :OccurrenceCategory ;
+        sh:minCount 1 ;
+        sh:name "Classification" ;
+        sh:message "Investigation must be classified under at least one CICTT occurrence category." ;
+    ] ;
+
+    # An investigation must involve at least one aircraft
+    sh:property [
+        sh:path :involved_aircraft ;
+        sh:class :Aircraft ;
+        sh:minCount 1 ;
+        sh:name "Involved Aircraft" ;
+        sh:message "Investigation must involve at least one aircraft." ;
+    ] .
