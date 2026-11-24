@@ -1,0 +1,1275 @@
+[
+  {
+    "acn": "2093064",
+    "human_factors": [
+      "Situational Awareness",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "Runway incursion threat potential. Cape Town goes to a single communications frequency in the evening. The Controller monitors Clearance Delivery, Ground and Tower calls. We were cleared to taxi on A1, cross Runway 16 to Taxiway A2 holding point for Runway 19. Except for the red stop bar at the ILS critical area holding point on Taxiway A2, there was no indication by the Controller or ATIS that the Runway 19 ILS critical holding point was in use. The Taxiway A2 holding area in question is very close to the approach end of Runway 16. When a [widebody aircraft] is holding at this location, one-half to one-third of the aircraft overlaps and is on actually on Runway 16 approach end. This is a potentially dangerous condition. It would be better to know in advance and hold on Taxiway A1 before crossing Runway 16 to get to Runway 19.",
+    "synopsis": "Air carrier Captain reported a lack of indication of whether the ILS critical holding point was in use at FACT airport. Additionally, as the holding area is close to the approach end of another runway, larger aircraft could overlap the approach end.",
+    "date": "202403",
+    "aircraft_model": "Widebody Transport",
+    "far_part": "Part 121",
+    "flight_phase": "Taxi",
+    "reporter_type": "Captain",
+    "primary_problem": "Procedure",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2089579",
+    "human_factors": [
+      "Troubleshooting",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "I landed on Runway 21 at SMO. ATIS was reporting the winds as calm. After an uneventful touchdown, I applied the brakes to slow to exit at Bravo 1. When I slowed down to make the turnoff at Bravo 1, I heard a thump, thump, thump. I immediately stopped the plane and called the Tower and told them that I may have blown a tire and I needed to get out of the plane and do an inspection. They asked if everything was OK and I said I would let them know. I got out of the plane and looked under the wings and both main tires were flat. I notified Tower and I believe they closed down the runway although I did see a helicopter land a short time later. I then called an on-field Maintenance shop. Maintenance and their mechanics jacked up both wings and placed dollies under the main wheels and towed the plane off the runway. The total time from my landing to the plane leaving the active runway was approximately 55 minutes. While moving the aircraft, Maintenance noticed a one-inch crack in the asphalt along the entire width of the taxiway exit at Bravo 1 where you immediately leave the runway. Maintenance had to secure sheets of aluminum to put over the cracks in order for the dollies’ wheels that were under each main tire to not fall into the cracks. If the cracks hadn't been present, Maintenance said they would have gotten the aircraft off the runway in 30 minutes instead of 55 minutes. There was no damage to the aircraft whatsoever except for the two main tires. The main tires and inner tubes were replaced within two hours total time. I then called the Tower. One of the Controllers in the SMO Tower answered the phone. He was aware of my plane stopping on the runway. He did not see my landing but noticed my tires smoking on the rollout. He mentioned that this occurrence had been beneficial to all in the Tower because they were training new controllers. I asked if I needed to fill any paperwork out and he said no. He did mention to me that the wind may have been a factor. He said that although on the ground it was calm, he had reports that above the surface the winds were at 130 degrees and around 5 kt. but they did not think it was enough of an event to put on the ATIS. I did not notice a tailwind while in the right-downwind pattern or on final for Runway 21, but this might have been a factor in my rollout after landing. The Controller also mentioned later that the Tower had told another aircraft, ready for takeoff shortly before I landed, that the wind was now showing 130 degrees at 5 kt. The other aircraft cancelled their takeoff due to the tailwind and waited for the wind to go calm again a few minutes later. This type aircraft have a tendency to float if not flown by the numbers. My incurring a tailwind on final could be a factor in my landing speed and my brakes locking up during the slowdown and planned exit via Taxiway Bravo 1.",
+    "synopsis": "Light aircraft pilot reported landing and while slowing down for a turnoff at Bravo 1 taxiway at SMO, both main tires ended up going flat. The pilot requested assistance from Maintenance and the aircraft was towed off the runway, but only after a long delay related to pavement condition.",
+    "date": "202402",
+    "aircraft_model": "Small Aircraft",
+    "far_part": "Part 91",
+    "flight_phase": "Landing",
+    "reporter_type": "Single Pilot",
+    "primary_problem": "Aircraft",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2084287",
+    "human_factors": [
+      "Situational Awareness",
+      "Communication Breakdown",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation - Track / Heading: All Types",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Landing Without Clearance",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "Aircraft X was cleared to land on runway XXL, but landed without receiving a landing clearance on a closed runway while personnel and equipment were occupying the departure end of runway XXR. The aircraft exited the runway at taxiway 1 (approximately 3600 ft. available - where the personnel and equipment were. No injuries or damage occurred. Brasher warning was given via recorded landline. Additional information - Runway edge lights were off, however FAA personnel were on the departure end of runway XXR erecting the first runway 'X' closure signs for runway XYL (Runway XXR 'X' was not up yet). Also, the MALSF approach lights (airport managed, not FAA) were on a low visibility setting, which could have affected the outcome of this deviation/incursion if they has been turned completely off. Recommendations: #1 In order to prevent aircraft from being able to visually line up with a closed runway, suggest the airport to make sure all runway lights, including the approach lights, are turned off. #2 Ensure pilots understand that they need a valid landing clearance from the tower before landing on any runway. If in doubt, ask ATC to clarify if they are cleared to land. #3 Even during the day, from the tower's vantage point, all aircraft appear to be aligned with either runway; you cannot tell which runway they are aligned with until they are fewer than 700 feet above it. Now it's even harder to discern if they are aligned with the assigned runway at night. Narrative: 2 Aircraft X was cleared for a visual approach to runway XXL at ZZZ. The aircraft landed on closed runway XXR. ZZZ tower was open. I had no idea this happened until I received a text this morning. After listening to my recording, I became aware that I cleared this aircraft for a visual approach to runway XXL and instructed them to contact ZZZ tower. They readback, \"cleared visual approach, contact tower\". After some research into this event, there were holes in the swiss cheese everywhere. I have not yet gotten briefed on exactly what happened at ZZZ but there seems to be many issues that could have stopped this incident from occurring. A few contributing factors (some I learned after the incident): I don't believe the aircraft was ever cleared to land. After speaking to some prior ZZZ tower controllers, I learned that at night it is very hard to see whether and aircraft is lined up for XXL or XXR. It's impossible to see if an aircraft is landing XXL or XXR on our scope because of how close the runways are together. I heard that the runway lights/approach lights were not set appropriately. I believe a prior controller told the aircraft to expect runway XXR, possibly not knowing about the closure or told them prior to the closure occurring. The aircraft had VA (visual approach) in the scratch pad indicating to me they were already issued a runway assignment. I believe the aircraft had an ATIS that did not advertise the closure. The pilot also did not sound very proficient on the tapes. Recommendation: In hindsight, I should have clarified that the pilot was cleared visual approach to runway XXL and that the right side was closed. Though this was not the best readback, it was a correct readback.",
+    "synopsis": "TRACON and Tower Controllers reported traffic landed on closed parallel runway at night, without a clearance. Controllers reported that the lit X closure indicator was not in place and it was difficult for tower to determine aircraft runway alignment at night.",
+    "date": "202402",
+    "aircraft_model": "Skyhawk 172/Cutlass 172",
+    "far_part": "Part 91",
+    "flight_phase": "Landing",
+    "reporter_type": "Local",
+    "primary_problem": "Airport",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2081184",
+    "human_factors": [
+      "Communication Breakdown",
+      "Confusion",
+      "Time Pressure",
+      "Workload",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "I taxied Aircraft X from FBO to Runway XXR for departure via taxiway 1 initially, to hold short of Runway YY. After receiving permission from Local Control 2 I continued their taxi with a left on Runway YY, crossing Runway XXC, and then a right on taxiway 2 to the full length. The above was readback correctly and it appeared Aircraft X was complying. Local Control 2 informed me of Aircraft X deviated from the aforementioned route and heading towards the intersection of Runway XXR and Runway YY where it appeared Aircraft Y was on landing roll-out. I pleaded with \"Aircraft X\" to stop several times before adding the \"[last part of their call sign]\". I later saw them make an unprompted 180 and begin heading back southbound on Runway ZZ, so I issued a left on taxiway 2. It definitely appeared Aircraft X had crossed the hold line for the intersecting runways but couldn't determine what their proximity was with the Aircraft Y. The Tower team saved the day today, especially the watchful eye of Local Controller 2. It definitely seems like 100% pilot error in this particular case. No recommendations.",
+    "synopsis": "Tower Ground Controller reported a taxing aircraft began to stray from its clearance and caused a critical ground conflict with a landing craft. The Controller states there were several calls to the wayward aircraft before contact was made.",
+    "date": "202401",
+    "aircraft_model": "Small Transport, Low Wing, 2 Turbojet Eng",
+    "flight_phase": "Landing",
+    "reporter_type": "Ground",
+    "primary_problem": "Human Factors",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2077050",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "While we were taxiing clear of the runway on a high speed exit the steering became very erratic and then we received a nose wheel steering fault ECAM. We stopped the aircraft immediately and called the tower to say that we were stuck on the runway for now and to send the aircraft behind us around. After looking at the systems page and noting that we just needed to taxi straight ahead 100 feet to clear the runway, we slowly cleared the runway and informed the tower. We then ran the Wheel NWS (Nose Wheel Steering) fault checklist and reset the anti-ski NWS switch which corrected the problem. We taxied uneventfully to the gate at or below 10 knots per the checklist, wrote up the fault, debriefed maintenance, and called the Chief Pilot.",
+    "synopsis": "Air carrier flight crew flying A320 aircraft reported runway incursion and loss of aircraft control during taxi off the runway.",
+    "date": "202401",
+    "aircraft_model": "Any Unknown or Unlisted Aircraft Manufacturer",
+    "far_part": "Part 121",
+    "flight_phase": "Final Approach",
+    "reporter_type": "Captain",
+    "primary_problem": "Aircraft",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2077045",
+    "human_factors": [
+      "Communication Breakdown",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "For performance reasons, we needed to use Rwy 20 instead of the landing runway of 02. We put in our request for that with Ground Control and they cleared us to taxi to Taxiway Uniform, short of west taxi. We held there as directed. After an aircraft landed on Runway 02, we were cleared by Ground Control “€œTaxi onto Runway 02, contact tower at the end.” We back taxied to the departure end of runway 20 and as we turned to line up, we heard “Aircraft Y, cleared to land runway 02.” We rolled out to see an aircraft on final for runway 02. Tower then announced, “Aircraft Y, prepare for go around, aircraft on runway.” They were sent around and the tower instructed us to clear the runway onto the west taxi area that was open. We were never instructed to either clear the runway or line up and wait when ground control cleared us onto the runway. It seemed as if ground control and tower had not fully coordinated the handoff.",
+    "synopsis": "Air carrier flight crew reported conflicting ATC instructions regarding clearance to land while aircraft is on runway.",
+    "date": "202401",
+    "aircraft_model": "Any Unknown or Unlisted Aircraft Manufacturer",
+    "far_part": "Part 121",
+    "flight_phase": "Final Approach",
+    "reporter_type": "Captain",
+    "primary_problem": "Human Factors",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2076916",
+    "human_factors": [
+      "Communication Breakdown",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Event / Encounter: Weather / Turbulence"
+    ],
+    "narrative": "Landing on Runway 07 at DUJ while snow plow truck is on the runway, weather is 3/4 miles visibility, clouds is ovc 003, after touching down and securing the landing I saw the snow plow truck on the second half of the runway. No injuries no damage. I made a few calls at 5 miles final and 3 miles final during the approach there were no answer.",
+    "synopsis": "Captain reported a near miss with a ground vehicle on the runway, while on landing rollout in reduced visibility conditions at a non-towered airport.",
+    "date": "202401",
+    "aircraft_model": "Single Engine Turboprop Undifferentiated",
+    "far_part": "Part 135",
+    "flight_phase": "Landing",
+    "reporter_type": "Captain",
+    "primary_problem": "Airport",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2076379",
+    "human_factors": [
+      "Communication Breakdown",
+      "Troubleshooting",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "While flying, the ILS approach, tower sent us around because of another aircraft in front of us was still on the runway. We executed the procedures, and let the customers know we went around because of the other aircraft was still on the runway. The second approach was flown and landed uneventfully. However, upon rollout the number one engine shut down, and the ENG FAIL displayed on the ECAM. We quickly analyzed the situation, had no indication of fire or damage, so we elected to taxi off the runway. Once clear of the active runway, we reviewed the ENG FAIL checklist, and shut down the number one engine. We also coordinated with the team to ensure there is no visible damage or other indications of fire. Once we were confident that there was no danger we started the APU, and taxied on one engine to the gate where we shut down the number two engine, wrote up the engine failure and coordinated for maintenance to meet us at the jet.",
+    "synopsis": "Embraer 190 pilot reported an ATC directed go around due to a loss of separation with another aircraft not clearing the runway while on final approach for landing. The aircraft landed safely on the second approach and the number one engine failed as the aircraft rolled out on the runway and then safely taxied off the runway.",
+    "date": "202401",
+    "aircraft_model": "Any Unknown or Unlisted Aircraft Manufacturer",
+    "far_part": "Part 121",
+    "primary_problem": "Procedure",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2075968",
+    "human_factors": [
+      "Situational Awareness",
+      "Confusion",
+      "Workload",
+      "Distraction",
+      "Confusion",
+      "Communication Breakdown",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Incursion: Taxiway"
+    ],
+    "narrative": "After pushback and normal engine start, we requested for taxi. Active runway was 10. Tower instructions were taxi via Bravo left on Alpha and hold short of Runway 10. After clearing the Ramp area, we proceeded to Runway 10 via Bravo and Alpha. Captain called for “below the line” while on Alpha. While running the checklist during taxi, we inadvertently crossed the displaced threshold of Runway 10. I informed Tower of the situation, and we were given further instructions to taxi via Alpha right onto Runway 18 right on Bravo, right on Alpha, and short of Runway 10. Whiles holding short, we both recognized the poor hold-short markings for Runway 10. There wasn’t a clear color distinction between the hold-short line, the taxiway, and the displaced threshold for Runway 10, which made it difficult to distinguish. We departed to ZZZ with no further incident. Cause: Poor hold-short makings, poor color distinction between, hold-short line, Taxiway Alpha, and displaced threshold for Runway 10. Solution: Re-paint all runway markings, especially the hold-short lines. Narrative: 2 Normal operations during preflight and pushback in MID from Gate XX. Briefed short taxi so did Before Takeoff Checklist down to the line after pushback and engine start while on the Ramp. Cleared to taxi to Runway 10 via out Taxiway Bravo and left on Alfa to hold short of Runway 10. Turning on to Alfa, called for and started to run “below the line” items. While taxiing and running checklist, realized that we had crossed over halfway across the displaced threshold area of Runway 10. We continued to cross and clear the runway area and then stopped. We advised ATC and they calmly replied continue taxi on Alfa, hold short of Runway 18. We complied. ATC then had us taxi down Runway 18 to turn right on Taxiway Bravo and right on Alfa to hold short of Runway 10’s displaced threshold again. We were then cleared for takeoff on Runway 10. Cause: Language barrier - speaking Spanish to all aircraft except ours. Airport markings near runway threshold and hold-short area were very poorly delineated and faded. Mind cluttered due to earlier sorting out of issues with crew schedule over an erroneous assignment. iPad zoomed in too far at start of taxi. Had runways mixed up in my mind and had been cleared to 10, so assumed to cross runways all the way to 10. Airport unfamiliarity - small and assumed to be easy. Solution: Always verify taxi clearances with a visual on the iPad taxi diagram. Never divert attention until I have recognized my hold-short point and have a plan of when and where I will stop. Spend more time especially at unfamiliar airports establishing a “plan.”",
+    "synopsis": "Air carrier flight crew reported crossing over the displaced threshold area of MMMD Runway 10 without clearance. The crew stated it was hard to distinguish the hold-short line, taxiway, and displaced threshold of the runway, and suggested that the runway markings to be repainted for better clarity.",
+    "date": "202401",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Taxi",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Airport",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2075781",
+    "human_factors": [
+      "Confusion",
+      "Situational Awareness",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Incursion: Taxiway"
+    ],
+    "narrative": "Aircraft was located on the ramp at BUR for an night departure. SIC called for taxi clearance after crew completed the After Start checklist. ATC cleared us to taxi to runway 33 for departure via D8 - D - B - hold short of runway 26. Crew briefed the taxi route, noted no hotspots along the cleared route and departed the ramp. The taxi checklist was completed while on D and shortly after ATC cleared us across runway 26. The crew did not see the turn onto B as the markings were very poor or non-existent (I don't recall seeing any lighted signs and there was no center line taxi lighting on D or B) and continued to taxi on D. There were no other aircraft on the ground control frequency. Upon reaching the intersection of runway 33 (which neither crew member realized was the wrong runway to be crossing) the SIC turned on all strobes and landing lights per SOP. The PIC checked the runway to the left for traffic on the runway and final and the SIC checked the runway and final to the right. Both stated verbally that the runway was clear as per SOP. Shortly after crossing the runway ATC called to say we were not cleared to cross the runway. The PIC stopped the aircraft east of runway 33 on taxiway D to sort out the situation. After some discussions with ATC the PIC asked for progressive taxi instructions to the approach end of runway 33. ATC instructed us to taxi southbound on taxiway A, westbound on runway 26 and turn left onto runway 33. We were subsequently told to turn right onto taxiway C, and after doing that ATC instructed us to turn left onto taxiway G and continue to the approach end of runway 33. We departed without further incident. This report has been reviewed by the SIC and he reports that, while he had Ownship position enabled for his iPad it was behaving erratically and not reliable. Tower controller said there was no loss of separation between our aircraft and any landing/departing/ taxiing aircraft. Narrative: 2 Initially I instructed the pilot to Taxi to RWY 33 via D hold short of RWY 26 at B. Once the aircraft was on Taxiway D, I've coordinated with LC (Local Control) and got the RWY 26 crossing at B. I instructed Aircraft X to Cross RWY 26 at B and taxi via Charlie, Golf. The pilot read back correctly. However, the pilot never made the right turn to cross RWY 26, and it looked like he was going Straight ahead. I saw that there was no traffic to RWY 33, so I called LC to cross RWY 33 at D. However, by the time I could give the pilot the RWY 33 crossing he was already on RWY 33. So, once he crossed the RWY 33 with no harm, I told him to hold short. It was a pilot deviation that occurred so I do not think there could have been any recommendation to prevent. Narrative: 3 [Report narrative contained no additional information.]",
+    "synopsis": "Captain reported a runway and taxiway incursion at BUR due to inadequate markings. ATC provided further taxi instructions to the runway.",
+    "date": "202401",
+    "aircraft_model": "Medium Transport, Low Wing, 2 Turbojet Eng",
+    "far_part": "Part 135",
+    "flight_phase": "Taxi",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Airport",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2071723",
+    "human_factors": [
+      "Communication Breakdown",
+      "Distraction",
+      "Situational Awareness",
+      "Time Pressure",
+      "Workload",
+      "Confusion",
+      "Workload",
+      "Situational Awareness",
+      "Distraction",
+      "Confusion",
+      "Time Pressure"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Event / Encounter: Weather / Turbulence",
+      "Anomaly.Ground Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "I was the Pilot Monitoring on takeoff in ZZZ Runway XXC with strong winds. During initial takeoff roll, we experienced directional control difficulty which caused us to veer to the left. I took control of the aircraft with nose wheel steering and brakes to stay on the runway. We successfully rejected the takeoff roll then continued to taxi to clear the runway because there was an aircraft on short final, and we felt a bit rushed. We never exceeded 30 knots. While we were handling the after reject procedures and clearing the runway, we thought we heard (misunderstood) the Controller say, \"clear left on Taxiway 1 and left on XY left.\" We turned left on Taxiway 1 then immediately left on Runway XXL and held our position. We then realized that we could not use Taxiway 2 to clear XXL since our wingspan was too big and I was not comfortable doing a 180 degree turn on XXL. The Tower was quick and professional to help us get a tug to push us backwards on XXL onto Taxiway 1. It took 30 minutes for the push back tug and for us to clear Runway XXL. We taxied back to XXC and took off uneventfully. Suggestions: During times of extreme workload, such as a RTO, issued instructions should be slow and methodical from the Pilot to ATC and ATC to the Pilot. We just finished an RTO, were busy completing the RTO procedures while clearing the runway for arriving traffic. We should have slowed our process down and clarified any taxi instructions. Narrative: 2 I was the Pilot Flying on takeoff Runway XXC in ZZZ. The takeoff weight was around 150.000lbs and the RCR (Runway Condition Reading) was 5 with strong winds. Performance data required a bleed off takeoff. After the aircraft lineup on Runway XXC, the Captain gave me control of the aircraft for takeoff. I applied initial thrust of approximately 40 percent and after stabilization of the engines, I advanced the thrust levers. The aircraft immediately started to veer to the left. I reduced the thrust and disengaged the auto throttles. The Captain took control of the aircraft and I made the transmission to Tower stating the takeoff reject. Tower instructed us to clear Runway XXC via Taxiway 1. On Taxiway 1 we immediately turned left on Runway XXL and realized that we were stuck on Runway XXL. Tower instructed us to hold our position and was very professional and helpful organizing a tug to move us back in order to taxi via Taxiway 1 to Runway XXC. After discussing the possible reasons for our directional problems during takeoff and contacting Dispatch, we both agreed to attempt another takeoff. We departed Runway XXC uneventfully. The feeling of self-induced rush to clear the runway for the landing traffic after the takeoff reject, the unaccustomed environment in ZZZ and the high workload after the reject procedure might have contributed to the expectation bias resulting in misinterpretation/ incorrect execution of the Tower instructions. Inappropriate task management and channelized attention has led to the situation. Proper workload prioritization would have been the key to handle the situation correctly. The feeling of self- induced rush to clear the runway for the landing traffic after the takeoff reject, the unaccustomed environment in ZZZ and the high workload after the reject procedure might have contributed to the expectation bias resulting in misinterpretation/ incorrect execution of the Tower instructions. Inappropriate task management and channelized attention has led to the situation. Proper workload prioritization would have been the key to handle the situation correctly.",
+    "synopsis": "Air carrier flight crew reported the aircraft veered left during takeoff resulting in a rejected takeoff. Confusing taxi instructions during the reject caused them to taxi onto a parallel runway which was too small to accommodate them.",
+    "date": "202401",
+    "aircraft_model": "B737-700",
+    "far_part": "Part 121",
+    "flight_phase": "Takeoff / Launch",
+    "reporter_type": "Captain",
+    "primary_problem": "Ambiguous",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2071061",
+    "human_factors": [
+      "Communication Breakdown",
+      "Confusion",
+      "Troubleshooting"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "After landing at DCA, we were instructed to leave Runway 01 via Taxiway S, then to continue via Taxiway J to the HOLD BAY 19. We were subsequently instructed to make a left turn, to continue via Taxiway K and hold short Runway 33. In that position we maintained until they gave us instructions to continue to our ramp. When we arrived at the ramp, the gate agent gave us the Control Tower's phone number, informing me that ATC wanted to talk to me. The person who answered my call told me that they had seen the video of our airplane after landing and that unfortunately we went over the HOLD LINE on Taxiway S, I explained to him that the instruction was to taxi via Taxiway k, I told him that two HOLD LINES are depicted on the Jeppesen Airport Moving Map, and it seems that both HOLD LINES refer to Taxiway S and Runway 33. As soon as we arrived at the beginning of Taxiway K, we stopped the airplane following the instructions that ATC gave us. We stopped the airplane between Taxiway S and Taxiway K. Until that moment everything seemed to be in accordance with the instructions received, nobody told us that we had done something wrong; no plane had to reject the takeoff or do a go around because [of] us. At the end, the person from the Control Tower told me that they were going to investigate and asked for my phone number to contact me. Cause: The instruction received was not appropriate, the Controller should have told us to hold before Taxiway S, or instruct us to turn left and continue along Taxiway S and then Taxiway K. When taxiing from bay 19 to Taxiway K the hold marking lines were not in front of us, they were more likely to be seen to our left and it was clear that they are there to avoid crossing Runway 33 through Taxiway S and not through Taxiway K. Suggestions: The holding line markings should be perpendicular to the taxi line coming from hold bay 19, but from my view one was parallel to my line and the other one was diagonal to my taxi line, that is confusing specially if you are focus looking for the Taxiway K. Narrative: 2 After completing the Mt Vernon visual runway 01 we taxied off the active runway with a left turn on Sierra with instructions from tower to taxi to “19” holding pad. Immediately after turning right off of taxiway Sierra we were instructed to turn left into the pad, then following read back instructions we were told to continue left turn in the holding pad to face south. Subsequently commanded to “hold short of Runway 33 via Kilo.” So we taxied south across the hold short line on Sierra to converge onto Kilo where we stopped our aircraft following the exact command from tower holding short of Runway 33 on Taxiway Kilo and waited further instructions. Moments later instructed to taxi across Runway 33 to rejoin Kilo and turn right onto November. After that command also told to copy down Washington Tower telephone number. After a successful read back we continued to taxi as instructed to holding pad 15, waiting for our gate to become free. No go arounds or instructions to other aircraft as result. Cause: Wrongly depicted taxi diagram, nonstandard phraseology from tower, incorrect taxi instructions. Suggestions: Fix taxi diagram at DCA.",
+    "synopsis": "Air carrier flight crew reported an incorrect depiction of hold short lines at DCA coupled with confusing ATC instructions resulted in the aircraft crossing hold short lines creating a runway incursion.",
+    "date": "202312",
+    "aircraft_model": "Medium Large Transport, Low Wing, 2 Turbojet Eng",
+    "far_part": "Part 121",
+    "flight_phase": "Taxi",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Airport",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2070087",
+    "human_factors": [
+      "Distraction",
+      "Situational Awareness",
+      "Confusion",
+      "Situational Awareness",
+      "Distraction",
+      "Confusion",
+      "Time Pressure"
+    ],
+    "anomalies": [
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Event / Encounter: Weather / Turbulence"
+    ],
+    "narrative": "We were given Taxi [Runway] XXR, hold short of ILS Critical Zone. Due to obscuration from snow the surface markings were obscured. When the Captain stopped the aircraft, we questioned the position of the aircraft. We alerted Tower and an inbound (other carrier) aircraft was given go-around instructions. Narrative: 2 After many changes of runways/weather unable to see taxi lines due to snow coverage, was cleared to taxi to runway but hold short of the ILS critical area. All was going great. I heard Tower clear the aircraft to land with aircraft in position holding. The aircraft holding was going to be us. I asked for the Before Takeoff Checklist. At this point, I knew we were getting very close to the holdover times. I asked the FO (First Officer), \"How are we sitting on time?\" We had 30-seconds remaining. At that point, I noticed we just passed the ILS hold-line. I stopped the aircraft about 20 feet past the sign. I saw the aircraft on TCAS. I told the FO to let Tower know we just taxied past the line. Tower sent the aircraft on final around. We did the cabin check and then cleared for takeoff.",
+    "synopsis": "An air carrier flight crew reported they taxied past the ILS critical area hold line due to snow obscuring their view.",
+    "date": "202401",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Final Approach",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Weather",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2068164",
+    "human_factors": [
+      "Communication Breakdown",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "Was told to line up and wait runway XXR at intersection 1. Then was cleared for take off. After passing 80 kts, the PIC and pilot flying rejected the takeoff due to a B777 in tow crossing the approach end of [Runway] XXL. The sight picture looked like the aircraft in tow was crossing mid runway. After rejected the takeoff, the PIC and pilot flying exited the runway on Taxiway 2. Taxied back to run checklist. ZZZ Tower might have wanted to advise us that there would be a crossing aircraft in tow on the approach end of the runways before clearing us to takeoff. Or the tug towing the aircraft might have not been cleared at the time of our takeoff. We are unsure of that due to us being on tower frequency and not ground frequency. Narrative: 2 Crew was preparing for departure to ZZZ1. The aircraft underwent a normal power up and taxi. The crew requested to depart [Runway] XXR instead of XR/L with the intent to shorten taxi time. The crew took the runway and started a rolling takeoff. Passing 80 knots, a tug pulling a Company 777 pulled through the approach area of [Runway] XXL. The captain, myself, decided to reject takeoff as the sight picture appeared that the 777 was crossing mid runway. We exited the runway, consulted brake cooling charts, and took off again with no other issues. The problem likely could have been prevented had tower control notified the crew that there was a 777 on a tug on the [Runway] XXL approach end passing in front of the runway. Also, there was no clear markings or barriers indicating that he was not on our runway at the time. For this reason along with the sight picture, we decided to take a precautionary rejected takeoff.",
+    "synopsis": "DA-7X flight crew rejected a takeoff due to an aircraft under tow looked to be crossing mid-runway.",
+    "date": "202401",
+    "aircraft_model": "B777 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Taxi",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Human Factors",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2065242",
+    "human_factors": [
+      "Distraction",
+      "Situational Awareness",
+      "Time Pressure",
+      "Workload",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Conflict: Ground Conflict, Less Severe",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Inflight Event / Encounter: Weather / Turbulence"
+    ],
+    "narrative": "I was operating Aircraft X out of PWM on at approximately XA30Z. We were parked at the gate and had requested push back on ground frequency because we needed clearance to be pushed onto the taxiway. Ground control cleared us for the pushback and we began our push, started the #1 engine and waived the push crew off once disconnected. At this point we discussed changing the departure runway due to the high gusting winds that favored Runway 36 (350 @ 15/ gusts 22). We had initially selected Runway 29 because we had be cleared on the NUBLE4 departure which only allows selection of runways. We then proceeded to do the flight control check and when the First Officer moved the control wheel left and right the inboard aileron control surface boxes were highlighted with yellow X’s. We had performed the hydraulic warm-up when getting to the plane because of the low outside air temperature and the hydraulic pumps were in the correct positions. I checked the hydraulic temperatures via the synoptics page and all were showing an adequate temperature and pressure as well. I turned the pumps on for a few minutes to see if that would fix the issue and it did not this first time. At this point Ground control asked if we preferred Runway 36 for departure. We agreed that was the better choice and I requested a new clearance. Ground gave us a clearance of “on departure fly runway heading up to 3000 ft, expect to rejoin the NUBLE4 departure at the NUBLE intersection. We then selected Runway 36 in the FMS and we had to input the departure fixes manually because we were unable to select the NUBLE4 when departing 36. We had the FMS updated, received new ACARS takeoff data and had checked/briefed the new clearance/routing. At this point I had let the hydraulic pumps run a little longer because it was so cold out and I knew this would eventually fix our issue. At this point we had been sitting on the taxiway just off the gate for quite some time. Aircraft Y had taxied out and we were blocking them from continuing to Runway 36. Ground asked if we were ready to move because of this and we replied that we had to manually input all the departure fixes and run a checklist and that we were addressing an issue. At this point we had been quite task saturated between the weather updates, the flight control issue, the updated clearance, manual input of departure fixes, sending for and updating ACARS takeoff data, and now being asked to move so Aircraft Y could depart. We still hadn’t had a good flight control check but we elected to move out of Aircraft Y’s way so they could get on their way. We notified ground that we could move but needed to address an issue still. Ground control instructed us to taxi straight ahead, left on Alpha, and hold short Runway 36 on Alpha and the First Officer read this back. Ground then instructed Aircraft Y to turn left on Charlie and cross Runway 29. We cleared our left and right side and we started to move ahead on Taxiway Charlie and I believe that I briefed the first officer out loud saying left on Alpha to cross 36. At this point he read back the same thing. I misinterpreted Grounds instructions because they had cleared Aircraft Y to cross a runway right after giving us taxi instructions. I had it in my head that they had also instructed us to cross Runway 36 in order to get out of their way because that intersection at Taxiway Alpha and Charlie is a little congested and noted on the chart as Hot Spot 1. We turned onto Alpha and I turned on all the lights and said clear left cleared to cross. The first officer said clear right clear to cross. At this point I had all the momentum I needed to cross the runway and was committed to crossing. We had visually cleared the runway making sure there was no traffic conflict. I had already crossed the 36 hold short line on Taxiway Alpha when ground instructed us to “hold short right there”. I hesitated due to the fact that we were already partially on the runway and realized we had not followed grounds initial instructions properly. I visually cleared the runway again and elected to fully cross because there was no traffic conflict and I didn’t want to stop partially on the runway surface. Ground then said \"anywhere there just stop moving”. We then addressed the flight control issue while stopped and successfully completed a flight control check with no further issues. Ground control then got back to us with a possible pilot deviation and gave us a number to call once arriving in ZZZ1. We complied and I briefly asked what our initial instruction was because I obviously interpreted their instructions incorrectly. The controller informed us that he had “just came upstairs so he didn't know how things transpired” and was unaware of the initial instruction. We then received instruction to continue via Alpha and hold short Runway 29. we were then instructed to cross 29 to Alpha, Bravo, hold short 36. we were then instructed to cross 36 at bravo, left Charlie. We then took off on Runway 36 and commenced the rest of the flight uneventfully. I, the Captain take full responsibility and accountability for my actions and mistake in unknowingly starting to cross and fully crossing Runway 36 without proper clearance from ground control. Safety is a big concern of mine while operating an aircraft and unfortunately I didn’t perform to my personal standards yesterday. I increased the risk level by not properly confirming our initial taxi instructions. I also failed to write down those taxi instructions. After contemplating and reflecting on the events that occurred yesterday, I have discovered several things that I can improve upon. Firstly, my task management skills. We were heavily task saturated in a short amount of time and I should have taken a pause to fully asses the situation and communicate a plan of action with my first officer. Secondly, my time management. I was feeling slightly rushed with the aircraft waiting for us to move while we still had several tasks to complete. We were safe to move, however, looking back I would’ve been more assertive in my requests to ATC to find a good spot to move to and hold. ATC did nothing wrong in their instruction but I believe there was maybe a better spot to move to in order to address our situation. I was more concerned with letting Aircraft Y get past us to depart than where I was taxiing to. Thirdly, my taxi brief and confirmation of instructions. We had such a short distance to move and I believe this also played a factor in our mistake. Typically we are used to getting on several taxiways before having to cross a runway. I do not recall if I properly briefed our change in taxi instructions with my first officer. Altogether I have learned a great deal from this mistake and will be more vigilant of my actions moving forward. Especially at airports that I am less familiar with like PWM. One thing I would like to add are some discrepancies on the PWM 10-9 and 10-9C diagrams. While these discrepancies did not dictate the outcome of my mistake I would like to bring them to light for other crews. On the northwest corner of taxiway intersection Alpha and Charlie there is an \"Island\" with signage that is not properly depicted on either the 10-9 or 10-9C charts. Also, on the 10-9C chart there is a lead-in line to gate off of Taxiway Alpha depicted. This specific line is not depicted on the actual pavement and may cause confusion when attempting to taxi in this area or into gate. Overall, this mistake has resulted in a lot of contemplation on how I can be a better pilot, communicator, and Captain. While not an excuse, I am still learning and adjusting to my new role as Captain. Again, I take full responsibility and accountability for the mistakes that I accidentally made yesterday.",
+    "synopsis": "Captain reported a runway incursion during taxi out at PWM, citing airport signage as contributing.",
+    "date": "202312",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Taxi",
+    "reporter_type": "Captain",
+    "primary_problem": "Human Factors",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2063332",
+    "human_factors": [
+      "Communication Breakdown",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "On short final we noticed departing traffic was across the hold short line and was proceeding to the runway. We went around, announced our situation on frequency XXX.XX, then proceeded to a normal traffic pattern and uneventful landing. Suggestions: Continue to listen on backup freq. inbound as soon as practical and exercise CRM delegating radio work as necessary and practical. In our case at this uncontrolled field the departing aircraft was either on the wrong frequency (their words) or not using their radios. Would also exercise extreme vigilance at this critical phase of flight at all airports but even more so at uncontrolled fields. Narrative: 2 Was flying to CEU and got transferred to CTAF for the airport by ATC. The PM (Pilot Monitoring) was making the necessary calls on CTAF to advise traffic we were inbound. We entered the pattern on a left down wind for runway 25 and when entering we saw another plane short and final landing not making any calls on the radio. We made several calls on downwind, base, base to final and final. Upon inbound I saw a smaller GA plane taxing towards 25 and never heard any radio calls. At about 400 feet AGL I started to level out because I was unsure what the other planes intentions were as he started to creep up to and past the hold short line of 25. Once I saw he was about to take the runway I executed a go around and the PM made the announcement over CTAF. Upon entering left crosswind the other pilot got on frequency and said, “Jet coming into land, I’m so sorry I thought I was on the right frequency. I have been making calls on the wrong frequency by a decimal.” He continued to profusely apologize and then took off and left the area. We came back into to land with no other problems. Suggestions: I feel we did everything procedurally correct from making calls at 20/10/5 miles away and on downwind, base, base to final and finals calls. Upon talking to the FBO this plane was doing touch/stop and goes and wasn’t saying anything on frequency for a bit of time before we got there.",
+    "synopsis": "Air taxi flight crew reported that during short final approach an aircraft entered the runway for takeoff without making any radio calls requiring the flight crew to go around.",
+    "date": "202312",
+    "aircraft_model": "Small Aircraft",
+    "far_part": "Part 135",
+    "flight_phase": "Takeoff / Launch",
+    "reporter_type": "Captain",
+    "primary_problem": "Human Factors",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2062021",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Flight Deck / Cabin / Aircraft Event: Smoke / Fire / Fumes / Odor",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "I was Local Control, training in progress. Weather VFR. Ground was split off, Controller in Charge was standalone. Aircraft X was in left traffic for Runway 19 and had been cleared for the option on Runway 19 and told they were inside of Aircraft Y. Aircraft X indicated they would be a full stop. Aircraft Y was cleared for the option number 2. Aircraft X landed and I was giving turn and taxi instructions when I and my trainer noticed the aircraft was smoking and had rolled into the intersection of Runway 19 and Runway 7/25. The Controller in Charge was alert to the situation and pulled the crash phone. I sent Aircraft Y around and gave him his VFR departure clearance. I asked Aircraft X if he required assistance. He informed me that they had flamed out and there was smoke, but the flames were out and they were fine. I informed him that Airport Operations was on the on the way. Operations and ARFF (Aircraft Rescue and Firefighting) arrived quickly. Both runways were closed and the aircraft required a tow back to the hangars. A FOD sweep was conducted after the aircraft was towed off the runways and taxiways.",
+    "synopsis": "Local Control trainee reported a small aircraft landed and was smoking. The trainee sent another aircraft around and provided assistance to the aircraft that was smoking.",
+    "date": "202312",
+    "aircraft_model": "Any Unknown or Unlisted Aircraft Manufacturer",
+    "far_part": "Part 91",
+    "flight_phase": "Final Approach",
+    "reporter_type": "Trainee",
+    "primary_problem": "Aircraft",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2059892",
+    "human_factors": [
+      "Workload",
+      "Time Pressure"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "On Day 0 approximately XA:50pm local I was operating Aircraft X. I taxied from the northwest apron via Taxiways 1, 2 and held short of Runway XXR. I received takeoff clearance, read it back, and began the take off roll. As I was rotating to climb, I observed an aircraft ahead and to the left crossing the hold short area on Taxiway 3 and continuing to enter the runway environment from left to right. I chose to continue climbing straight ahead, and announced the issue on frequency. I was then handed to the XXL Controller and continued the flight to ZZZ1 normally. I spoke by phone with the Tower Manager who apologized and regrets the trainee mistake. ZZZ Tower is performing their investigation, review of audio, and lessons learned for improvement. The other aircraft, Aircraft Y was cleared by XXL local Controller after landing XXL to cross XXR. A missed memory aid by the XXR Controller caused for the Runway incursion.",
+    "synopsis": "A high wing single engine aircraft pilot reported during initial climb they observed a low wing single engine aircraft taxi across the runway in front of them.",
+    "date": "202312",
+    "aircraft_model": "PA-28 Cherokee/Archer/Dakota/Pillan/Warrior",
+    "far_part": "Part 91",
+    "flight_phase": "Taxi",
+    "reporter_type": "Single Pilot",
+    "primary_problem": "Procedure",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2059712",
+    "human_factors": [
+      "Workload",
+      "Time Pressure",
+      "Distraction",
+      "Time Pressure",
+      "Workload"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Ground Incursion: Runway"
+    ],
+    "narrative": "When departing full length off of Runway XXR in ZZZ we were cleared to line up and wait. The Captain handed over control as ATC cleared us for takeoff with instruction to climb via SID. I pushed the power up to 1.05 Engine Pressure Ratio (EPR) and before it had a chance to stabilize and before advancing thrust, ATC cancelled our takeoff clearance. We were no faster than 20 knots. I brought the power back down to idle as the Captain said “Reject, my Aircraft”. After I got through my startle reflex I saw a 737 crossing the runway in front of us. The tower then cleared us for takeoff again, but the Captain declined and had me ask to go somewhere where we could run a checklist. ATC instructed us to exit left and hold short of Runway XYR. There we debriefed each other, ran the rejected takeoff below 80 knots QRH and attempted to contact the Duty pilot to ensure we had complied with all procedures. We got the concurrence from all flight deck crew and maintenance that it was safe to continue and departed Runway XXR. It seemed to be an honest mistake by ATC. They acted professionally and responded immediately. Unfortunately I don't know what you do to prevent human error. Narrative: 2 Departed the gate and taxied to Runway XXR for departure. We were given a “line up and wait” clearance for XXR, and we complied. Shortly thereafter, we received our “takeoff” clearance for XXR. Then, a short time after the “takeoff” clearance was given we received tower instruction to “cancel take off.” Our engines were spooled and we were rolling, but were below 20 knots. We executed the “rejected takeoff” procedure. We did not reply immediately to the first “rejected takeoff” clearance due to us actively executing the “rejected takeoff” procedure. A few seconds later we were issued a second “cancel takeoff” clearance. We replied to the “cancel takeoff” clearance, and by then we were already stopped on the runway. We observed a aircraft crossing XXR, left to right, downfield approximately 5,000 ft. from our aircraft position. After the aircraft was clear of the runway we were given another “cleared for takeoff” clearance. We declined that clearance and elected to clear the runway to run QRH procedures and verify procedures were accurately followed. Complied with: operating manual sections, and QRH XX-XX. Additionally I reached out to our dispatcher, maintenance desk, and duty pilot (did not reply before we departed). All parties conferenced in and all flight deck crew agreed aircraft was safe to continue and legal to continue without returning to gate for a documented Maintenance Task Card (MTC) discrepancy. After a 15 minute delay, we departed XXR uneventfully. Without removing the magnitude of the obvious potential threat of a runway incursion, I would like to include in this report that ATC tower controller was professional, he acted with urgency when needed, and complied with our request to exit, and didn’t rush us to complete appropriate checklists and procedures. I would like to add a recommendation to a procedure change and highlight a discrepancy in our manuals. In our QRH, in the index, the appropriate action is listed as “Rejected Takeoff.” However when you go to QRH XX-XX, the title of the procedure to accomplish is titled “Takeoff After Rejected Takeoff Below 80 Knots.” My suggestion is to have the procedure be called “Rejected Takeoff.” Then the first question is, “Was the take off rejected above or below 80 knots? Note: Often pilots understate when a rejected takeoff was initiated. Was the 80 knot call made? Etc...If yes, Action: return to gate, discrepancy must be entered, Etc.\" Ultimately I am suggesting you incorporate most FOM and AOM information and include all rejected takeoff’s into the QRH, just low speed.",
+    "synopsis": "Air carrier flight crew reported a rejected takeoff when ATC cancelled their takeoff clearance due to traffic taxiing across the runway.",
+    "date": "202312",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Taxi",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Procedure",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2059477",
+    "human_factors": [
+      "Communication Breakdown",
+      "Confusion",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.ATC Issue: All Types",
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Incursion: Runway",
+      "Anomaly.Ground Incursion: Taxiway"
+    ],
+    "narrative": "Following a VFR landing into ZZZ on Runway XX, I exited at [Taxiway] 1 and contacted ground. The controller gave taxi instructions to the FBO but he spoke so fast that I could not understand him at all. I asked him repeat the instructions and to please speak slowly. He repeated the instructions to taxi along Taxiway 2 and turn on 3 to the FBO. Again, he spoke fairly quickly though I thought I understood him. As I taxied along southeast along Taxiway 3, I saw FBOs to my left, which is where I thought my requested FBO was. Having heard a clearance to FBO in his taxi instructions, I turned toward the FBOs. When I approached Runway XX, I looked to my right and saw an aircraft on final which appeared to be around four or five miles out. Believing I was cleared to the FBO and that it was safe to cross, I proceeded to the east side of the runway. Seconds later I was informed by ground control of a possible deviation and that I was instructed to turn RIGHT on [Taxiway] 2 not LEFT. I realized then that the FBO I requested was in fact on the WEST side of the runway. The controller pointed me toward, and cleared me, to taxi to the correct FBO. In retrospect I believe several things went wrong, mostly on my part. The few times I have been to ZZZ, I bought fuel at an FBO on the EAST side of Runway XX. The controller spoke so fast that I didn't get any of it, and even after asking him to speak slowly, he spoke fast, but somewhat slower, and I believed I understood him, Because I remembered that the FBO was on the East side, and because I believed I was cleared to the FBO, I crossed Runway XX and was quickly informed of a possible pilot deviation. The above represents what I did wrong. My planning of exactly where the FBO was should have better, not relying on memory. The crossing of an active runway, even believing I was cleared to the FBO should have rung bells. Seeing traffic a safe distance away I crossed. I remember slowing at the runway, thinking maybe I should confirm, but let it go knowing that the landing traffic was far off and the controller knew what he was doing. What I learned and will change: Do not continue taxiing as the controller is giving me my complete instructions, I made the left turn onto [Taxiway] 3 as instructed before he finished. I should have waited until the instructions were clear to me, I should have asked him to repeat a third time, so no mistakes were made when transcribing. In the future I will not begin my ground taxi during the readout. I tend to do this at home airports which are smaller and more familiar. ZZZ is a busy airport. I usually stay close to home in my area. Things always happen faster there, and flying single pilot is probably not the best choice for going there. On the few trips I make there yearly. I will try to take a second pilot with me. Lastly, I would like to say that the controller truly should have spoken slow enough for a pilot to understand the first time. Perhaps the local pilots understand better when controllers talk fast because they are used to it. But this is not good for folks who speak slower. In this particular case the interaction definitely made me somewhat nervous. My mindset during the taxi was definitely rankled after the first and second taxi instructions that were given, once way too fast, and the second just fast. I should have stopped and collected myself.",
+    "synopsis": "General aviation pilot reported turning incorrectly on a taxiway and crossed an active runway without clearance. The pilot contacted ATC for further clearance to the FBO.",
+    "date": "202311",
+    "aircraft_model": "Any Unknown or Unlisted Aircraft Manufacturer",
+    "far_part": "Part 91",
+    "flight_phase": "Taxi",
+    "reporter_type": "Single Pilot",
+    "primary_problem": "Procedure",
+    "topic": "rwy_incur"
+  },
+  {
+    "acn": "2069879",
+    "human_factors": [
+      "Troubleshooting"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Event / Encounter: Fuel Issue",
+      "Anomaly.No Specific Anomaly Occurred: Unwanted Situation"
+    ],
+    "narrative": "Aircraft X had an open discrepancy for the RH wing INBD fuel pump fuel leak. As the crew chief assigned with the aircraft, I requested a defuel of the aircraft because it had 22,000lbs total fuel. The Aircraft Maintenance Manual (AMM) does not call for a defuel but I decided it was best as a precaution. The aircraft was eventually defueled to 13,000 lbs total fuel but was imbalanced with fuel in the right wing tank. I instructed the mechanic to pump all of the fuel into the center tank which resulted in roughly 8000lbs of fuel in the center tank and the remaining fuel in the left wing. Once the fuel was moved, the mechanic began the removal procedure of the fuel pump in accordance with the AMM. All precautions and steps were followed. During the removal of the pump, the slide valve remained on the pump and was pulled from the wing tank as one unit. The slide valve was tightly sealed with O-rings on the fuel pump which prevented it from separating from the pump as it should have per the AMM. This caused a fuel leak from the wing. The mechanic immediately tried to stop the leak but was unable to successfully put the fuel pump back in place. He then contacted me by phone. I immediately went to the aircraft. I contacted management and was told that the fire department was already notified. Many mechanics, crew chiefs, and supervisors immediately got spill kits and attempted to contain the fuel. Mechanics were able to then separate the slide valve from the fuel pump on the ground and slide it into place on the wing to stop the leak. We then cleaned the spill. The slide valve is supposed to be locked in place by a flange. The flange is very small and easily worn, about the size of half a 3/16 washer. The pump was very sealed into the slide valve, so when it was removed, it came out as one assembly past the flange. In addition, the center fuel tank gravity fed fuel into the right wing which caused the large spill even after taking extra precautions to defuel the wing tank. Suggestions: There needs to be more details in the AMM as precautions to take when removing a fuel pump. The Aircraft Maintenance Manual does not suggest defueling the tank before removal of the pump. The Aircraft Maintenance Manual also does not caution in the removal procedures that on A321 aircraft the center fuel tank will gravity feed into the wing tanks if the center tank has less fuel. This spill could have been easily avoided if that precaution was present in the removal of the fuel pump reference.",
+    "synopsis": "Aircraft Technician reported lack of key information in A321 aircraft maintenance manual when removing a fuel pump lead to fuel spill.",
+    "date": "202401",
+    "aircraft_model": "A321",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Lead Technician",
+    "primary_problem": "Procedure",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2062965",
+    "human_factors": [
+      "Time Pressure",
+      "Time Pressure"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "On the night of Day 0 going into Day 1, a few of us were assigned to work the OTS (Out of Service) aircraft for a flap lock issue. The report generated from the aircraft stated the warning message (F/CTL FLAPS LOCKED, SFCS). Failure messages included: (FLP 1 CHK LH MECH DRIVE, AND FLP 2 CHK LH MECH DRIVE). We failed to receive any kind of turnover due to the fact that morning shift was the last to touch the aircraft, and swing shift was waiting on parts, so by the time the midnight crew arrived, we had no direction on where to start besides searching through scattered paperwork in search of where to begin maintenance. We concluded that a previous shift found damage to the track 3 system and based off our manual instructions for the associated faults, we proceeded as such to inspect for more damage. By the end of the shift, we discovered more underlying damage of the flap system which included track 3 and track 4 (the outboard flap), and potential damage to the inboard flap system (track 1 and 2). Us AMTs created a copious amount of non-routine items for tracks 3 and 4, and nothing for track 1 and 2. We were told by a crew chief to hold off on writing up a potentially worn attaching link of the track 2 inboard flap, due to the fact that since track 3 was removed, it could have caused play in the inboard flap system. We were told that the next shift will check out track 1 and 2 when track 3 was reassembled. This is a failure on our behalf to write this particular item up. When the aircraft left ZZZ, we proceeded to check documentation, and did not find anything regarding inspection of the LH track 1 and 2 system, but rather a GVI (General Visual Inspection) of the LH flap system, in which we are unsure if that was included. The following night after we were assigned to the aircraft, management decided that the crew chief from the day before will no longer be able to have that aircraft, and they wanted a whole new crew to be assigned to it. Our opinion was that due to the immense amount of write ups the day prior, management felt as if it caused an operational delay in production. Mind you, this is suspected by us AMTs. As techs searching for a flap failure, we felt as if there was an unjust pressure and judgement against us by scrupulously following the approved maintenance manual references. This feeling of a \"push\" in order to have forward progress in regard to aircraft repair seemed to become overwhelming as the night progressed. This type of operational pressure and feelings of being wanted to \"look the other way\" is a dangerous work practice when attempting to make possibly consequential airworthiness decisions, especially regarding an emergency landing flight control issue with our innocent passengers onboard. Cause: Saturation of write ups for damage found, and pressure for forward progress regarding work production in order to get the aircraft out as soon as possible for revenue service. Contributing factors regarding why this happened also includes preemptive decision making by our crew chief without reference material regarding our track 2 inboard flap concern. Solution: \"Judgement free\" expectation for writing up suspected damage or confirmed damage/failures. Management pressure expectations to be reduced, due to the fact that the AMTs and Crew Chiefs have the ultimate and final say on airworthiness decisions. We are told that management expects write ups and issues throughout the night on an OTS aircraft, but in turn show the opposite by failure of their word by inducing pressure. Most of these situations when later talked about seem to be disregarded as not a big deal and expected to happen based off experience of what supervision has seen, but when it comes to the actual event occurring, this ideology changes. Narrative: 2 On the night of Day 0 working into Day 1 I was part of OTS (Out of Service) crew assigned to an A/C. After a complete lack of briefing and or turnover from anyone of the techs or crew chiefs of swing shift due to the fact they did not work the A/C and day shift was the last ones to do so and they never left a turnover for them either, at which point we had to deduce where the A/C was left off just from non routine write ups and from visually examining what was removed. Failure of the turnover had us start at the beginning thus inspecting the report and associated faults which were for a FLP1 CHK MECH DRIVE and FLP 2 CHK LH MECH DRIVE, with this information in hand we looked over the L/H wing on the aircraft and found that Track 3 was disassembled and was found to have mechanical failure in a few major parts. As we restarted all troubleshooting from scratch we performed a visual inspection of the area and found numerous discrepancies that were noted on non routine paperwork, out of which one discrepancy for a loose/worn attach link on FLAP 2 was to be left unwritten at the request of crew chief on duty due to the fact Track 3 was disassembled at the time there was no way of knowing any effects from that that would create issues/looseness to Track 2. This is a failure on us as techs to write up the issue even against the wishes of the crew chief. Upon the aircraft final sign off we reviewed the sign offs done here in ZZZ and noted that our concern was never addressed about the #2 flap even though the initial faults to the system were for Track1 and Track2. Even before the aircraft left ZZZ we had our doubts about management over involvement during the course of the aircraft’s OTS time here. The night of Day 1 we were not reassigned to the aircraft and neither was our crew chief due to managements concerns over the copious amounts of non routines generated the previous night shift, the constant pressure from management involvement towards an operational goal and not towards the actual safety was constantly felt and was observed by most everyone that had involvement in aircraft’s stay here and the ultimate reason that both techs and crew chiefs were under such ridiculous sustained pressure and scrupulous oversight was why ultimately the aircraft left without certain aspects of possibly unserviceable items to have been overlooked and thus letting an aircraft full of paying customers leave this station in questionable airworthiness and this issue has been an issue with our local management during every single OTS event. Cause: Pressure for aircraft progress at no regard to procedures, or restrictions to such procedures be it by equipment and or time, operational needs of the A/C being pushed against the airworthiness needs of the A/C, numerous crews of AMTs and crew chiefs being rotated through in hopes that they will find a crew that would comply with management requests better then the others and in hopes of bending/breaking some regulations for the operational need. Broken and/or missing equipment/tooling, improper/missing turn over paperwork from AMT and/or crew chiefs, decision making from supervision without any kind of paperwork or written approved deviation from reference material. Solution: Management pressure needs to stop, it is extremely unsafe and they especially good at inducing fear of being reprimanded into new and young AMTs during their probationary periods and they continue this trend of bullying into submission afterwards, at a time the A/C is OTS it is up to the AMTs and the Crew chiefs as to proper and correct actions as per our FAA approved reference material and any kind of deviation from such reference material with written authorization if needed. The operational needs of the A/C will and should always come in second place to safety. Technicians should not be scrutinized or looked down upon for doing their sworn duty to maintain the A/C in a airworthy condition as instructed to do so by the FAA rules and regulations and by the reference material that were agreed upon by the FAA and our company.",
+    "synopsis": "Maintenance technicians reported that while they were working on an aircraft with a flap issue the company management was not supportive of AMT's working to find root cause of the problem.",
+    "date": "202311",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Company Policy",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2061958",
+    "human_factors": [
+      "Troubleshooting",
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "Aircraft arrived in ZZZ just after XA00 with a pilot report of lightning strike. The maintenance crew consulted with Maintenance Control and it was determined that the aircraft could continue in service, with reference to the AMM XX-XX-XX-XXX-XXX-X, for two flight cycles. I believe this is incorrect due to the fact that there was extensive damage to the nose area of the aircraft. Cause: The event occurred in my opinion, due to the fact that there were many aircraft out of service at the time, and that the aircraft was needed to cover the trip. Suggestion: Follow all maintenance manual procedures.",
+    "synopsis": "Maintenance Technician reported an aircraft with extensive damage to nose was approved for flight before repair.",
+    "date": "202312",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Lead Technician",
+    "primary_problem": "Procedure",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2061955",
+    "human_factors": [
+      "Communication Breakdown",
+      "Other / Unknown",
+      "Training / Qualification"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Hazardous Material Violation",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "Fire extinguisher bottles are being shipped, issued, and handled without protective shunt caps on the squibs. The cardboard boxes are only labeled as nonflammable gas, not as explosive. When we receive the bottles, the squibs are installed on them and have only a non-ESD plastic cap over the squib connectors. The squibs should have shunts on from the manufacturer, what are the venders doing with them? I brought this up in the past when there was only 1 cap in house. We were told we should make shunt caps via a supplement due to no inventory. Whoever is, doing the inspections, testing, shipping and squib tag should be aware of the need for the shunts at all times until installed on the aircraft. Suggestion: 1st educate the venders and shippers of the hazards associated with the squibs. 2nd make sure the squibs are shipped handled and stored with shunt caps on at all times. 3rd cartons need to be properly labeled as to the hazards contained inside.",
+    "synopsis": "Air carrier maintenance personnel reported the improper shipping and handling of fire extinguisher bottles. Reporter suggests additional training of shipping and handling personnel is needed.",
+    "date": "202312",
+    "aircraft_model": "Regional Jet 200 ER/LR (CRJ200)",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Ramp",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2061581",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "I was performing scheduled maintenance on a Bell 206L1+ for a 300-hour event. I completed the Tail Rotor section and all that entailed. Our maintenance facility was recently made aware that the pilot was performing his preflight inspection after receiving the aircraft from scheduled maintenance when he noticed the tail rotor gearbox oil cap was not installed. I was the individual who installed the cap, and another AMT verified its installation by performing a Safety and Security Check (SSC). At this point, the aircraft was looked at by two individuals who verified the cap was installed. After receiving notification of the cap not being installed, we talked amongst ourselves here at our maintenance facility and there are several other people, to include 2 pilots, that saw that the cap was installed prior to the Operational Check Flight (OCF) and the aircraft's departure from our facility to its destination. The aircraft underwent ground-runs and an OCF prior to leaving our facility with no visible signs of oil coming from the gearbox or anywhere else. Narrative: 2 During 300 HR upon completion of servicing and inspection of the tail rotor gearbox area I was tasked with conducting a safety and security check (SSC) of the area prior to the cowling being installed. At the time of my inspection everything appeared and felt secure. After this action the aircraft underwent several ground runs with no evidence of oil leakage. It was also noted by other mechanics as well as pilots that the oil cap was installed at this time. The aircraft was then flown back to its destination. Upon arrival at its destination, during a preflight inspection, it was discovered the tail rotor gearbox servicing cap was not installed.",
+    "synopsis": "Helicopter maintenance technicians reported that after scheduled maintenance they learned a pilot discovered during preflight inspection the tail rotor gearbox oil cap was not installed.",
+    "date": "202312",
+    "aircraft_model": "Bell Helicopter Textron Undifferentiated or Other Model",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Incorrect / Not Installed / Unavailable Part",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2060780",
+    "human_factors": [
+      "Troubleshooting",
+      "Workload",
+      "Time Pressure"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Weight And Balance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Hazardous Material Violation",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "I got an important/hazmat right before I was ready to close the flight, wasn't aware of the hazmat until it arrived plane side, not knowing that I could refuse the shipment I accepted it causing my crew to have to close up the aft cargo and reopen the front cargo to load the hazmat because on an airbus that's the only place it can go. At departure time I was notified that the restricted article wasn't showing on the final. Cause: Only being a crew chief for several weeks, receiving the hazmat at the last minute caused a lapse in judgement and a sort of panic to get it to the right cargo bin. The extra work caused the delay, when I did the NOTOC I thought that would update the final to show that it was part of the final load. Solution: Did what I knew to do when I have items that aren't showing up in the final, call loads, open the flight back up, scan the item that wasn't showing and then finalize the flight one more time.",
+    "synopsis": "Air carrier Maintenance Lead Technician reported accepting a late arriving important parcel. The late parcel caused a departure delay in order to load in the cargo compartment and to issue a revised final load plan.",
+    "date": "202312",
+    "aircraft_model": "A321",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Ramp",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2059864",
+    "human_factors": [
+      "Training / Qualification"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Hazardous Material Violation",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "I received a pick in Company Software B for hazardous material. Proceeded to go to Company Software A to ship the material. Had made it all the way to booking flight and was given the shipping AWB (Airway Bill) in Company Software A. Once completed I went to my shipping on the other screen in Company Software B to complete the shipping to complete the other half. Wasn't aware that I needed to input the AWB that was given to close out the shipment in Company Software B. Cause: Lack in experience and shipping hazardous material. Suggestions: Company can return back to a 2 person sign off on all hazardous material shipments. Also each item shipping out on ground and air training.",
+    "synopsis": "Air carrier Stores Personnel reported the failure to include the AWB with the Hazmat parcel which is required to close the final DG summary. Reporter stated the lack of experience in shipping hazardous material contributed to the document mishandling.",
+    "date": "202311",
+    "aircraft_model": "No Aircraft",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Parts / Stores Personnel",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2059860",
+    "human_factors": [
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Hazardous Material Violation",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "Last week there was an field service tools that were requested to be shipped. It was close to the departure time of the Aircraft X so I asked my fellow storekeeper to help me shipped the tools. Since it's a Aircraft X flight we have to do the shipment manually by just creating a special tag. Mechanic hand over the tools that he needs to check out. I asked him 2x if there is anything hazmat on the tools and he said NO. While I'm creating the special tag and shipping memo, my co worker is doing the packing and shipping. Tools was sent to the gate. Later in the night I tried to update the Tool location that I realized that it's Hazmat. I advised the Mechanic that one of the tool is Hazmat and can't be shipped back without proper documentation.",
+    "synopsis": "Air carrier Storekeeper reported the improper packaging and shipment of Hazmat tools by a fellow Storekeeper.",
+    "date": "202311",
+    "aircraft_model": "No Aircraft",
+    "far_part": "Part 121",
+    "reporter_type": "Technician",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2058249",
+    "human_factors": [
+      "Confusion"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: MEL / CDL",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "The maintenance section of the MEL is vague. Operative detector loops are verified to operate normally once each flight day. Once each flight day, verify each operative detector loop operates normally. Apply heat from an appropriate heat source to a detector element in the loop. The substitute test heat device must not produce heat greater than 450 degrees F. The temperature limit should be observed in the event fuel vapors exist in the area. It goes on to what to expect during the heat test. I found that the MEL can be interpreted as meaning to check each and every segment in the loop or the loop in total. If to check it in total, it does not say where or provide a maintenance reference for the AMM (Aircraft Maintenance Manual) to use to prove this test. It offers no approved tool to use to increase the temperature of the probe into the test range. If you are to check each and every loop segment that is part of the full loop individually, this task is near impossible in the turn environment it was provided to me in. In speaking with Maintenance Control they said you just test the loop anywhere. But my concern there is that you could have multiple faults that compromised much more than one area. When you look in the IPC (Illustrated Parts Catalog), each segment of the major loop is called a loop unto itself. So without an approved Aircraft Maintenance Manual procedure for this heat task it leaves far too much to interpretation that I believe it should. Suggestion: I would have a specific Aircraft Maintenance Manual or Work Order listed that compels the Technician onto what the intended procedure, and what tooling approved to use for this.",
+    "synopsis": "B737 MAX 8 Technician reported the MEL procedure on testing the fire detection loop was vague and needs to provide more information and direction.",
+    "date": "202311",
+    "aircraft_model": "B737 MAX 8",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "MEL",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2058245",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical"
+    ],
+    "narrative": "Fuel tank entry mechanics found heavy corrosion on the attaching hardware and impact fuel panels 640cb and 640bb.",
+    "synopsis": "A319 Mechanic reported heavy corrosion was found on components of the fuel tank.",
+    "date": "202311",
+    "aircraft_model": "A319",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Aircraft",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2058239",
+    "human_factors": [
+      "Time Pressure",
+      "Confusion"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "During the replacement of an engine harness on Aircraft X, on engine #2, a connector was mistakenly removed. Due to the significant amount of AMT’s present at the time of the job and trying to get the plane out on time, it may have been inadvertently missed during the installation process. Suggestions: Be more organized and not allow time constraints to keep me from being certain with work.",
+    "synopsis": "Maintenance Inspector reported a connector was mistakenly removed during the replacement of an engine harness. Reporter stated time pressure was a contributing factor.",
+    "date": "202311",
+    "aircraft_model": "B737-800",
+    "flight_phase": "Parked",
+    "reporter_type": "Inspector",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2054307",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Conflict: Ground Conflict, Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "While towing Aircraft X into Bay X there was a near miss with Aircraft Y which was located in bay Y. Aircraft X RH winglet almost made contact with Aircraft Y aft fuselage. The diagonal lines in Bay Y are not applicable for the Aircraft X type. They are also unlabeled. This has happened multiple times. Solution: We need to assess the towing lines in the hangar and make sure that they are labeled correctly, and they accurately represent which AC can be towed where. We also need to add new lines for pulling AC into the widebody bay straight.",
+    "synopsis": "Maintenance Technician reported a near miss while towing an aircraft when it almost made contact with another aircraft due to tow lines in the hangar not labeled.",
+    "date": "202311",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Procedure",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2053650",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe"
+    ],
+    "narrative": "During a LOSA (Line Operations Safety Assessment) observation, mechanic found a #4 brake rotor drive clip cracked. While awaiting parts I inspected the brake and found a total of seven of the rotor drive clips cracked. Got with several other technicians including the grave shift new hire trainer and was told they are seeing this problem on MAX aircraft quite common, and occasionally on new gens. Might need to address the material used for the rotor drive clips! on this particular brake, every crack was found on the last rotor disk leaving me to believe it is a heat issue.",
+    "synopsis": "Aircraft Maintenance Technician reported multiple brake rotor drive clips cracked on 737 MAX aircraft.",
+    "date": "202311",
+    "aircraft_model": "B737 MAX Series Undifferentiated",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Aircraft",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2053162",
+    "human_factors": [
+      "Training / Qualification"
+    ],
+    "anomalies": [
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Hazardous Material Violation",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "Opened aircraft engine oil cans were found on oxygen service cart near oxygen bottle service valves during morning shift equipment inspection. Crews need to be aware of the danger of oil and oxygen. And, correct disposal of used oil cans in the HAZMAT area.",
+    "synopsis": "Maintenance Lead Technician reported finding opened aircraft engine oil cans on the oxygen service cart near the oxygen bottle service valves during a routine inspection.",
+    "date": "202311",
+    "aircraft_model": "No Aircraft",
+    "far_part": "Part 121",
+    "reporter_type": "Lead Technician",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2053161",
+    "human_factors": [
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance"
+    ],
+    "narrative": "The IDG’s (Integrated Drive Generator) aluminum drain plug which gets torqued at block 2 step XX is often found cracked due to previous over torquing and/or previous use of improper tool (e.g. channel locks) as evidenced by mangled drain plug. An easy confirmation that this aluminum plug is cracked is: #1/ during increased tightening, suddenly the effort decreases, and #2/ visual inspection of crack under naked eye or magnifying glass. Suggest adding to block 2 step XX “warning: do not over torque drain plug. If during torque sequence the effort required suddenly decreases, stop, and replace drain plug as ‘suspected cracked’.",
+    "synopsis": "Aircraft Maintenance Technician reported that the IDG drain plug on B737 aircraft has been found to be cracked due to possible over-torquing.",
+    "date": "202311",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2051190",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "Gulfstream III departed our maintenance facility on Day 0 following replacement of the Emergency Brake Valve. After the replacement valve was installed, the installation was inspected. All 4 Brakes were bled. The Chief Pilot for this aircraft is also a training instructor. He also holds an A&P Maintenance Certificate. Maintenance hooked up 2 each Hydraulic flex lines in reverse. We informed the pilot that we had not performed the operational check portion of the valve installation. He stated that he wanted to do that himself and wanted to do a test flight following that. After the test flight he taxied to the local FBO and put the aircraft in position for a XA00 next day departure. The pilot never performed the operational check of the valve prior to test flight or prior to the XA00- departure next day. The checklist was not followed for either flight which calls for \"Parking Brake Set / Aux Pump On and indicating 3,000 psi\". If the Aux Pump had ever been operated the aircraft would not have been able to taxi the with brakes locked up. The before landing checklist calls for Aux Pump On and 3,000 indicated prior to landing. Since the lines were crossed this built up 3,000 psi to the brakes and caused all 4 to be locked up prior to touchdown. (see prevent situation / correct the situation below). Maintenance facility made policy change: Any component removed having more than one line will have all lines marked with color coded tie straps / color coded paint marker / color coded inspectors seal or tape to prevent any crossed connections. Only the Inspector is approved to remove the markings once verified to be correct. Chief Pilots are no longer allowed to perform operational checks of components replaced without maintenance personnel witnessing the event. It's easy to get complacent, the crew members need to actually follow the checklist.",
+    "synopsis": "Maintenance Technician reversed hydraulic flex lines when reassembling brake valve causing brakes to lock up on landing.",
+    "date": "202310",
+    "aircraft_model": "Gulfstream III (G1159A)",
+    "far_part": "Part 91",
+    "flight_phase": "Landing",
+    "reporter_type": "Lead Technician",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2050590",
+    "human_factors": [
+      "Troubleshooting",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Inflight Event / Encounter: Bird / Animal"
+    ],
+    "narrative": "During walkaround inspection of the fuselage, witnessed small red spot on lefthand side of radome lower section. Approximately the size of a quarter. Wasn't sure if it was a bird strike or a bug. cleaned off area and continued to inspect lefthand side of fuselage. Detailed inspection of leading edge, under wing area, landing gear, trailing edge flap area and exterior of engine cowling. Found no other evidence of bird strike. Meanwhile not seeing, the bird excrement and small amount of blood at the 5 o'clock position of the #1 engine intake, which required a bird strike inspection. I had slowed down and taken the time to read further into the MM (Maintenance Manual), it drove me to look at another MM. After inspecting the area in question, I had not seen any damage at all, and cleaned the small spot on the radome, per the first MM.",
+    "synopsis": "B737 Aircraft Maintenance Technician reported not performing a required bird strike inspection as the reporter did not see evidence of the bird strike on the engine intake during a walkaround inspection of the fuselage.",
+    "date": "202311",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2050589",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: MEL / CDL",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "During routine ETOPS check found door/panel on #1 engine inboard thrust reverser upper hinge beam aft small door missing. Door was missing from panel. [Document] does not allow mid or aft access doors to be missing. There have been countless number of findings/damages/missing parts etc which causes un-necessary delays and sometimes cancellation. A lot of these can be prevented when a qualified technician does a walk around in a timely fashion. Allow all line mechanics to do general walkarounds on all flights..not just on ETOPS flights or scheduled service checks. mechanics should be allowed to do a general walk around on all through flights that come in and out of there assigned gates. Letter says no more walkarounds due to staffing levels at ZZZ....ok now staffing levels are back to normal..we have hired 100s of new mechanics..also see updated and extensive ramp agent walk around below....why pay a mechanic to do a walk around when you can pay a ramp agent to do it and save lots of money.....this is not safe because ramp agents do not know what they are looking at, they are not trained, they are not qualified.........not trying to rant here..........just trying to emphasize on the importance of safety in this industry....its all about customer and aircraft safety.......... Company X is all about safety -- so what happened to safety now?",
+    "synopsis": "Aircraft Technician found missing panel on engine thrust reverser during pre-departure walk around.",
+    "date": "202310",
+    "aircraft_model": "B777 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Aircraft",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2050585",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical"
+    ],
+    "narrative": "Oxygen bottle was low, needed to be serviced. When servicing bottle found the batteries in the bottle corroded, possible causing a spark in the bottle. Note the airplane number was just generated (aircraft that the bottle came off is unknown) for this form to be completed. Have the B787 bottle checked more frequently (there is a longer time frame on the B787 bottles-due to the bottle), hydrostatic test and due date are longer times than the standard bottles on the other fleets. This B787 only gets checked when it needs servicing. Note I have seen (2) other times during servicing of this style of bottle-that had corroded batteries. They were both found because the test that gives you a green light was not coming on.",
+    "synopsis": "Maintenance Technician reported finding corroded batteries in a B787 portable oxygen bottle.",
+    "date": "202310",
+    "aircraft_model": "B787 Dreamliner Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Parked",
+    "reporter_type": "Technician",
+    "primary_problem": "Aircraft",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2047663",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Maintenance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "Engine bolt located after jamb of #1 engine twist grip and subsequent trouble shooting with magnet in inaccessible area adjacent to engine idle cutoff inner bellcrank. Bolt appears to be un-installed with anti-seize present and no safety wire installed in head of 12-point engine bolt. Last engine maintenance in area Day 1 per documented maintenance records. Installation if engine verified. No other FOD found. Use of borescope, visually thru open panels, or magnet after disassembly/reassembly of engine components with performed.",
+    "synopsis": "Maintenance technician found un-installed engine bolt during maintenance troubleshooting due to jamb of engine twist grip.",
+    "date": "202310",
+    "aircraft_model": "Bell Helicopter 412",
+    "reporter_type": "Technician",
+    "primary_problem": "Human Factors",
+    "topic": "mechanic"
+  },
+  {
+    "acn": "2081933",
+    "human_factors": [
+      "Workload",
+      "Time Pressure",
+      "Distraction",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Ground Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "Climbing through about 22,000ft, we heard a load thud accompanied by a sudden yaw. I was PF (Pilot Flying). The autopilot was on. The autopilot remained engaged. I shallowed the climb. We analyzed the situation and determined that the # 2 Engine had seized. I instructed the FO (First Officer) to [request priority handling] with ATC and ask for a turn back to ZZZ. We completed the Engine Failure Severe Damage QRC and then I transferred control to the FO, while I completed the checklists. I advised the Flight Attendants and asked if they saw or smelled anything unusual. They were aware that the engine had failed and described a large fireball that erupted briefly from the engine. I sent a diversion ACARS message to Dispatch with the note, “Engine failure” in the comments section. I also called ZZZ Ops and ensured they knew we were returning, and that Dispatch was aware. I updated the performance data and sent for landing data for Runway XX. I only sent for flaps 30 numbers as I was getting task loaded at this point and ATC had just turned us onto a final approach. I knew the runway was one of the longest, so I wasn’t really concerned with having the exact stopping margin. Had I sent for the Flaps 15 Engine Failure numbers, I would have also received the prompt for brake cooling numbers. With the distraction of coordinating with ATC and ARFF (Airport Rescue and Firefighting), we did not check those after landing. I took control at about 1,000ft agl. We were a little fast and I used the speedbrake at flaps 15 to slow us down. We were also slightly low on the PAPI, but I was able to easily correct, and we landed uneventfully in the Touchdown Zone. I stopped the aircraft in the runway and instructed the ARFF Crew to inspect the entire aircraft. After receiving the “All Clear,” we taxied to the gate.",
+    "synopsis": "Air carrier Captain reported an engine failure during climb. The pilots turned back to the departure airport.",
+    "date": "202401",
+    "aircraft_model": "B737-700",
+    "far_part": "Part 121",
+    "flight_phase": "Climb",
+    "reporter_type": "Captain",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2080775",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "Elev had been removed and weighed and required manual reversion Functional Check Flight (FCF). Aircraft had failed check previously and a refly to verify within tolerance. The moment hydraulic power removed aircraft went into high G increase in pitch and had to immediately restore hydraulic to return to controlled flight. Elev was found to be significantly out of tolerance. Suggestion: Continue the operation of functional check flights as this aircraft would have been in possible loss of positive control of aircraft in the event of complete hydraulic failure. Manual reversion is a significant back up relied upon on the B737 aircraft and can be out of tolerance which requires the FCF flight to verify stability.",
+    "synopsis": "B737 pilot reported sudden pitch up when hydraulic power was removed.",
+    "date": "202310",
+    "aircraft_model": "B737-800",
+    "far_part": "Part 91",
+    "flight_phase": "Cruise",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2078141",
+    "human_factors": [
+      "Human-Machine Interface",
+      "Confusion",
+      "Human-Machine Interface",
+      "Confusion",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Ground Event / Encounter: Ground Equipment Issue",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "We were cleared for the ILS 32 into Indy. We intercepted the glide slope from beneath, and then as I was transitioning outside as the airfield was in sight, the aircraft initiated a go-around seemingly on its own after first trying to dive, then trying to overcorrect pitch. This placed the aircraft into a near stall condition on the autopilot (stall tape rapidly approaching the speed), so I disconnected the autopilot and flew manually on the go around (GA). I decided to continue the execution of the GA even though we would have had plenty of time to be stable, because I was unsure of why it had entered GA mode. My hands were on top of the thrust levers, and the First Officer (FO) also indicated he did not hit the TOGA button. We received no messages, aural alerts, and the stick shaker did not activate. We executed the go around and came around for another try. This time I had a suspicion that it was a false glide slope so I flew it manually using the VGSI and completed a safe landing. On the second approach, we noticed the glide go full deflection under us in about 1-2 seconds at around 2500 ft., then immediately snap back in the vicinity of the flight path. We were following the VGSI this time outside, but I believe that may have been the cause of the first undesired state. We reported our observations to Tower and Ground. I don’t recall noticing any vehicles or aircraft near the approach end. Suggestions: I’m not sure what we could have done differently. We followed our SOPs for setup, initiation, and conducting the approach. I did have to go against the SOP on following the Flight Director (FD) or pitching to 12 degrees as the stall tape was rapidly approaching the speed due to, essentially, G-loading. However, we did execute the SOP in effect, flying the airplane first and foremost. Narrative: 2 On Approach into IND shooting the ILS 32 I was pilot monitoring. Approach was normal and we were fully configured approaching the FAF at BTTLR. Autopilot and auto throttles were engaged. We were in approach mode with LOC and GS captured. At around 2500ft MSL glide slope was lost. The plane on autopilot initially pitched down to catch the glide slope then when it was fully gone a second later entered a go around mode. Neither I nor the Captain had hit the TOGA button to our knowledge. We hesitated for a second to try and perceive what the aircraft was doing without our input. The Captain then took manual control disengaging autopilot and calling for a go around. We began to clean up the aircraft with flaps 2 and toga set. I called Tower to let them know we were in a go around and they gave us a heading and altitude and asked for the reason. I omitted to call positive rate which consequently didn’t get the Captains attention to call for gear up as he was busy hand flying. I was late to get the gear up but soon had the aircraft reconfigured to re shoot the ILS 32. We briefed the possibility of the automation losing the glide slope again and agreed if it occurred in the same spot to continue the approach hand flown. On the previous approach we had the runway in sight with the VGSI and felt safe to continue as it was VMC. On the second attempt we lost glide slope again in the same spot with the aircraft reacting the same way first attempting a pitch down motion to capture the glide slope loss. The glide slope then came back around 3 seconds later which I had not noticed on the first attempt, probably due to task saturation in the go around. The Captain immediately got autopilot (AP) off before a go around would be triggered and we continued on the approach with a normal landing. On the Ground frequency the Captain let ATC know we had twice lost the glide slope at 2500ft. Suggestions: Paying closer attention to my pilot monitoring duties I may have caught the glide slope loss sooner and called for the go around. This would have taken the surprise factor out and I could have reacted to the situation quicker.",
+    "synopsis": "Air carrier flight crew reported uncommanded go-around and loss of aircraft control while on approach into IND.",
+    "date": "202307",
+    "aircraft_model": "Medium Large Transport, Low Wing, 2 Turbojet Eng",
+    "far_part": "Part 121",
+    "flight_phase": "Initial Approach",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "ATC Equipment / Nav Facility / Buildings",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2074035",
+    "human_factors": [
+      "Troubleshooting",
+      "Workload",
+      "Confusion",
+      "Time Pressure"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Weight And Balance",
+      "Anomaly.Inflight Event / Encounter: Unstabilized Approach",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "ZZZ to ZZZ1. CA PF (Captain Pilot Flying), less than 300 hours in type. FO PM (First Officer Pilot Monitoring), less than 100 hours at this carrier. XXX souls on board. ZZZ RWY XXR. Flaps 5 takeoff. 26K thrust. Assumed temp 39C. 150,900 lbs. ZZZZZ SID. Night. Thin cloud layer at 5000 feet. Unrestricted visibility. This was a severe flight control malfunction. What follows is my best recollection of the event. ZZZ Tower cleared us for takeoff on RWY XXR. During initial climb, at 500 feet AGL, I began a hand flown right hand turn in accordance with the ZZZZZ Departure. As I deflected the yoke to the right, it snapped forcefully right, and I experienced an extreme, uncommanded roll rate. I was struggling with both hands to stop the yoke from banking us beyond 30 degrees. The yoke was still commanding a greater roll rate. Startle factor was tremendous. I could not verbalize any words to the FO (PM). There were no master cautions, no master warnings, and no annunciator lights. Then suddenly the yoke became very light. As I moved the yoke back toward center, the extreme uncommanded roll rate kicked in to the left. I was experiencing severe longitudinal instability, and I was completely task saturated. With the instability, it was a struggle just to hold the wings level. I started making rapid commands to the FO: “Bug Up Bug!” “Bug 200!” “Bug our speed!” ZZZ Departure then told us something about turning right to a fix, and contacting center. I told the FO: “No, advise ATC, flight control malfunction, present heading, 5000 feet.” While climbing on the 025 heading, I continued to give left and right yoke inputs to help with troubleshooting. Somewhere between 3000 ft and 5000 ft MSL I determined I could deflect the yoke left to make a left turn and the aircraft felt normal. However, when I moved the yoke back toward center, or if I had any yoke inputs right of center, it felt like my right aileron was going straight to the full up position. Wings level felt like I was trying to balance the roll axis on a needle point. Continual yoke inputs were required to keep the wings level. What was wrong? Aileron Jam? No, there isn’t any binding. Hydraulics? No, I would have an annunciator light. Bad PCU? No, the good PCU would overpower the faulty one. Feel and centering mechanism? No, left turns feel normal. I wanted the aircraft on the ground ASAP because I didn’t know how much longer we could maintain positive aircraft control; any further deterioration would likely be catastrophic. While on the 025 heading and 5000 feet, ZZZ assigned a right hand turn to some heading and I told the FO “No, we can only make wide left turns.” He informed ZZZ accordingly. ZZZ assigned us a left turn to heading of 270. I spun the bank angle selector to 10 degrees and began a shallow banked left hand turn. As I rollout, on heading 270, the yoke tries to overpower me again, but I anticipate it, and manage to level the wings. Nothing is improving, but it also isn’t getting worse. I’m adapting, anticipating, learning how to manage this longitudinal instability and the uncommanded roll rates. On crosswind, the FO asked me if I would like him to brief the flight attendants. This question helped bring me solidly back into focus. “Yes, tell the FAs we are returning to ZZZ, Precautionary Landing, 10 mins.” Why precautionary? I still had normal control of my vertical axis and lateral axis. Winds 350. Little aileron needed, if any, so I can keep firm pressure on the yoke, maintain positive control, and complete a safe landing. Then the FO asked me if I wanted him to talk to the passengers. “Yes, tell them shortly after takeoff we had a small indication up front so we are returning to ZZZ to let our maintenance team look at the aircraft. We’ll provide more information on the ground.” ZZZ then gave us a turn to heading 180. I share with the FO what I’m experiencing, and that I may need his help to give me more left aileron input. I asked him to notify dispatch and to include “aileron malfunction” in the text. Next, I ask the FO to look through the QRH for anything flight control and aileron related. We couldn’t find anything that fit our situation. Then I have the FO complete the After Takeoff Checklist, but keep the Flaps at 5, followed by the Descent Checklist. The FO asks if I wanted him to set up and brief the approach. “Yes.” Then I told him we will do Flaps 30, Autobrake 3, and to run the Before Landing Checklist. ZZZ is trying to give us a base turn. I want more distance so I have room to make a 10 degree banked turn, and to gently correct an overshoot. The FO relays to ZZZ that we want a 20 mile final. I overshoot base to final a little so we are on approximately a 340 heading to join. ZZZ asks if we can turn right at all? “No.” Controller says that is okay, that he will just give us a big left hand turn so we can rejoin. I tell the FO, “No, tell him we are joining from here. We will make it work.” Why? It is going to take me 6-9 minutes to make a huge left turn and I don’t know how much time we have before our problem gets worse. The priority is still to get on the ground ASAP. I hit the DATA button, see 4000 ft by the fix were pointing toward, and start making commands. “Bug 180...Flaps 10...Set 4000 feet...vertical speed down 1000 fpm...arm Approach Mode.” When he selected Flaps 10, the yoke started pulling left and right while the flaps were in transit, but I’m able to overpower the yoke and keep our wings level. What is going on? Flaps and ailerons are independent systems. This should not be happening. “Set 3000 feet, vertical speed down 1000 fpm...Gear down, Flaps 15” and with the Flaps 15 selection here goes the yoke oscillating left and right again. “Flaps 25...Flaps 30...Below the Line.” The yoke was pulling with each flap selection. I visually verify Gear Down and Green, Flaps 30, Speed Brake Armed. We are on the Glide Slope. There will not be a go around. Something inside told me I wanted a less aggressive brake application, so around 1000 feet I tell the FO to select Autobrakes 2. With continual lateral inputs I’m able to keep the aircraft balanced on the roll axis. At approximately 20 feet Tail Strike, Tail Strike, Tail Strike is flashing on my HUD. I relax a little back pressure. Smooth touch down. Fly the nose wheel down. CA “Manual Braking.” FO “Autobrakes Off.” We are tracking centerline and there is a sudden jerk/pull to the right. Very odd. Like a sudden rudder kick, a grabby brake, or a right hand gust but winds are 350. I’m able to correct with brake and rudder. We slow to a near stop and clear at [taxiway] 1. Airport rescue and fire fighting asks if we require any assistance. “Tell him negative and thank you.” ZZZ asks if we [are able to continue to gate]. “Yes.” Ramp clears us straight in to the gate. ZZZ Ramp authorizes us to park with DGS (Docking Guidance System) only. I set the brake and we complete our shutdown flow. I tell the FO to keep the door closed. I need a minute to get myself composed. The severity of what we experienced is kicking in. I make a quick PA, “Ladies and Gentlemen, I spoke to our maintenance team and they want to take this aircraft to the hanger for troubleshooting, so please gather all of your belongings, exit the aircraft, go to the top of the jetway, and we will have further instructions. Thank you again for your patience.” I had not really spoken to maintenance, but I knew the aircraft was done, and the FO and I were done. While the passengers were deplaning, I was able to finish my duties. I asked the FO to see if we had a tail strike. We did not. I called my dispatcher and he asked me if I landed overweight. This is when I was first aware that yes we landed overweight. I spoke to the Duty pilot, two local maintenance teams, and received a call from my Chief Pilot. The logbook entries took some time for me to complete, because I was trying to describe the malfunction with accurate wording, and because the aircraft maintenance log discrepancy blocks are character limited. With 8 discrepancy entries complete, we turned the aircraft over to maintenance and went home. Reflection 1) Both pilots were needed to meet the demands of the situation. This is exactly why we must keep two pilots at the controls. I was incredibly saturated with maintaining aircraft control, and intensely thinking through the malfunction and appropriate tasks. When I gave commands to the FO, I had to trust that he was completing them exactly as I asked. I was only able to divert my attention for very brief moments to verify the big items: ILS Identifier, Gear Down and Green, Flaps 30, Speed Brakes Armed. Everything else was a bonus. The FO did a magnificent job of executing PM duties. Further, he led me with appropriate questions that helped pull me from being overwhelmed to managing the situation, and he perfectly executed PAs that are normally performed by the CA. Reflection 2) It may have been the right hand flight spoilers that were deflecting to full stop, and not an aileron problem. This would help explain why left turns were fine, but right turns were not. I don’t know for certain because this fleet does not have synoptic pages. Reflection 3) After we were safely on the gate, I located two, less severe RH Aileron write ups approximately two weeks prior to this flight. If I had seen this information prior to the flight, I would have briefed it as a threat and experienced less startle factor when we experienced the severe uncommanded roll issue. Further, those write ups may also have been a flight spoiler issues but again, we pilots don’t know for certain without supporting evidence from a flight control synoptic page. Cause: TBD. Unknown mechanical malfunction resulted in aircraft longitudinal instability and extreme uncommanded roll rates. Suggestions: This fleet must be equipped with system synoptic pages. Synoptic pages provide critical information to pilots during an emergency. If we had a flight control synoptic page, we would have observed exactly what was happening with our spoilers and ailerons, and responded appropriately. As it was, we were in the blind and having to guess as to what was happening with the primary and secondary flight controls. Further, the flight synoptic page would have allowed us to create more precise write ups, thus focusing the efforts of our maintenance team, and returning the aircraft to service sooner. Additionally, my three day lookback in the aircraft maintenance log didn't reveal previous RH Aileron issues. From now on, I will do a two week review of the log.",
+    "synopsis": "B737-800 Captain reported severe flight control malfunction during initial climb that required substantial manual control to maintain wings level. Flight crew returned to departure airport and landed safely.",
+    "date": "202401",
+    "aircraft_model": "B737-800",
+    "far_part": "Part 121",
+    "flight_phase": "Initial Climb",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2067853",
+    "human_factors": [
+      "Confusion",
+      "Distraction",
+      "Situational Awareness",
+      "Time Pressure",
+      "Workload"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Inflight Event / Encounter: Weather / Turbulence",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "Upon passing the final approach fix on the RNAV XXL, we made the final configuration to the aircraft by selecting Flaps 30. At that time, the yoke of the airplane started to shake very badly. Right after it started to shake, the aircraft did an uncommanded pitch down. The pilot flying immediately stated to make the correction and the aircraft then went into a steep pitch up. I then assisted the pilot flying in bringing the nose to level. At that moment, the aircraft went into another uncommanded pitch down. I told the pilot flying to go around and we started a left climbing turn. I advised the tower that we were going around and that we needed an altitude above the overcast layer. I was directed to call Departure. I advised them that we had an unknown control issue and that we needed an altitude above the cloud layer. They cleared us to 7000 feet. Once above the cloud layer and a brief moment of flying, the pilot flying stated that the flight controls appeared to be operating normally. I we requested a diversion to ZZZ1 where we landed without incident. Cause: I think icing on the Horizontal Stabilizer may have been the issue. Suggestion: We conducted the flight according to all SOP's. All anti ice measures were used. There was nothing that we did to cause this incident.",
+    "synopsis": "Beechjet 400 Captain reported a loss of flight control while on initial approach. The Captain stated the aircraft began to pitch down then up before it was recovered for a missed approach. Flight icing was present.",
+    "date": "202312",
+    "aircraft_model": "Beechjet 400",
+    "flight_phase": "Initial Approach",
+    "reporter_type": "Captain",
+    "primary_problem": "Ambiguous",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2063217",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical"
+    ],
+    "narrative": "I was conducting IOE with a new hire FO (First Officer) and we had planned & briefed a no AT (Auto-Throttle) takeoff as part of his training. FO was PF (Pilot Flying). Initial takeoff roll was normal. Above 100 knots and approaching V1 we received an CONFIG AP EICAS with associated master warning & “Config Autopilot” aural warnings. What seemed like simultaneously we also heard a continuous AP (Autopilot) disconnect cavalry charge. While this was occurring the aircraft began to rotate while still prior to V1. I immediately announced that I had control and inputted nose down side stick input to prevent the pitch from increasing any further and kept pitch attitude flat until speed/energy increased and then transitioned to a normal climb pitch. Once at a safe altitude I transferred control back to my FO who continued to hand fly the aircraft. After the aircraft was cleaned up and we were climbing thru what I estimate to be approximately 4-5000 ft. we experienced another uncommanded AP engagement followed by what appeared to be an immediate disengagement based on the AP disconnect cavalry charge occurring immediately. We silenced the warning with the AP push button and FO continued to hand fly. Above 10000 ft. the FO and I discussed turning the AP on and I agreed we could attempt it. My finger went up to the AP switch on the FCP and the AP immediately engaged before I even had actually pressed the button but had only just barely touched it. I took control and disconnected the AP and attempted to reproduce what had just happened but from there on out the AP button and system operated normally. We elected to continue the flight to ZZZ which progressed without further incident. Shortly after the first two uncommanded AP engagements I did press them “Pilot Event” push button to flag the data. This was written up in the Maintenance logbook and I briefed Maintenance Control on what occurred upon arrival to ZZZ. At no time during any of the uncommanded AP engagements did I or my FO have our hands anywhere near the FCP, nor to the best of our recollection did we disengage the AP - each time it appeared to do so on its own, though it happened so fast neither of us can say for sure if we had either pressed the AP Disconnect push button on the sidestick or made any sidestick inputs that may have kicked the AP off. Based on what happened, my educated guess is that we had a faulty AP switch on the FCP that was causing the AP to engage and disengage on its own. We left the aircraft with ZZZ Maintenance who indicated they would begin troubleshooting the issue.",
+    "synopsis": "Air carrier pilot reported uncommanded autopilot engagement during departure climb.",
+    "date": "202312",
+    "aircraft_model": "A220-300",
+    "far_part": "Part 121",
+    "flight_phase": "Climb",
+    "reporter_type": "Captain",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2060971",
+    "human_factors": [
+      "Human-Machine Interface",
+      "Troubleshooting"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "We picked Aircraft X up from maintenance out of ZZZ. We were unable to identify what maintenance had exactly done due to data needing to be entered in electronic logbook. All preflight checks were performed and checked out well. We had an uneventful takeoff and climb out. On climb out we noticed our radar altimeter was acting up and saying it was at - 5 feet. Everything else looked normal. We were unable to retrieve TA/RA we had TA only. Everything was still ok, but we began to wonder what warning indications we would get during the descent with lower power setting and no gear down or flaps put in. As we started our descent from FL410, my Captain noticed that by reducing to flight idle, we had a loud gear horn, which we expected. We continued our descent down, and knew we would need speedbrakes to slow down and descend to prevent the gear horn from going off at flight idle. My Captain started to use the speedbrakes at FL180. The airplane abruptly went into an uncommanded 50 to 60 degree bank to the left with the autopilot still engaged. My Captain stowed the speedbrakes and the aircraft returned to straight and level flight. All speedbrakes panels on both sides were indicating in the out and up position when we did this. We elected to continue the approach and not use speedbrakes. We got configured with flaps and gear as speeds allowed to slow down and descend on the approach. The rest of the approach and landing was uneventful. Narrative: 2 I was pilot flying. The plane was in Maintenance in ZZZ for several days and we were unable to determine what work was performed as the electronic logbook only displays “ data to be entered”. This was the first flight after maintenance. Preflight checks of control surfaces were normal with no discrepancies noted. After takeoff, we noticed the radar altimeter was not working and it remained so for the entire flight, indicating-5 feet elevation. As a result, the TCAS automatically stayed in TA mode only. The RA test button was pressed and after the full test, the RA still was showing -5 and TA ONLY still displayed. As a result of this, the gear horn would sound whenever we went to idle thrust with the gear up. In an unrelated issue, on descent through about FL180, I deployed the spoilers about half deflection with the autopilot engaged and the aircraft rapidly rolled to the left to a 50 Degree bank. Closing the spoilers removed the problem and the autopilot returned wings level. The flight controls display was indicating all spoilers deployed. We continued the flight without using spoilers and landed safely. This 680 fleet routinely has many serious maintenance issues and I’ve had more emergencies in this fleet than any other flying I’ve done in my past 10000 hours. I don’t feel these old aircraft are safe and yet Company X continues to operate them.",
+    "synopsis": "Flight crew reported during flight they experienced several equipment issues. While on descent deploying spoilers, aircraft made a rapid inadvertent roll. The flight crew regained control of the aircraft and landed safely.",
+    "date": "202312",
+    "aircraft_model": "Cessna Citation Sovereign (C680)",
+    "far_part": "Part 135",
+    "flight_phase": "Descent",
+    "reporter_type": "First Officer",
+    "primary_problem": "Procedure",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2059459",
+    "human_factors": [
+      "Situational Awareness",
+      "Troubleshooting",
+      "Communication Breakdown",
+      "Workload",
+      "Troubleshooting",
+      "Confusion"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation - Altitude: Excursion From Assigned Altitude",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "I just wanted to tell what happen on my Citation flight from ZZZ2 to ZZZ1. The citation was an old 550 that's been modified so many times they can become dangerous. The flight took of and while I was in flight in IMC we started getting instrument errors with the attitude Gyro and the captain side started failing the auto pilot gets info from the flight director and kicked off and nose down effect happen. I immediately corrected everything and descended below RVSM to stay safe and gained control just to reset everything back up and I was going along fine and this time it happen again with runaway trim. I then pulled the circuit breakers to gain control and let ATC know what was going on as they were great to work with. Once I gained control back, I just hand flew the aircraft as the whole captains side instruments were basically out. I had vertical speed, and the HSI and the GPS. I had to then use the co pilots instruments till I landed. The issue we could when we landed was the operator installed a remote inverter switch on the co pilots arm rest in a bad position and it must have gotten hit and turned off. I didn’t get any cass message or any light on the panel saying what was wrong. So hopefully the FAA might want to start limiting all these mods like this to keep stuff like this from happening again. Narrative: 2 While flying from ZZZ2 to ZZZ1 at 36000 ft. while in contact with ATC, the autopilot suddenly failed to maintain altitude. As the pilot not flying, I was covering the radio. I notified ATC and requested to leave RVSM airspace. We were cleared to 28000 ft. We stabilized the aircraft and continued at 28000 ft. to ensure safety. After transitioning to ZZZ, the PIC (Pilot in Command) attitude indicator tumbled. As we were troubleshooting, the autopilot suddenly began a rapid bank to the left and a diving attitude. With the PIC dealing with a tumbled gyro, I took the controls, depressed the autopilot disconnect, and held the disconnect depressed as if for run away trim. I then told the PIC to pull the pitch trim circuit breaker and notify ATC. We were cleared to 20000 ft. and ATC queried if we needed assistance. With the autopilot disabled and circuit breaker deactivating the trim I was able to manually fly the airplane. We continued our descent and upon passing 18000 ft. we entered VMC and I was able to continue manual control with visual flying to ZZZ1 with no further deviation or issue. The aircraft was turned over to maintenance.",
+    "synopsis": "Cessna 550 flight crew reported a loss of Captain's primary flight instruments and uncontrollable elevator trim causing a loss of control. The Captain recovered the aircraft and landed safely using the co-pilots flight instruments.",
+    "date": "202312",
+    "aircraft_model": "Citation II S2/Bravo (C550)",
+    "far_part": "Part 91",
+    "flight_phase": "Cruise",
+    "reporter_type": "Captain",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2056126",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "While at 7,000 ft., flaps up, 210 knots and autopilot (AP) engaged, just prior to turning to final approach course, jet annunciated a “Roll Authority” caution, accompanied by a right roll off of approximately 30 degrees. FO airspeed stayed constant at approximately 212 knots. PF disengaged AP, and we both went through upset procedures. Aircraft was controllable within a few seconds of AP being disengaged and upset procedures accomplished. Roll authority checklist was referenced, and AP was left off for the remainder of the flight. There was approach traffic approximately 4 miles ahead of us on final, but airplane behavior and AP reaction suggests wake turbulence was not the cause. Narrative: 2 On approach, at 7,000 feet, with Autopilot A engaged, the aircraft suddenly started to roll and the warning \"roll authority\" was present. We were in mostly smooth air at the time and it did not feel like wake turbulence. I clicked off the autopilot and for a few seconds it felt like I did not have full control of the airplane. Control very quickly came back and we landed without incident. We ran the appropriate checklist, which is not at all helpful as far as providing ideas as to what to do (such as to not engage the autopilot). We did not declare an emergency as we had full control of the airplane and thought it was just an autopilot failure. In retrospect, I would declare an emergency next time as I suspect there was a flight control issue.",
+    "synopsis": "B737 flight crew reported a momentary loss of aircraft control during final approach at 7,000 ft. The aircraft rolled to the right approximately 30 degrees with the autopilot engaged. The crew disengaged the autopilot and regained control of the aircraft.",
+    "date": "202311",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Final Approach",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2055349",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Inflight Event / Encounter: Wake Vortex Encounter"
+    ],
+    "narrative": "After takeoff from ORD we encountered wake turbulence from a 737 that departed ahead of us. ATC vectored us on a northerly heading and directed us to contact an unusual Departure frequency. While I was tuning the new frequency, I felt a yawing motion, and challenged the FO (First Officer), who was flying. The FO indicated the yawing was not their doing, and we realized the rudder trim was fully deflected to the left. The FO maintained control of the aircraft and called for the Rudder Trim Runaway QRH. I searched the table of contents of the FLT CONTROLS section and at first did not locate the procedure. After reviewing the index, I found Aileron or Rudder Trim Runaway, page XX - XY. Following the QRH, I was able to re-center the rudder trim, and the runaway did not persist. In the decision tree, under “Trim runaway persists: No” it says operate the trim switch with caution for the remainder of the flight. I directed the FO to not used the trim again as a precaution. The runaway did not reoccur for the rest of the flight. We coordinated with Dispatch. Given the QRH did not mention diverting, we asked for confirmation to continue to ZZZ. Dispatch informed us that there was another aircraft available at ZZZ1 and that we should divert so we could continue with a different aircraft. This is because Maintenance would not be available in ZZZ. We informed ATC, and prepared for an approach at ZZZ1. Before beginning the approach, we received another message saying that the plan to go to ZZZ1 would not work and that we should continue to ZZZ. We had an abundance of fuel, so we changed our destination again to ZZZ, and made a normal approach to landing. I do not think there is something we could have done to prevent the malfunction. To our knowledge we did not deviate from any clearances or procedures. Reflecting on the event, if the situation seemed that it was going to turn worse, I would have declared an emergency. Upon reflection, I realize there is an argument to be made that we could have declared as a precaution. At the time, we determined since the malfunction seemed momentary, that we did not require priority handling, nor was safety at stake, it was not required. Having discussed the event after the fact, we are concerned that crews may not be aware that the “Aileron or Rudder Trim” procedure exists. This makes us concerned that crews may inadvertently use the wrong procedure in the same situation. We also noticed that the “Aileron or Rudder Trim Runaway” QRH does not reference the “Uncommanded Yaw Motion” QRH although the opposite is true. “Uncommanded Yaw Motion” does reference “Aileron or Rudder Trim Runaway.” Narrative: 2 During initial climb after departing ORD 9C/FF on runway heading, was given a left turn to heading 360. During this turn, the Captain, pilot monitoring, and I observed the PFD (Primary Flight Display) inclinometer, “the brick,” move toward the right. When the Captain prompted me, I responded that this yawing occurred without a corresponding rudder pedal or thrust lever input by me. Glancing at the rudder trim gauge, we noted a full left rudder trim indication. I called for QRH Rudder Trim Runaway procedure. The QRH steps were followed and the rudder trim knob was rotated by the Captain to recenter the rudder trim. Because the trim runaway condition did not persist, the QRH indicated that the trim switch should be used with caution for the remainder of the flight. We agreed that we should notify Dispatch and did so. Dispatch directed a change to our destination for operational reasons and ATC, Flight Attendant and passengers were subsequently notified. Delay vectors were requested to create time. Destination weather was obtained, and appropriate briefings, checklists and arrival procedures were completed. Dispatch subsequently notified us that this destination change would no longer be necessary and we should proceed to original destination. Once again, ATC, Flight Attendant and passengers were notified. Once again delay vectors were requested, destination weather was obtained, and appropriate briefings, checklists and arrival procedures were completed. A normal approach and landing were completed without event. At present, the QRH for Uncommanded Yaw presents a note: “See Aileron or Rudder Trim Runaway in Flt Controls page XX - XY if problem is actually a Runaway Trim.” There is no similar cross-reference to Uncommanded Yaw in the QRH procedure for Aileron or Rudder Trim Runaway.",
+    "synopsis": "CRJ-200 flight crew reported experiencing a runaway rudder trim issue shortly after encountering wake turbulence. The flight continued to destination after successful troubleshooting of the rudder trim anomaly, but the flight crew stated that the QRH was missing references to perform other procedures that were related to the issue.",
+    "date": "202311",
+    "aircraft_model": "Commercial Fixed Wing",
+    "far_part": "Part 121",
+    "flight_phase": "Initial Climb",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2055188",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Inflight Event / Encounter: Wake Vortex Encounter"
+    ],
+    "narrative": "While passing approximately 1000 ft. MSL in a right turn, the aircraft banked to around 35 - 40 degrees. We got the aural “bank angle” which only sounded once. The FO (First Officer) quickly brought the aircraft back to 30 degrees. The FO was following the flight director the entire time during departure. We took off behind another 737 which was well airborne by the time we took the runway. In my opinion, the excess bank angle was either due to a momentary fly-through of a wake or due to a gust at altitude. Narrative: 2 Start, taxi, takeoff was all normal. The flight director was being followed into a right hand turn to a 030 heading, per ATC instructions prior to takeoff. While in the bank, the aircraft began to roll, uncommanded, more to the right. “Bank angle” was annunciated by the computer. The roll didn't exceed 35 - 40 degrees of bank, before being brought back to flight director commanded roll. There was no change in climb pitch or airspeed. The rest of the flight was uneventful. Takeoff was behind another 737, with sufficient separation. The other aircraft was airborne prior to our aircraft being cleared for takeoff.",
+    "synopsis": "B737 flight crew reported receiving a bank angle alert after takeoff that was quickly corrected. The flight crew believes this may have been caused by either wake turbulence from a preceding aircraft or a gust at altitude.",
+    "date": "202311",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Initial Climb",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Ambiguous",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2042301",
+    "human_factors": [
+      "Situational Awareness",
+      "Confusion",
+      "Situational Awareness",
+      "Confusion",
+      "Workload"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy"
+    ],
+    "narrative": "I was hand flying our departure out of ZZZ at around 5,000 ft. when I noticed I needed more back pressure on the yoke to continue the climb angle. I verbalized to the First Officer that something felt wrong and then noticed the stab trim continuing to go nose down. I followed the memory item for stab trim runaway and pressed the stab trim disconnect switch on the yoke. The stab trim and mach trim caution messages came into view. In the heat of the moment while I was hand-flying an out of trim airplane we started the stab trim caution QRH. We followed the checklist and re-engaged the stab trim and it worked properly the rest of the flight. After landing I contacted Dispatch and Maintenance Control and made an entry in the logbook. It wasn't until later that I realized we should have done the stab trim runaway QRH instead of the stab trim caution QRH. CA (Captain) was task saturated with flying the out of trim airplane and the wrong checklist was completed. Narrative: 2 The Captain was PF (Pilot Flying) and was hand flying our departure out of ZZZ at approximately 5000 ft. when he noticed the need for additional back pressure increasing to continue our climb angle. He verbalized that fact to me as PM (Pilot Monitoring) that something was wrong and we noticed the stab trim continuing to go nose down. The Captain disconnected the stab trim per the memory item for the runaway condition by pressing the stab trim disconnect on the yoke. We now had a STAB TRIM and MACH TRIM caution messages and we ran the QRH checklist for the STAB TRIM caution which re engages the trim and we re-trimmed the aircraft’s and the trim worked properly for the remainder of the flight. After landing the Captain contacted Maintenance Control and Dispatch and made an entry to the logbook. After considering the events we decided we should have run the STAB TRIM Runaway QRH checklist instead of the STAB TRIM Caution QRH. STAB TRIM Runaway cause was unknown, however since the phase of flight was climb out from the terminal area it was a high workload time and in the moment the caution message was the indication both the Captain and I focused on to begin trouble shooting to correct the flight control condition and manage the circumstance. Once the condition was corrected with the QRH checklist and the flight completed with no return of the condition or other problems, we had time to debrief and consider we may have needed to run the other QRH checklist for STAB TRIM runaway.",
+    "synopsis": "CRJ-700 flight crew reported selecting the wrong checklist when they experienced a stabilizer trim runaway on climb out. The problem was corrected and the flight continued to destination.",
+    "date": "202310",
+    "aircraft_model": "Regional Jet 700 ER/LR (CRJ700)",
+    "far_part": "Part 121",
+    "flight_phase": "Climb",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Human Factors",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2032428",
+    "human_factors": [
+      "Workload",
+      "Troubleshooting"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical"
+    ],
+    "narrative": "I was the pilot flying and departed ZZZ Runway XXL. As I began climbing out, I noticed the aircraft required forward pressure on the side stick. Once I leveled off, and was level on the flight directors, the aircraft still required forward pressure to maintain level flight. The aircraft would constantly pitch up. We were given a higher altitude and I climbed to it. All the while having to push slightly forward on the side stick in the climb. I engaged the autopilot and it maintained the climb and then cruise. Once our workload was reduced I contacted dispatch and maintenance on the satellite phone. I told them that when the autopilot was off, the aircraft required forward pressure on the side stick. Both Flight Directors were indicating the same. Also, when the FO flew, he noticed and felt the same problem. Maintenance had me disconnect the autopilot while in level flight and I noticed the airplane again pitch up. We all agreed the safest course of action was a return to ZZZ. Maintenance also noted that as we burned fuel and the CG changed, the aircraft could be harder to fly manually. We notified ATC that we would be returning to ZZZ. We also [requested priority handling] as we had some sort of issue with pitch trim in manual flight. I used the [priority handling] call button and gave the flight attendants a heads up. I told them to expect a normal approach and landing. I let them know they would also see emergency vehicles on our landing roll out. We had a long final for XXL at ZZZ and configured early. As I turned the autopilot off, the aircraft still wanted to pitch up. We landed uneventfully back and ZZZ and taxied to our gate. I entered the issue in the logbook and also spoke with the two mechanics that met our aircraft at the gate.",
+    "synopsis": "A320 Captain reported experiencing constant uncommanded pitch up movement while on manual flight during climbout requiring forward pressure. The flight crew contacted Dispatch and Maintenance and decided to return to the departure airport.",
+    "date": "202309",
+    "aircraft_model": "A320",
+    "far_part": "Part 121",
+    "flight_phase": "Climb",
+    "reporter_type": "Captain",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2031640",
+    "human_factors": [
+      "Distraction"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation - Altitude: Excursion From Assigned Altitude",
+      "Anomaly.Deviation - Speed: All Types",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "Captain was Pilot Flying with autopilot on at cruising altitude of FL330. The aircraft suddenly went into a dive and heard loud overspeed warning indicator aural. Captain said his airspeed decreased and was indicating around 70 kts. My airspeed was about 10 kts into the zipper, an overspeed. Captain said he had a bad ADC and transferred me the controls, he then selected ADC 2 on switching panel to agree with my speed. At this point, the aircraft lost 400 ft. When I took control of the aircraft, it was in an overspeed state and nose down pitch. I asked the Captain to tell ATC that we need lower and a block altitude. He notified ATC and also let them know of our malfunction. ATC gave us a block altitude between FL300 & FL280. As I continued to descend, the speed wasn’t bleeding off as quickly as I liked and I slowed the descent rate down to reduce the airspeed. At this point, I realized our auto throttles were also INOP. So I reduced the power and called for the unreliable airspeed checklist. The Captain read me the proper pitch and power setting for the descent configuration. I flew those pitch and power settings. I arrested the descent at FL290, then turned the auto pilot back on and the airplane held altitude, and I adjusted thrust to maintain proper airspeed. Captain then ran ECAMS and QRH and we concluded that ADC 1 had failed and with it the auto throttle system, the FADEC system, fuel CG transfer system, and yaw damper had also failed with it. We then requested a climb up to FL330 and completed the flight with out further incidents. The cause of this event was due to an aircraft malfunction. This aircraft was written up for the exact same malfunction on the prior flight. If Maintenance may have been able to diagnose and fix the malfunction correctly then it may not have happened. We knew about the write up and even had one of the previous pilots jumpseat on our flight and he explained it to us. The only I think we as pilots could have done differently is that we should have had the number 2 autopilot engaged instead of the number 1 autopilot; that way, when the ADC 1 failed it, wouldn’t have affected the aircraft state. Narrative: 2 Flying at FL330 Captain PF (Pilot Flying) on autopilot 1. ADC 1 computer failed. Yaw damper 1 and auto throttles disconnected and Captain’s airspeed indicator was at about 70 kts indicated. Autopilot started to nose over to stay on speed. I handed jet to FO (First Officer) as his air data seemed accurate. Through the noise of all the warnings going off, we noticed airplane descending and speeding up into the overspeed zipper. FO adjusted power and I told Center we are descending and need a lower altitude. He cleared us immediately and was kind enough to give us a block altitude of FL280 to FL300, we chose FL290. FO did an outstanding job getting everything under control on speed, on altitude, and on his autopilot. Used unreliable airspeed checklist. Next, we went through QRH. Yaw damp 1 was off, N1 faulted and had to set to alternate per ECAM, Captain ADC to number 2, and auto throttles off. Yaw damp and auto throttles wouldn’t reengage. Writing this due to descent prior to clearance, but they gave quickly plus ATC gave us priority handling for a few minutes. No emergency declaration and back to normal altitude once all under control. ATC was very helpful and accommodating. Thank you. Nice team work.",
+    "synopsis": "Air carrier flight crew reported ADC failure inflight causing temporary aircraft loss of control.",
+    "date": "202309",
+    "aircraft_model": "A300",
+    "far_part": "Part 121",
+    "flight_phase": "Cruise",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2030181",
+    "human_factors": [
+      "Situational Awareness",
+      "Workload",
+      "Distraction",
+      "Workload",
+      "Distraction",
+      "Situational Awareness"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Airspace Violation: All Types",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Inflight Event / Encounter: Weather / Turbulence",
+      "Anomaly.Inflight Event / Encounter: Loss Of Aircraft Control"
+    ],
+    "narrative": "Departed Runway XXC. On climb out we get a stabilizer trim malfunction as we enter IMC weather with thunderstorm cells nearby. We do the memory items, run the QRC, QRH, and keep the autopilot and autothrottles off as directed per the procedure while climbing to avoid and deviating around thunderstorms in IMC conditions. The malfunction does not continue, and aircraft flies normal. The climb is continued to avoid weather and to gain altitude so that if a malfunction occurs again, there’s altitude to recover. After that we level off, ACARS message Dispatch, and get a phone patch to Maintenance Control. I do not know if another trim malfunction will occur or not during flight. We assessed the situation, balanced the task loading, and communicated with all available resources. Also, maintained aircraft control, analyzed the situation, took the appropriate action, and landed when the situation permitted. A joint decision between Dispatch and the Crew was made to divert to ZZZ1 and not fly back through the weather we just came through to return to ZZZ. Dispatch sends us the divert information, and we use the divert planning checklist. We calculated performance data for a Flaps 15 landing and also calculate brake cooling temperatures prior to landing. Landed in ZZZ1 without incident, and it was during the debrief with a Supervisor I realized my error of unintentionally flying at FL 340 without using the autopilot in RVSM airspace. I was in high task saturation the whole departure phase. My biggest concern was staying safe by accomplishing the applicable QRH procedure and avoiding storm cells. We could have asked each other where we were in regards to risk management. Also, would it be possible to add “check RVSM requirements” on the divert section of the checklist? It’s a huge reminder during task saturation. Narrative: 2 We departed Runway XXC out of ZZZ with weather off the departure end. There were thunderstorms closing in on the field from the north and the Captain was flying. Around 400 ft AGL the aircraft pitched up to about 20 degrees followed by a nose down pitch and then another nose up pitch to about 20 degrees. The trim would run in the direction that the Captain’s side electric trim was selected for. Around 600 ft AGL the Captain said something like “I think we have runaway trim”. The Captain made a right turn to our assigned heading which got the nose down. The Captain immediately performed the memory items but did not move the Stab Trim Cutout switches because the aircraft was under control now and the trim had stopped moving. I, the F/O (First Officer), tried my electric trim and both directions worked normally. We continued to climb and deviate around weather. We ran the QRC and QRH and began to fly towards our destination and continued climbing out of the weather. Once we leveled off, we notified Dispatch through ACARS of the situation, we told ATC, and we were able to get a hold of Maintenance. Both Pilots and the Dispatcher decided to divert to ZZZ1. We took turns hand flying the aircraft the rest of the way. We briefed our arrival and approach and what we would do if the trim began to run again and what we would do in case of a go-around. We had an uneventful Flaps 15 landing and taxied to the gate. Maintenance met us at the gate, and we deplaned normally. Not until after landing did we realize that we had flown into RVSM airspace with the autopilot off. Although we did not deviate from our assigned altitude by more than 1000 ft, we were so task saturated that we had completely forgotten about RVSM requirements. A note on the QRC or QRH or even diversion checklist about airspace requirements would've caught the error.",
+    "synopsis": "Air carrier flight crew reported flying in RVSM airspace with the autopilot off due to stabilizer trim issue.",
+    "date": "202308",
+    "aircraft_model": "B737-700",
+    "far_part": "Part 121",
+    "flight_phase": "Initial Climb",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Human Factors",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2025809",
+    "human_factors": [
+      "Communication Breakdown"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Weight And Balance",
+      "Anomaly.Deviation / Discrepancy - Procedural: Published Material / Policy",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR",
+      "Anomaly.Inflight Event / Encounter: Other / Unknown"
+    ],
+    "narrative": "I was the Captain on Aircraft X. Aircraft X operated from ZZZ1 to ZZZ2. In cruise flight no turbulence, north of ZZZ the control column snapped forward and back to neutral very quickly. I assume the column went forward around 30 percent of its half range with neutral being zero. It was very sudden but caught both pilot's attention. I currently have around 6000 hours in the EMB-170 series aircraft and never witnessed the control column act in this manner. The autopilot did not disconnect, there was no EICAS messages. It did appear to have slightly nosed down but it was so sudden it was barely noticeable. I did note before this anomaly occurred the trim was 3.0 and after was at 3.4. Right after this anomaly occurred I took the controls and disconnected the autopilot. I hand flew the aircraft for a few minutes and the aircraft handled normally. Note: Our cruise altitude was FL280 out of RVSM. I then discussed with my FO (First Officer) if this aircraft is safe to continue flight. We both agreed that it couldn't have been the autopilot with such a sudden movement. Worse case it could be an elevator issue electronically/ACE (Actuator Control Electronics), or hydraulic/PCU (Power Control Unit). We decided to be safe and land. Closest airport was ZZZ3 but that would have required a rapid descent. ZZZ4 was straight ahead and 100 NM. I was the flying pilot at this moment, First Officer got the FMS loaded and performance landing numbers. All checklist were ran, the approach was briefed. I briefed the passengers and cabin crew of the divert. The reason was a control anomaly and that the aircraft was operating normally, this is a precautionary diversion. I realized the aircraft was going to have an overweight landing. I then [requested priority handling] as per SOP. I had the choice to burn fuel below max landing weight or land overweight. I chose the latter, having a flight control issue. I landed the aircraft very smoothly. Pulled the aircraft off the runway and had the Airport Fire and Rescue check the aircraft. Note: An Autoflight Control System Fault Fail message did appear on the EICAS upon landing. I then taxied to the gate normally. Suggestions - I had a choice to continue or to land. After First Officer and I discussed worse case being a ACE or PCU problem, Autopilot malfunction or something as small as a channel failure and the backup transition was not the smoothest. I chose to land not knowing what the problem was leaning toward the safest option.",
+    "synopsis": "EMB-175 Captain reported a flight control anomaly where the control column moved momentarily during cruise flight without an EICAS warning message in flight. The crew diverted to an alternate airport and landed safely overweight.",
+    "date": "202308",
+    "aircraft_model": "EMB ERJ 170/175 ER/LR",
+    "far_part": "Part 121",
+    "flight_phase": "Cruise",
+    "reporter_type": "Captain",
+    "primary_problem": "Procedure",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2025627",
+    "human_factors": [
+      "Workload",
+      "Time Pressure",
+      "Troubleshooting",
+      "Time Pressure",
+      "Workload"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance",
+      "Anomaly.Ground Event / Encounter: Other / Unknown"
+    ],
+    "narrative": "Pushed back from Gate XX. Started number one engine with no problems. Got permission from ramp to taxi to Spot X. Once we got the taxi clearance from Ground, we taxied onto [Taxiway] 1 and started number 2 engine with no abnormalities. We got clearance to take off. CA (Captain) advanced the thrust to 40% N1, all normal. CA advance thrust to TOGA and called for \"check thrust\". FO (First Officer) who was Pilot Monitoring didn't have time to say anything because as soon as the engines reached TOGA a violent vibration shook the aircraft, and then shoved us to the right. 1-2 seconds later engine 2 fail came on the EICAS and N1 showed engine failure while at 5-10 kts. We rejected the takeoff, told Tower, and slowly taxied off the runway. We found a place to sit to run checklist, contact Maintenance, Company, flight attendants, and passengers. Once we got the situation under control with checklists done we returned to the Gate. Cause: engine age maybe? Suggestions: always follow procedures, it saves lives. CA and FO were on top of what happened and responded quickly and correctly. Narrative: 2 Standard and to procedure push off and start up of both engines, no abnormal indications during start up or through taxi. Line up and wait on Runway XXL, once cleared for takeoff, Captain (Pilot Flying) advanced thrust levers to 40%, no abnormal indications, then advanced thrust levers to TOGA and called \"check thrust\". We had just started the takeoff roll, I was monitoring the engine indications, about to call \"thrust checked\" when there was a sudden violent vibration, feeling of drag and unsteadiness on the right side. Received EICAS message of \"ENG 2 FAIL\" and \"FAIL\" indication on ENG 2. Per procedure, Captain brought the thrust levers back to idle & rejected takeoff. I informed Tower that we had an engine fail and were rejecting the takeoff, instructed by Tower to slow taxi down to the [Taxiway] 1 intersection to exit Runway XXL & asked if we needed any assistance. After confirming with the Captain, informed Tower we did not need any assistance at this time & was instructed to contact Ground after exiting the runway. After speaking with Tower, I checked with the Flight Attendants, everyone was okay in the back and confirmed no smoke or fire was emitting from ENG 2, let them know we had to reject the takeoff and would need to run some checklists & then return to gate, number 1 Flight attendant made a PA. While we continued our slow taxi down to [Taxiway] 1, I contacted Ops to get a return gate and was given [Gate] XX (the gate we had pushed from). Once clear of the runway we contacted Ground letting them know we needed to return to gate XX via Spot XXX, but needed to run some checklists first. Was instructed to taxi via [Taxiways] 2 3 and hold on 3 to run our checklists, but prior to turning onto 3, was instructed to just hold on 2 to run our checklists, and asked if we needed Fire & Emergency to meet us at the gate. Confirmed we'd hold short of 3 on 2 and get back to them about Fire & Emergency after running the checklist. While we were taxiing several aircraft confirmed we did not have any exterior smoke or fire on the #2 engine. Once stopped, Captain made a PA informing passengers of situation and that we would be running some checklists & then returning to our gate. Accomplished QRH ENG 2 FAIL checklist & contacted Maintenance. Confirmed no other actions were required at that time. Informed Ground we would not need Fire & Emergency and ready to return to gate, instructed to taxi via 3. Ramp cleared us through Spot X and to the gate. Once back at the gate we communicated with Dispatch. Maintenance met us at the gate, Captain made appropriate MEL entry. After communicating with Maintenance and Dispatch we deplaned.",
+    "synopsis": "EMB-175 flight crew reported a violent vibration and ENG 2 FAIL message during takeoff roll. The crew rejected the takeoff and returned to the gate where the aircraft was turned over to maintenance.",
+    "date": "202308",
+    "aircraft_model": "EMB ERJ 170/175 ER/LR",
+    "far_part": "Part 121",
+    "flight_phase": "Takeoff / Launch",
+    "reporter_type": "Pilot Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2023665",
+    "human_factors": [
+      "Workload",
+      "Troubleshooting"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Less Severe",
+      "Anomaly.Deviation - Speed: All Types",
+      "Anomaly.Deviation / Discrepancy - Procedural: FAR"
+    ],
+    "narrative": "Immediately after departure from ZZZ, the Captain (CA) Pilot Flying (PF) noticed no response while selecting nose down electric stabilizer inputs. PF asked Pilot Monitoring (PM) to attempt nose down electric trim as well to no avail. Both CA and First Officer (FO) controls had no nose down trim capability but electric trim and auto trim did work for nose up inputs. The CA (PF) directed the PM to request a vector from ATC and to maintain 8000 ft. and 250KIAS to establish a controllable flaps up/gear up flight regime. During the climb and level off, it was also determined that the auto-throttles did not respond appropriately to FMC or Mode Control Panel (MCP) speed window inputs. The last correct input from the auto-throttles was upon depressing the TOGA buttons for takeoff where it was apparent that the throttles were essentially in a \"hold\" mode. As a result, airspeed reached between 250-260KIAS during the climb prior to recognizing the auto-throttles were also inoperative. Because of workload concerns, initially the CA opted to [request priority handling] while determining the available control ability and choosing the appropriate checklist. Once leveled off and manually trimmed to a straight and level attitude, the flight controls and radios were transferred to the FO as planned during the Pre-Departure briefing. The CA then took the role of PM and handled the stabilizer trim inoperative, overweight landing, and non-routine landing checklists while communicating with Dispatch, Flight Attendants, and Passengers. A flaps 15, overweight (154k GW) landing was executed. We rolled to the end of the runway uneventfully where ZZZ fire and rescue met the aircraft for a hot brakes inspection. With company maintenance concurrence, we decided that there was no concern taxiing under our own power to parking. Brake temperatures were monitored by safety crew and where they continued to follow us to the gate. Recent 737 MAX training with emphasis on trim runaway situations played a substantial role in the safe and expeditious recognition of the aircraft malfunction. As a result, both CA and FO were very well prepared to execute the appropriate checklists without further incident.",
+    "synopsis": "B737 pilot reported stabilizer trim and autothrottle malfunctions. Flight crew returned to departure airport and landed uneventfully.",
+    "date": "202308",
+    "aircraft_model": "B737-800",
+    "far_part": "Part 121",
+    "flight_phase": "Takeoff / Launch",
+    "reporter_type": "Captain",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2021291",
+    "human_factors": [],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical"
+    ],
+    "narrative": "While cruising at FL320 (about 40 minutes after departure) the trim wheel started moving backwards and the speed moved from cruise speed to 230 knots by itself. We scanned the aircraft while making sure we were not getting into a stall situation. The LE (Leading Edge) FLAPS TRANSIT light was on and the number 4 amber light in the upper flight controls panel was also on. We went thru the QRH procedure, contacted Dispatch and Maintenance. the QRH made us go down to flight level 200 pull flaps to 1 then back to UP to see if it would reset. the light remained on and talking to Dispatch we made a decision to continue to ZZZ. we would be landing with about an hour of fuel and no weather or other conditions were affecting ZZZ. We had positive control of the aircraft at all times. Another Company pilot had checked the wing as well as the Captain and it didn’t seem like a significant difference between that LE FLAP and the rest of them. Once with ZZZ approach we told them that we required Runway XX and our final approach speed would be around 175 knots. ATC Then decided to treat it as [priority handling] at that point so we gave souls on board and fuel. CA (Captain) landed the plane without further incident.",
+    "synopsis": "B737 First Officer reported uncommanded leading edge flap deployment in cruise flight. Flight crew made an uneventful landing at destination.",
+    "date": "202307",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Cruise",
+    "reporter_type": "First Officer",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  },
+  {
+    "acn": "2014154",
+    "human_factors": [
+      "Fatigue",
+      "Fatigue"
+    ],
+    "anomalies": [
+      "Anomaly.Aircraft Equipment Problem: Critical",
+      "Anomaly.Deviation / Discrepancy - Procedural: Clearance"
+    ],
+    "narrative": "Today was an incredibly long day. I had just finished a two-day the previous day out of ZZZ, where we were delayed getting back into ZZZ by almost 5 hours due to weather. So I was hoping for a simple day trip to ZZZZ today. That simply was not the case. I arrived at the airport for our report time at XA:50. I was able to meet with the CA (Captain) and discuss the upcoming day and flight. We met the previous crew of our aircraft on the jet bridge who went into great detail about the current MEL items on that specific aircraft. After discussing the situation with the crew and Dispatch, the CA and I both felt that it was the best course to not take this aircraft to ZZZZ due to the MEL items on the aircraft. We then waited another 3 or so hours for the next aircraft to become available. The CA and I boarded the new aircraft to find that there was an inbound write-up on the aircraft in regards to the brake pressure accumulator not being able to hold pressure and had lost about 800 psi in about 30 minutes. Maintenance personnel then boarded that flight and performed a test on the aircraft to see what the issue was and if it could be deferred or if the issue was more complex. The test took roughly 45 minutes to see if the brake pressure would hold or not. Maintenance informed the CA and I that the aircraft did not pass the test and would need to be taken out of service. The time now is roughly XG:30. The CA and I have been at the airport roughly 6 hours and are now looking for our 3rd aircraft to take to ZZZZ. However duty period was now an issue. We later received a phone call from Scheduling who informed us that we will now be going to ZZZ1 because we would not be legal to operate the previous flight to ZZZZ and back to ZZZ2. The CA and I again boarded our new flight to ZZZ1. We got everything ready to only have the Ramp close for about 30 minutes due to the storms in the area. Once the storms cleared we were able to push back from gate. However, due to the construction behind the gate, the Tow Driver needed to tow us in a specific area to clear the construction. We informed the driver of where to go but he was very confused and it was clear that he may not have gotten the proper training for towing in this area with the construction. Due to this confusion we ended up breaking the shear pin on the push. So we had to get Maintenance to come out and verify everything was ok before continuing on with the pushback. Once given the ok to go from Maintenance, we were able to push back to the proper area and commence the flight. The time now is roughly XJ:15 and we were on our way for departure after 8.5 hours of delays and changes. There were still so many storms in the direction of which we were going but ZZZ2 was clear. We departed with no issues. We performed the after-takeoff check and continued our climb to 10,000 ft. It was around 8,000 ft. that the CA decided to put the autopilot on by pressing Command A. The autopilot engaged. I was the pilot monitoring and received a clearance to continue climb to 18,000 ft. At that moment within 30 - 60 seconds of the autopilot being on, there was a sudden violent jolt and pitch down of the aircraft. The autopilot remained engaged. The CA and I looked at each other trying to understand what just happened. The aircraft then did the same jolt and pitch down. The CA then clicked off the autopilot. We told ATC that we want to remain at 10,000 ft. and that we had a flight control issue. The CA and I then tried Command B autopilot. It appeared to be working normally. We then tried Command A autopilot and again within 30 - 60 seconds the jolt and nose down pitch occurred. We then saw the stab out of trim light appear. We ran through the checklist and decided that it was best to go back to ZZZ2 at that time. We advised ATC and got vectors back to ZZZ2. We notified Dispatch, the FAs (Flight Attendant), and customers. We did a great job using CRM to really divide and conquer at this time. We would meet back and regroup with each other. We ran the overweight checklist and proceeded to land at ZZZ2 with no issues. ARFF (Airport Rescue and Firefighting) verified the aircraft was ok on the taxiway before proceeding to the gate. Narrative: 2 Our showtime for the original pairing was XA:50. We were assigned an aircraft that was removed from ETOPS operations due to an APU issue. I discussed this with Dispatch and requested either an airplane with an APU that was not degraded and certified to operate over water or in ETOPS or a route of flight that was mainly over land and closer to acceptable divert airports. Even though this flight was not ETOPS I do not operate our aircraft over water more than a distance that would provide for a safe and quick diversion in the event of system failures. The Dispatcher agreed to re-route our flight. Soon after discussing this aircraft and flight plan, we were assigned another aircraft. We were not told why this decision was made. The next aircraft was wrought with even more serious issues. In addition to having a cowl anti-ice valve wired in the open position, which required reference to flight manual procedures and information, it led to another MEL item that further complicated the flight crew duties including more referencing of the flight manual and MEL procedures. Bleed air and minimum power settings. as well as split throttle positions, on an approach are serious systems that require lots of attention. Had this flight been further complicated by other system failures not anticipated, we would have been up against an enormous amount of work just to get the aircraft on the ground safely. In addition to that, there were numerous areas of thunderstorm activity on and around our route of flight. We refused the aircraft. The next aircraft they gave us came in with a write-up of brake accumulator pressure bleeding down rapidly while parked. AMTs performed a required test on the brake system and it failed. This evolution took about an hour and further delayed our operation and the aircraft was eventually taken out of service. Following this evolution, the crew desk advised us that we would not be able to complete our one-day trip without going over our Part 117 limits of a 14-hour duty day. Thus, as is allowed by the [agreement] for irregular operations, we were reassigned to a two-day trip that was about to depart. That crew was reassigned to take our two-leg turn to ZZZZ. We spoke briefly with the swap crew on the jet bridge and began setting up the cockpit for our one-leg, first-day flight to ZZZ. The second day would have us flying a leg ZZZ - ZZZ1 followed by a deadhead back to ZZZ2, flying into our day off. This was the first time we had released the parking brake on what was a very long day. During the pushback, we received instructions to position the aircraft away from construction on the ramp with the jet facing north toward the concourse. The push crew was not familiar with these instructions and had not been trained on the pushback necessary for the construction being done south of the concourse on Taxiway 1. The Tug Driver removed the tow bar pin after we set the brake, but the Ramp Controller informed us that we were not positioned correctly. We then had the Tug Driver hook up the tow bar again to reposition us correctly. This led to the shear pin being broken when the tow bar was reattached and we released the parking brake for repositioning. Following SOP, we were informed that the nose gear had to be inspected. The ground crew then reattached another tow bar and repositioned the aircraft at the gate and station maintenance personnel performed a successful inspection. We pushed back successfully and taxied for takeoff on Runway XX at ZZZ2. After an uneventful departure, we were climbing through about 8,000 ft. to level off at our assigned altitude of 10,000 ft. I engaged autopilot A/CMD and we experienced an abrupt jolt of the control column followed by two more. I immediately disengaged the autopilot and we began to look for an indication of any system malfunction. There were no abnormal signs or indications, including hydraulic pressure or fluid. We discussed the possibility that we had flown through another aircraft’s wake and I engaged the autopilot again, followed by the same abrupt jolts. I disengaged the autopilot again and hand-flew the jet, leveling off at 10,000 ft. This time I noticed a flash of the STAB OUT OF TRIM light on the forward instrument panel. We also noticed lots of autotrimming of the trim wheel. The trimming was not indicative of a runaway trim condition. Autopilot B was engaged and it operated normally. The First Officer immediately referenced the flight manual for the associated light. We reviewed the checklist and performed the steps called for. We discussed our options and decided to return to ZZZ2 as the safest and most prudent course of action. We also decided to advise ATC as an extra precaution and to obtain priority handling from ATC. Dispatch was notified, crew and passengers were briefed, and we made a slow approach back toward ZZZ2 about 30 minutes after takeoff. Landing performance data was requested and received from Dispatch. We reviewed the overweight landing checklist, briefed, and flew an uneventful approach and landing to Runway XY at ZZZ2. We were followed by numerous emergency vehicles on rollout. We spoke with the Fire Commander via VHF radio and he informed us that there were no external signs of damage or overheating of the brakes. We taxied back to the gate, shut down normally, performed all checklists, and debriefed thoroughly. We sent write-ups for the system malfunction as well as the overweight landing. Together we also debriefed the Chief Pilot. He called us again a short time later and we answered questions for a human factors review. He called one last time later and informed us that we were released from duty for the remainder of the day and night.",
+    "synopsis": "B737 flight crew reported experiencing an abrupt pitch down event when engaging the autopilot system, resulting in an immediate return to the departure airport.",
+    "date": "202307",
+    "aircraft_model": "B737 Undifferentiated or Other Model",
+    "far_part": "Part 121",
+    "flight_phase": "Climb",
+    "reporter_type": "Pilot Not Flying",
+    "primary_problem": "Aircraft",
+    "topic": "upsets"
+  }
+]
