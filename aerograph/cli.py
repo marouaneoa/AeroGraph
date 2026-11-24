@@ -54,10 +54,81 @@ def validate(
     ontology_path: str = typer.Option("ontology/aerograph.ttl", help="Path to ontology file"),
     shapes_path: str = typer.Option("ontology/shapes.shacl.ttl", help="Path to SHACL shapes file"),
 ) -> None:
-    """Validate the knowledge graph against SHACL shapes."""
-    console.print(f"[bold green]Validating graph against {shapes_path}...[/bold green]")
-    # TODO: Wire up SHACL validation
-    console.print("[yellow]Validation not yet implemented.[/yellow]")
+    """Validate extracted aviation safety data against OWL & SHACL shapes."""
+    from pathlib import Path
+
+    from aerograph.extraction.pipeline import ExtractionPipeline
+    from aerograph.ingestion.pipeline import IngestionPipeline
+    from aerograph.ontology.validator import OntologyManager
+
+    console.print(f"[bold green]Validating dataset against {shapes_path}...[/bold green]")
+    ontology_mgr = OntologyManager(
+        ontology_path=Path(ontology_path),
+        shapes_path=Path(shapes_path),
+    )
+    ing_res = IngestionPipeline().run(use_samples=True, fetch_remote=False)
+    ext = ExtractionPipeline(ontology_manager=ontology_mgr)
+
+    total, valid, rejected = 0, 0, 0
+    for bundle in ing_res.ntsb_bundles:
+        total += 1
+        rep = ext.extract_and_validate(ext.extract_from_ntsb_bundle(bundle))
+        if rep.validation_result.is_valid:
+            valid += 1
+        rejected += rep.rejected_count
+
+    for bundle_asrs in ing_res.asrs_bundles:
+        total += 1
+        rep = ext.extract_and_validate(ext.extract_from_asrs_bundle(bundle_asrs))
+        if rep.validation_result.is_valid:
+            valid += 1
+        rejected += rep.rejected_count
+
+    console.print(
+        f"[bold cyan]Validation complete:[/bold cyan] {valid}/{total} records conformed "
+        f"({rejected} rejected items quarantined)."
+    )
+
+
+@app.command("build-graph")
+def build_graph() -> None:
+    """Build and populate the Knowledge Graph (Neo4j if available, else local store)."""
+    from aerograph.extraction.pipeline import ExtractionPipeline
+    from aerograph.graph.client import GraphClient
+    from aerograph.graph.linker import CrossDatasetLinker
+    from aerograph.graph.store import Neo4jGraphStore, build_and_populate_local_graph
+    from aerograph.ingestion.pipeline import IngestionPipeline
+    from aerograph.models.domain import ExtractionResult
+
+    client = GraphClient()
+    if client.verify_connectivity():
+        console.print("[bold green]Connected to Neo4j — populating graph...[/bold green]")
+        neo_store = Neo4jGraphStore(client)
+        neo_store.initialize()
+        ing = IngestionPipeline().run(use_samples=True, fetch_remote=False)
+        ext = ExtractionPipeline()
+        ntsb_ext: list[ExtractionResult] = []
+        asrs_ext: list[ExtractionResult] = []
+        for b in ing.ntsb_bundles:
+            rep = ext.extract_and_validate(ext.extract_from_ntsb_bundle(b))
+            if rep.validation_result.is_valid:
+                neo_store.ingest_extraction_result(rep.validated_result)
+                ntsb_ext.append(rep.validated_result)
+        for ba in ing.asrs_bundles:
+            rep = ext.extract_and_validate(ext.extract_from_asrs_bundle(ba))
+            if rep.validation_result.is_valid:
+                neo_store.ingest_extraction_result(rep.validated_result)
+                asrs_ext.append(rep.validated_result)
+        links = CrossDatasetLinker().link(asrs_ext, ntsb_ext)
+        neo_store.add_cross_dataset_links(links)
+        stats = neo_store.get_stats()
+        stats["cross_dataset_links"] = len(links)
+        client.close()
+    else:
+        console.print("[yellow]Neo4j unavailable — building local knowledge graph...[/yellow]")
+        _, stats = build_and_populate_local_graph()
+
+    console.print(f"[bold cyan]Graph built successfully:[/bold cyan] {stats}")
 
 
 @app.command()
