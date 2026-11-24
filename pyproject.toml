@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aerograph"
+version = "0.1.0"
+description = "Ontology-Grounded Aviation Safety Knowledge Graph & Graph-RAG"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "AeroGraph Contributors" },
+]
+keywords = ["aviation", "safety", "knowledge-graph", "graph-rag", "ontology", "neo4j"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core
+    "pydantic>=2.5,<3",
+    "pandas>=2.1,<3",
+    "httpx>=0.25,<1",
+    # Ingestion & Parsing
+    "pdfplumber>=0.10,<1",
+    # Ontology & Validation
+    "rdflib>=7.0,<8",
+    "pyshacl>=0.25,<1",
+    # Knowledge Graph
+    "neo4j>=5.14,<6",
+    # Vector & Embeddings
+    "sentence-transformers>=2.2,<4",
+    # LLM
+    "openai>=1.6,<2",
+    # Backend API
+    "fastapi>=0.108,<1",
+    "uvicorn[standard]>=0.25,<1",
+    # Utilities
+    "python-dotenv>=1.0,<2",
+    "rich>=13.0,<14",
+    "typer>=0.9,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4,<9",
+    "pytest-asyncio>=0.23,<1",
+    "pytest-cov>=4.1,<6",
+    "ruff>=0.1.9",
+    "mypy>=1.8,<2",
+    "pre-commit>=3.6,<4",
+    "ipykernel>=6.27,<7",
+]
+
+[project.scripts]
+aerograph = "aerograph.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/marouaneoa/AeroGraph"
+Repository = "https://github.com/marouaneoa/AeroGraph"
+Issues = "https://github.com/marouaneoa/AeroGraph/issues"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests requiring Neo4j",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
