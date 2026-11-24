@@ -272,18 +272,24 @@
     rdfs:label "Collision with Obstacle During Takeoff/Landing" .
 :CICTT_EVAC a :OccurrenceCategory ; :cictt_code "EVAC" ;
     rdfs:label "Evacuation" .
+:CICTT_EXTL a :OccurrenceCategory ; :cictt_code "EXTL" ;
+    rdfs:label "External Load" .
 :CICTT_F_NI a :OccurrenceCategory ; :cictt_code "F-NI" ;
     rdfs:label "Fire/Smoke (Non-Impact)" .
 :CICTT_F_POST a :OccurrenceCategory ; :cictt_code "F-POST" ;
     rdfs:label "Fire/Smoke (Post-Impact)" .
 :CICTT_GCOL a :OccurrenceCategory ; :cictt_code "GCOL" ;
     rdfs:label "Ground Collision" .
+:CICTT_GTOW a :OccurrenceCategory ; :cictt_code "GTOW" ;
+    rdfs:label "Glider Towing" .
 :CICTT_ICE a :OccurrenceCategory ; :cictt_code "ICE" ;
     rdfs:label "Icing" .
 :CICTT_LOC_G a :OccurrenceCategory ; :cictt_code "LOC-G" ;
     rdfs:label "Loss of Control - Ground" .
 :CICTT_LOC_I a :OccurrenceCategory ; :cictt_code "LOC-I" ;
     rdfs:label "Loss of Control - Inflight" .
+:CICTT_LOLI a :OccurrenceCategory ; :cictt_code "LOLI" ;
+    rdfs:label "Loss of Lifting Conditions" .
 :CICTT_LALT a :OccurrenceCategory ; :cictt_code "LALT" ;
     rdfs:label "Low Altitude Operations" .
 :CICTT_MED a :OccurrenceCategory ; :cictt_code "MED" ;
@@ -310,6 +316,8 @@
     rdfs:label "Unintended Flight into IMC" .
 :CICTT_UNK a :OccurrenceCategory ; :cictt_code "UNK" ;
     rdfs:label "Unknown / Undetermined" .
+:CICTT_WILD a :OccurrenceCategory ; :cictt_code "WILD" ;
+    rdfs:label "Wildlife (non-bird)" .
 :CICTT_WSTRW a :OccurrenceCategory ; :cictt_code "WSTRW" ;
     rdfs:label "Windshear / Thunderstorm" .
 
@@ -406,3 +414,5 @@
     rdfs:label "Landing" .
 :PHASE_MANEUVERING a :FlightPhase ; :adrep_phase "maneuvering" ;
     rdfs:label "Maneuvering" .
+:PHASE_UNKNOWN a :FlightPhase ; :adrep_phase "unknown" ;
+    rdfs:label "Unknown" .

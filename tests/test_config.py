@@ -26,7 +26,7 @@ class TestSettings:
     def test_llm_settings_defaults(self) -> None:
         """Test LLM settings defaults."""
         llm = LLMSettings()
-        assert llm.provider == "openai"
+        assert llm.provider == "local"
         assert llm.model == "gpt-4o"
         assert llm.temperature == 0.0
 
