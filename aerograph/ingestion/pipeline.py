@@ -1,157 +1,38 @@
 """Data ingestion pipeline orchestrator.
 
-Coordinates the ingestion of aviation safety data from multiple sources
-(NTSB, ASRS, BEA) through a unified pipeline.
+Coordinates the ingestion of aviation safety data from NTSB CAROL,
+NASA ASRS Report Sets, and curated reproducible sample datasets.
 """
 
 from __future__ import annotations
 
+import json
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
-from aerograph.config import get_settings
-from aerograph.ingestion.asrs import ASRSIngestor
-from aerograph.ingestion.ntsb import NTSBIngestor
+from aerograph.config import PROJECT_ROOT, get_settings
+from aerograph.ingestion.asrs import ASRSIngestor, ASRSRecordBundle
+from aerograph.ingestion.ntsb import NTSBIngestor, NTSBRecordBundle
 from aerograph.models.domain import IncidentReport, Investigation
 from aerograph.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-
-class IngestionPipeline:
-    """Orchestrates data ingestion from all supported sources.
-
-    This pipeline:
-    1. Fetches raw data from NTSB and ASRS sources
-    2. Parses raw data into domain model instances
-    3. Optionally validates against SHACL shapes
-    4. Stores parsed data for downstream extraction
-    """
-
-    def __init__(self) -> None:
-        settings = get_settings()
-        self.ntsb = NTSBIngestor(settings.ingestion.raw_data_dir)
-        self.asrs = ASRSIngestor(settings.ingestion.raw_data_dir)
-        self.processed_dir = settings.ingestion.processed_data_dir
-        self.processed_dir.mkdir(parents=True, exist_ok=True)
-
-    def run(
-        self,
-        sources: list[str] | None = None,
-        start_year: int = 2010,
-        end_year: int = 2025,
-    ) -> IngestionResult:
-        """Run the full ingestion pipeline.
-
-        Args:
-            sources: List of sources to ingest ("ntsb", "asrs", or both).
-                     Defaults to all sources.
-            start_year: Start year for NTSB data.
-            end_year: End year for NTSB data.
-
-        Returns:
-            IngestionResult with counts and any errors.
-        """
-        sources = sources or ["ntsb", "asrs"]
-        result = IngestionResult()
-
-        logger.info(f"Starting ingestion pipeline for sources: {sources}")
-
-        if "ntsb" in sources:
-            try:
-                ntsb_result = self._ingest_ntsb(start_year, end_year)
-                result.investigations = ntsb_result
-                result.ntsb_count = len(ntsb_result)
-                logger.info(f"NTSB ingestion complete: {len(ntsb_result)} investigations")
-            except Exception as e:
-                logger.error(f"NTSB ingestion failed: {e}")
-                result.errors.append(f"NTSB: {e}")
-
-        if "asrs" in sources:
-            try:
-                asrs_result = self._ingest_asrs()
-                result.incident_reports = asrs_result
-                result.asrs_count = len(asrs_result)
-                logger.info(f"ASRS ingestion complete: {len(asrs_result)} reports")
-            except Exception as e:
-                logger.error(f"ASRS ingestion failed: {e}")
-                result.errors.append(f"ASRS: {e}")
-
-        logger.info(
-            f"Ingestion pipeline complete: "
-            f"{result.ntsb_count} NTSB + {result.asrs_count} ASRS records. "
-            f"Errors: {len(result.errors)}"
-        )
-        return result
-
-    def _ingest_ntsb(
-        self,
-        start_year: int,
-        end_year: int,
-    ) -> list[Investigation]:
-        """Ingest NTSB data."""
-        # First try to load from cached raw data
-        cached_file = f"ntsb/ntsb_{start_year}_{end_year}_parts_121_135.json"
-        raw_records = self.ntsb.load_raw(cached_file)
-
-        if not raw_records:
-            # Check for any CSV files from bulk download
-            csv_files = list((self.ntsb.raw_data_dir / "ntsb").glob("*.csv"))
-            if csv_files:
-                logger.info(f"Found {len(csv_files)} NTSB CSV file(s)")
-                for csv_file in csv_files:
-                    raw_records.extend(self.ntsb.parse_csv(csv_file))
-            else:
-                # Fetch from API
-                raw_records = self.ntsb.fetch(
-                    start_year=start_year,
-                    end_year=end_year,
-                )
-
-        return self.ntsb.parse(raw_records)
-
-    def _ingest_asrs(self) -> list[IncidentReport]:
-        """Ingest ASRS data."""
-        raw_records = self.asrs.fetch()
-
-        # Also check for PDF report sets
-        pdf_files = list((self.asrs.raw_data_dir / "asrs").glob("*.pdf"))
-        for pdf_file in pdf_files:
-            pdf_records = self.asrs.parse_pdf_report_set(pdf_file)
-            raw_records.extend(pdf_records)
-
-        return self.asrs.parse(raw_records)
-
-    def ingest_from_csv(self, csv_path: Path, source: str = "ntsb") -> int:
-        """Ingest data from a specific CSV file.
-
-        Args:
-            csv_path: Path to the CSV file.
-            source: Data source type ("ntsb" or "asrs").
-
-        Returns:
-            Number of records ingested.
-        """
-        if source == "ntsb":
-            raw_records = self.ntsb.parse_csv(csv_path)
-            investigations = self.ntsb.parse(raw_records)
-            return len(investigations)
-        elif source == "asrs":
-            raw_records = self.asrs._parse_csv(csv_path)
-            reports = self.asrs.parse(raw_records)
-            return len(reports)
-        else:
-            raise ValueError(f"Unknown source: {source}")
+SAMPLES_DIR = PROJECT_ROOT / "data" / "samples"
 
 
+@dataclass
 class IngestionResult:
     """Result container for the ingestion pipeline."""
 
-    def __init__(self) -> None:
-        self.investigations: list[Investigation] = []
-        self.incident_reports: list[IncidentReport] = []
-        self.ntsb_count: int = 0
-        self.asrs_count: int = 0
-        self.errors: list[str] = []
+    investigations: list[Investigation] = field(default_factory=list)
+    incident_reports: list[IncidentReport] = field(default_factory=list)
+    ntsb_bundles: list[NTSBRecordBundle] = field(default_factory=list)
+    asrs_bundles: list[ASRSRecordBundle] = field(default_factory=list)
+    ntsb_count: int = 0
+    asrs_count: int = 0
+    errors: list[str] = field(default_factory=list)
 
     @property
     def total_count(self) -> int:
@@ -166,3 +47,150 @@ class IngestionResult:
             f"IngestionResult(ntsb={self.ntsb_count}, asrs={self.asrs_count}, "
             f"errors={len(self.errors)})"
         )
+
+
+class IngestionPipeline:
+    """Orchestrates data ingestion from all supported sources.
+
+    Lookup priority per source:
+    1. Raw files in `data/raw/{ntsb,asrs}/` (JSON, CSV, PDF)
+    2. Curated sample datasets in `data/samples/` (if `use_samples=True`)
+    3. Live fetch from NTSB CAROL API or ASRS Report Set downloads (if `fetch_remote=True`)
+    """
+
+    def __init__(self, samples_dir: Path | None = None) -> None:
+        settings = get_settings()
+        self.ntsb = NTSBIngestor(settings.ingestion.raw_data_dir)
+        self.asrs = ASRSIngestor(settings.ingestion.raw_data_dir)
+        self.processed_dir = settings.ingestion.processed_data_dir
+        self.processed_dir.mkdir(parents=True, exist_ok=True)
+        self.samples_dir = samples_dir or SAMPLES_DIR
+
+    def run(
+        self,
+        sources: list[str] | None = None,
+        start_year: int = 2010,
+        end_year: int = 2025,
+        use_samples: bool = True,
+        fetch_remote: bool = False,
+        asrs_topics: list[str] | None = None,
+    ) -> IngestionResult:
+        """Run the full ingestion pipeline."""
+        sources = sources or ["ntsb", "asrs"]
+        result = IngestionResult()
+
+        logger.info(f"Starting ingestion pipeline for sources: {sources}")
+
+        if "ntsb" in sources:
+            try:
+                bundles = self._ingest_ntsb(
+                    start_year=start_year,
+                    end_year=end_year,
+                    use_samples=use_samples,
+                    fetch_remote=fetch_remote,
+                )
+                result.ntsb_bundles = bundles
+                result.investigations = [b.investigation for b in bundles]
+                result.ntsb_count = len(bundles)
+                logger.info(f"NTSB ingestion complete: {len(bundles)} investigations")
+            except Exception as e:
+                logger.error(f"NTSB ingestion failed: {e}")
+                result.errors.append(f"NTSB: {e}")
+
+        if "asrs" in sources:
+            try:
+                bundles_asrs = self._ingest_asrs(
+                    use_samples=use_samples,
+                    fetch_remote=fetch_remote,
+                    topics=asrs_topics,
+                )
+                result.asrs_bundles = bundles_asrs
+                result.incident_reports = [b.report for b in bundles_asrs]
+                result.asrs_count = len(bundles_asrs)
+                logger.info(f"ASRS ingestion complete: {len(bundles_asrs)} reports")
+            except Exception as e:
+                logger.error(f"ASRS ingestion failed: {e}")
+                result.errors.append(f"ASRS: {e}")
+
+        self._save_processed(result)
+        logger.info(
+            f"Ingestion pipeline complete: "
+            f"{result.ntsb_count} NTSB + {result.asrs_count} ASRS records. "
+            f"Errors: {len(result.errors)}"
+        )
+        return result
+
+    def _ingest_ntsb(
+        self,
+        start_year: int,
+        end_year: int,
+        use_samples: bool,
+        fetch_remote: bool,
+    ) -> list[NTSBRecordBundle]:
+        """Ingest NTSB data from raw files, curated samples, or remote CAROL API."""
+        raw_records: list[dict[str, Any]] = []
+
+        # 1. Check raw JSON or CSV files
+        ntsb_raw_dir = self.ntsb.raw_data_dir / "ntsb"
+        for json_file in sorted(ntsb_raw_dir.glob("*.json")):
+            raw_records.extend(self.ntsb.parse_json_file(json_file))
+        for csv_file in sorted(ntsb_raw_dir.glob("*.csv")):
+            raw_records.extend(self.ntsb.parse_csv(csv_file))
+
+        # 2. Fetch remotely if requested
+        if not raw_records and fetch_remote:
+            raw_records = self.ntsb.fetch(start_year=start_year, end_year=end_year)
+
+        # 3. Fallback to curated sample dataset
+        sample_file = self.samples_dir / "ntsb_investigations.json"
+        if not raw_records and use_samples and sample_file.exists():
+            logger.info(f"Loading curated NTSB sample dataset from {sample_file}")
+            raw_records = self.ntsb.parse_json_file(sample_file)
+
+        return self.ntsb.parse_bundles(raw_records)
+
+    def _ingest_asrs(
+        self,
+        use_samples: bool,
+        fetch_remote: bool,
+        topics: list[str] | None,
+    ) -> list[ASRSRecordBundle]:
+        """Ingest ASRS data from raw files, remote PDFs, or curated samples."""
+        raw_records = self.asrs.fetch(topics=topics if fetch_remote else None)
+
+        sample_file = self.samples_dir / "asrs_incidents.json"
+        if not raw_records and use_samples and sample_file.exists():
+            logger.info(f"Loading curated ASRS sample dataset from {sample_file}")
+            raw_records = self.asrs._parse_json(sample_file)
+
+        return self.asrs.parse_bundles(raw_records)
+
+    def _save_processed(self, result: IngestionResult) -> None:
+        """Persist parsed records to data/processed/ for downstream pipeline stages."""
+        if result.investigations:
+            inv_path = self.processed_dir / "investigations.json"
+            with open(inv_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    [inv.model_dump(mode="json") for inv in result.investigations],
+                    f,
+                    indent=2,
+                )
+
+        if result.incident_reports:
+            asrs_path = self.processed_dir / "incident_reports.json"
+            with open(asrs_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    [rep.model_dump(mode="json") for rep in result.incident_reports],
+                    f,
+                    indent=2,
+                )
+
+    def ingest_from_csv(self, csv_path: Path, source: str = "ntsb") -> int:
+        """Ingest data from a specific CSV file."""
+        if source == "ntsb":
+            raw_records = self.ntsb.parse_csv(csv_path)
+            return len(self.ntsb.parse(raw_records))
+        if source == "asrs":
+            raw_records = self.asrs._parse_csv(csv_path)
+            return len(self.asrs.parse(raw_records))
+        raise ValueError(f"Unknown source: {source}")

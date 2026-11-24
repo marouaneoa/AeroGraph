@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 from datetime import date
 from pathlib import Path
 
 from aerograph.ingestion.asrs import ASRSIngestor
 from aerograph.ingestion.ntsb import NTSBIngestor
-from aerograph.models.domain import AircraftCategory, PropulsionType, Severity
+from aerograph.ingestion.pipeline import IngestionPipeline
+from aerograph.models.domain import (
+    AircraftCategory,
+    CICTTCode,
+    FlightPhaseCode,
+    PropulsionType,
+    Severity,
+)
 
 
 class TestNTSBIngestor:
@@ -105,6 +113,57 @@ class TestNTSBIngestor:
         assert len(loaded) == 1
         assert loaded[0]["EventId"] == "TEST001"
 
+    def test_parse_carol_bundle_with_events_and_aircraft(self) -> None:
+        """Test parsing native NTSB CAROL JSON records with cm_vehicles and cm_events."""
+        carol_record = {
+            "cm_mkey": 200063,
+            "cm_ntsbNum": "CEN25LA163",
+            "cm_eventDate": "2025-04-12T22:15:00Z",
+            "cm_city": "Houston",
+            "cm_state": "TX",
+            "cm_country": "USA",
+            "cm_highestInjury": "Serious",
+            "cm_completionStatus": "Completed",
+            "cm_mostRecentReportType": "Final",
+            "cm_probableCause": "The pilot&#x27;s failure to maintain directional control.",
+            "analysisNarrative": "The flight was conducted at night&#x0D;\nunder Part 135.",
+            "cm_vehicles": [
+                {
+                    "make": "BELL",
+                    "model": "407",
+                    "aircraftCategory": "HELI",
+                    "propulsionType": "Turbo Shaft",
+                    "registrationNumber": "N407AM",
+                    "regulationFlightConductedUnder": "135",
+                    "cm_events": [
+                        {
+                            "cicttEventSOEGroup": "Collision on Takeoff or Landing",
+                            "cicttPhaseSOEGroup": "Initial Climb",
+                            "cm_tier1Name": "Initial climb",
+                            "cm_tier2Name": "Collision during takeoff/land",
+                        }
+                    ],
+                }
+            ],
+        }
+
+        ingestor = NTSBIngestor(raw_data_dir=Path(tempfile.mkdtemp()))
+        bundles = ingestor.parse_bundles([carol_record])
+        assert len(bundles) == 1
+        b = bundles[0]
+        assert b.investigation.ntsb_id == "CEN25LA163"
+        assert b.investigation.event_date == date(2025, 4, 12)
+        assert b.investigation.severity == Severity.SERIOUS
+        assert b.investigation.far_part == "Part 135"
+        assert b.investigation.report_status == "final"
+        assert "pilot's failure" in (b.investigation.probable_cause_text or "")
+        assert "&#x0D;" not in b.narrative_text
+        assert len(b.aircraft) == 1
+        assert b.aircraft[0].category == AircraftCategory.HELICOPTER
+        assert b.aircraft[0].propulsion_type == PropulsionType.TURBO_SHAFT
+        assert b.flight_phases[0].adrep_phase == FlightPhaseCode.INITIAL_CLIMB
+        assert b.occurrence_categories[0].cictt_code == CICTTCode.CTOL
+
 
 class TestASRSIngestor:
     """Test ASRS data ingestion and parsing."""
@@ -129,10 +188,40 @@ class TestASRSIngestor:
         assert "Runway incursion" in reports[0].synopsis
 
     def test_parse_date_formats(self) -> None:
-        """Test various ASRS date format parsing."""
+        """Test various ASRS date format parsing including YYYYMM."""
+        assert ASRSIngestor._parse_date("202403") == date(2024, 3, 1)
         assert ASRSIngestor._parse_date("01/2023") == date(2023, 1, 1)
         assert ASRSIngestor._parse_date("2023-01") == date(2023, 1, 1)
         assert ASRSIngestor._parse_date(None) is None
+
+    def test_parse_pdf_chunk(self) -> None:
+        """Test parsing a structured ASRS Report Narratives PDF block."""
+        sample_chunk = """ACN: 2093064
+(1 of 50)
+Time / Day
+Date : 202403
+Operating Under FAR Part : Part 121
+Flight Phase : Taxi
+Make Model Name : Widebody Transport
+Function.Flight Crew : Captain
+Human Factors : Situational Awareness
+Human Factors : Communication Breakdown
+Primary Problem : Procedure
+Narrative: 1
+We were cleared to taxi on A1 and hold short of Runway 19.
+Except for the red stop bar there was no indication.
+Synopsis
+Air carrier Captain reported a lack of indication at holding point.
+"""
+        rec = ASRSIngestor._parse_pdf_chunk("2093064", sample_chunk)
+        assert rec["acn"] == "2093064"
+        assert rec["date"] == "202403"
+        assert rec["flight_phase"] == "Taxi"
+        assert rec["primary_problem"] == "Procedure"
+        assert rec["reporter_type"] == "Captain"
+        assert "Situational Awareness" in rec["human_factors"]
+        assert "hold short of Runway 19" in rec["narrative"]
+        assert "lack of indication" in rec["synopsis"]
 
     def test_is_acn_line(self) -> None:
         """Test ACN line detection for PDF parsing."""
@@ -144,3 +233,72 @@ class TestASRSIngestor:
         """Test ACN extraction from lines."""
         assert ASRSIngestor._extract_acn("ACN: 1234567") == "1234567"
         assert ASRSIngestor._extract_acn("ACN 9876543") == "9876543"
+
+
+class TestIngestionPipeline:
+    """Test IngestionPipeline orchestration."""
+
+    def test_pipeline_runs_with_samples(self, tmp_path: Path) -> None:
+        samples_dir = tmp_path / "samples"
+        samples_dir.mkdir()
+        (samples_dir / "ntsb_investigations.json").write_text(
+            json.dumps(
+                [
+                    {
+                        "cm_ntsbNum": "DCA24MA063",
+                        "cm_eventDate": "2024-01-05T17:12:00Z",
+                        "cm_city": "Portland",
+                        "cm_state": "OR",
+                        "cm_country": "USA",
+                        "cm_highestInjury": "Minor",
+                        "cm_probableCause": "Door plug separation during climb.",
+                        "cm_vehicles": [
+                            {
+                                "make": "BOEING",
+                                "model": "737-9",
+                                "aircraftCategory": "AIR",
+                                "regulationFlightConductedUnder": "121",
+                                "cm_events": [
+                                    {
+                                        "cicttEventSOEGroup": (
+                                            "System/Component Failure (Non-Powerplant)"
+                                        ),
+                                        "cicttPhaseSOEGroup": "Initial Climb",
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ]
+            ),
+            encoding="utf-8",
+        )
+        (samples_dir / "asrs_incidents.json").write_text(
+            json.dumps(
+                [
+                    {
+                        "acn": "2069879",
+                        "date": "202401",
+                        "synopsis": "Maintenance crew reported missing procedure documentation.",
+                        "narrative": "Technician found incomplete sign-off for torque check.",
+                        "primary_problem": "Procedure",
+                    }
+                ]
+            ),
+            encoding="utf-8",
+        )
+
+        pipeline = IngestionPipeline(samples_dir=samples_dir)
+        pipeline.ntsb.raw_data_dir = tmp_path / "raw"
+        pipeline.asrs.raw_data_dir = tmp_path / "raw"
+        (tmp_path / "raw" / "ntsb").mkdir(parents=True)
+        (tmp_path / "raw" / "asrs").mkdir(parents=True)
+        pipeline.processed_dir = tmp_path / "processed"
+        pipeline.processed_dir.mkdir()
+
+        result = pipeline.run(use_samples=True, fetch_remote=False)
+        assert not result.has_errors
+        assert result.ntsb_count == 1
+        assert result.asrs_count == 1
+        assert (pipeline.processed_dir / "investigations.json").exists()
+        assert (pipeline.processed_dir / "incident_reports.json").exists()

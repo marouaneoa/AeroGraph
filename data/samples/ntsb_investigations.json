@@ -1,0 +1,3841 @@
+[
+  {
+    "cm_ntsbNum": "DCA13MA120",
+    "cm_eventDate": "2013-07-06T11:28:00Z",
+    "cm_city": "San Francisco",
+    "cm_state": "CA",
+    "cm_country": "USA",
+    "cm_highestInjury": "Fatal",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight crew mismanagement of the airplane approach and speed during a visual approach, inadequate monitoring of airspeed, vulnerabilities in autoflight mode logic, and inadequate training and manual flying practice.",
+    "analysisNarrative": "Asiana Airlines flight 214, a Boeing 777-200ER, struck a seawall short of Runway 28L at San Francisco International Airport. The flight crew did not recognize that the autothrottle was in HOLD mode and failed to monitor airspeed as the airplane decayed below target approach speed. Complex autoflight mode logic and inadequate operator training and supervision contributed to mode confusion and breakdown in crew resource management during the final approach.",
+    "prelimNarrative": "Preliminary factual report noted the Boeing 777-200ER impacted the seawall short of runway 28L during a visual approach in VMC conditions.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1401.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BOEING",
+        "model": "777-200ER",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "HL7742",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "Undershoot/Overshoot",
+            "cicttPhaseSOEGroup": "Approach"
+          },
+          {
+            "cicttEventSOEGroup": "Abnormal Runway Contact",
+            "cicttPhaseSOEGroup": "Landing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA13MA133",
+    "cm_eventDate": "2013-08-14T04:47:00Z",
+    "cm_city": "Birmingham",
+    "cm_state": "AL",
+    "cm_country": "USA",
+    "cm_highestInjury": "Fatal",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight crew continuation of an unstabilized approach and failure to monitor altitude during a localizer nonprecision approach, resulting in descent below minimum descent altitude and controlled flight into terrain.",
+    "analysisNarrative": "UPS flight 1354, an Airbus A300F4-622R, impacted terrain short of Runway 18 at Birmingham-Shuttlesworth International Airport before dawn. Improper flight management computer configuration, lack of vertical profile communication between captain and first officer, and acute crew fatigue caused loss of situational awareness and failure to arrest descent.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1402.pdf",
+    "cm_vehicles": [
+      {
+        "make": "AIRBUS",
+        "model": "A300F4-622R",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N155UP",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "CFIT",
+            "cicttPhaseSOEGroup": "Approach"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "CEN16MA036",
+    "cm_eventDate": "2015-11-10T14:53:00Z",
+    "cm_city": "Akron",
+    "cm_state": "OH",
+    "cm_country": "USA",
+    "cm_highestInjury": "Fatal",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight crew mismanagement of the approach and multiple deviations from standard operating procedures leading to an unstabilized approach, descent below minimum descent altitude without visual contact, and aerodynamic stall.",
+    "analysisNarrative": "Execuflight flight 1526, a British Aerospace HS 125-700A operated under Part 135, impacted an apartment building during a localizer approach to Akron Fulton International Airport. Contributing organizational factors included the operator casual attitude toward SOP compliance, inadequate hiring, training, and operational oversight, absence of a formal safety management program, and insufficient FAA surveillance.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1603.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BRITISH AEROSPACE",
+        "model": "HS 125-700A",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N237WR",
+        "regulationFlightConductedUnder": "135",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "Loss of Control (Inflight)",
+            "cicttPhaseSOEGroup": "Approach"
+          },
+          {
+            "cicttEventSOEGroup": "CFIT",
+            "cicttPhaseSOEGroup": "Approach"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA17IA148",
+    "cm_eventDate": "2017-07-07T23:56:00Z",
+    "cm_city": "San Francisco",
+    "cm_state": "CA",
+    "cm_country": "USA",
+    "cm_highestInjury": "None",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight crew misidentification of Taxiway C as the intended landing Runway 28R resulting from ineffective review of NOTAM information regarding the parallel runway closure.",
+    "analysisNarrative": "Air Canada flight 759, an Airbus A320-211, lined up to land on occupied Taxiway C instead of Runway 28R at SFO, overflying four airliners before executing a go-around. Contributing factors included failure to tune the ILS for backup lateral guidance, expectation bias, crew fatigue, and CRM breakdowns during the late-night approach.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR1801.pdf",
+    "cm_vehicles": [
+      {
+        "make": "AIRBUS",
+        "model": "A320-211",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "C-FKCK",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "Runway Incursion",
+            "cicttPhaseSOEGroup": "Approach"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA18MA142",
+    "cm_eventDate": "2018-04-17T11:03:00Z",
+    "cm_city": "Philadelphia",
+    "cm_state": "PA",
+    "cm_country": "USA",
+    "cm_highestInjury": "Fatal",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "A low-cycle fatigue crack in the dovetail of fan blade No. 13 causing a fan-blade-out event and impact that fractured the engine fan cowl and inlet, leading to rapid cabin depressurization.",
+    "analysisNarrative": "Southwest Airlines flight 1380, a Boeing 737-7H4, experienced a left engine fan blade failure climbing through FL320. Separated cowl debris struck a cabin window causing rapid depressurization. Metallurgical inspection revealed low-cycle fatigue cracking not detected by prior ultrasonic inspection intervals.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1903.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BOEING",
+        "model": "737-7H4",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N772SW",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "System/Component Failure (Powerplant)",
+            "cicttPhaseSOEGroup": "Enroute"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA19MA086",
+    "cm_eventDate": "2019-02-23T12:45:00Z",
+    "cm_city": "Anahuac",
+    "cm_state": "TX",
+    "cm_country": "USA",
+    "cm_highestInjury": "Fatal",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The inappropriate response by the first officer to an inadvertent activation of go-around mode, leading to spatial disorientation and nose-down control inputs into an unrecoverable descent.",
+    "analysisNarrative": "Atlas Air flight 3591, a Boeing 767-375BCF, crashed into Trinity Bay during approach to Houston. The captain failed to adequately monitor the flight path and intervene. Systemic industry and operator deficiencies in pilot selection, training records sharing, and remedial performance evaluation enabled unsafe crew pairing.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR2002.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BOEING",
+        "model": "767-375BCF",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N1217A",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "Loss of Control (Inflight)",
+            "cicttPhaseSOEGroup": "Approach"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA20MA002",
+    "cm_eventDate": "2019-10-17T17:40:00Z",
+    "cm_city": "Unalaska",
+    "cm_state": "AK",
+    "cm_country": "USA",
+    "cm_highestInjury": "Fatal",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight crew decision to continue landing with a significant uncompensated tailwind exceeding aircraft limits, resulting in a long landing, hydroplaning, loss of braking, and runway overrun.",
+    "analysisNarrative": "PenAir flight 3296, a Saab 2000, overran Runway 13 at Unalaska Airport. Contributing factors included the operator lack of stabilized approach criteria for contaminated runways, inadequate risk assessment procedures, and deficient runway safety area margins.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR2105.pdf",
+    "cm_vehicles": [
+      {
+        "make": "SAAB",
+        "model": "2000",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Prop",
+        "registrationNumber": "N686PA",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Landing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA21FA174",
+    "cm_eventDate": "2021-07-02T01:45:00Z",
+    "cm_city": "Honolulu",
+    "cm_state": "HI",
+    "cm_country": "USA",
+    "cm_highestInjury": "Serious",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight crew misidentification of the damaged engine after reducing thrust and reliance on only the damaged engine, resulting in an unintentional descent and forced ditching in Mamala Bay.",
+    "analysisNarrative": "Transair flight 810, a Boeing 737-200 cargo airplane, experienced a right engine anomaly shortly after takeoff from Honolulu. High workload, stress, and ineffective crew resource management led the crew to throttle back the operating engine and misidentify which engine had failed.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2301.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BOEING",
+        "model": "737-200",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N810TA",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "System/Component Failure (Powerplant)",
+            "cicttPhaseSOEGroup": "Initial Climb"
+          },
+          {
+            "cicttEventSOEGroup": "Loss of Control (Inflight)",
+            "cicttPhaseSOEGroup": "Descent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA23FA149",
+    "cm_eventDate": "2023-02-04T06:40:00Z",
+    "cm_city": "Austin",
+    "cm_state": "TX",
+    "cm_country": "USA",
+    "cm_highestInjury": "None",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The local controller incorrect assumption that the departing Southwest airplane would depart before the arriving FedEx airplane landed on the same runway, resulting in loss of separation.",
+    "analysisNarrative": "FedEx flight 1432, a Boeing 767-300, overflew Southwest flight 708, a Boeing 737-700, in low visibility fog at Austin-Bergstrom International Airport. Contributing factors included controller expectation bias, loss of situational awareness in low visibility without surface detection radar, insufficient ATC low-visibility training, and flight crew failure to monitor final approach traffic.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2402.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BOEING",
+        "model": "737-700",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N7827A",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "Runway Incursion",
+            "cicttPhaseSOEGroup": "Takeoff"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_ntsbNum": "DCA24MA063",
+    "cm_eventDate": "2024-01-05T17:12:00Z",
+    "cm_city": "Portland",
+    "cm_state": "OR",
+    "cm_country": "USA",
+    "cm_highestInjury": "Minor",
+    "cm_completionStatus": "Completed",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The in-flight separation of the left mid exit door plug due to Boeing failure to provide adequate training, guidance, and oversight to ensure manufacturing personnel documented and reinstalled securing bolts removed during rework.",
+    "analysisNarrative": "Alaska Airlines flight 1282, a Boeing 737-9 MAX, suffered rapid depressurization climbing through 16,000 feet after the left mid-exit door plug departed the fuselage. Organizational process breakdowns in manufacturing rework documentation, inadequate quality control supervision, and ineffective FAA compliance enforcement surveillance failed to detect missing retention bolts.",
+    "prelimNarrative": "Preliminary report noted four retaining bolts were missing from the left mid exit door plug prior to departure from Portland.",
+    "preliminary_claim": "Initial preliminary inspection identified missing retaining bolts on the left mid-exit door plug prior to flight.",
+    "report_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR2501.pdf",
+    "cm_vehicles": [
+      {
+        "make": "BOEING",
+        "model": "737-9",
+        "aircraftCategory": "AIR",
+        "propulsionType": "Turbo Fan",
+        "registrationNumber": "N704AL",
+        "regulationFlightConductedUnder": "121",
+        "cm_events": [
+          {
+            "cicttEventSOEGroup": "System/Component Failure (Non-Powerplant)",
+            "cicttPhaseSOEGroup": "Initial Climb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cm_mkey": 200076,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": false,
+    "cm_completionStatus": "In work",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Fatal",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ANC25FA035",
+    "cm_originalPublishedDate": null,
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 1,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 1,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 1
+          }
+        ],
+        "SerialNumber": "20700016",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "CESSNA",
+        "model": "T207",
+        "numberOfEngines": 1,
+        "registrationNumber": "N91025",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Unknown",
+            "cm_eventCode": "990000",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Unknown",
+            "cm_tier1Num": "990",
+            "cm_tier2Name": "Unknown or undetermined",
+            "cm_tier2Num": "000"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "BUS",
+        "flightScheduledType": "SCHD",
+        "flightServiceType": "PAX",
+        "flightTerminalType": "DOM",
+        "operatorName": "Smokey Bay Air",
+        "registeredOwner": "ARCTIC AVIATION LEASING LLC",
+        "regulationFlightConductedUnder": "135",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-05T23:19:04.349Z",
+    "cm_mostRecentReportType": "Prelim",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 59.355632,
+    "cm_Longitude": -151.92299,
+    "cm_city": "Nanwalek",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-28T13:55:00Z",
+    "cm_state": "AK",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "Partial",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": null,
+    "factualNarrative": null,
+    "prelimNarrative": "On April 28, 2025, about 1355 Alaska daylight time, a Cessna T207 airplane, N91025, was substantially damaged when it was involved in an accident near Nanwalek, Alaska. The pilot and one passenger were fatally injured. One passenger was seriously injured. The airplane was operated as flight number 213, a Title 14 Code of Federal Regulations Part 135 scheduled commuter air carrier flight.&#x0D;\nAccording to the operator, Smokey Bay Air, the pilot and two passengers departed the Homer Airport, Homer, Alaska, en route to the Nanwalek Airport, Nanwalek with 40 gallons of aviation fuel on board, 271 lbs of passenger baggage, and 257 lbs U.S. mail on board. &#x0D;\nArchived Federal Aviation Administration (FAA) Automatic Dependent Surveillance-Broadcast (ADS-B) data shows the airplane departing Homer, crossing Kachemak Bay and following the coastline before approaching Runway 19 in Nanwalek from the North. &#x0D;\nThe ADS-B track data then shows that, as the airplane approached Nanwalek Airport from the north, it momentarily sidestepped to the right of the runway centerline, which was followed by a left turn once it was parallel with the approach end of Runway 19. The airplane was about 100 ft above ground level (AGL) at the final ADS-B captured datapoint (See figure 1).&#x0D;\n&#x0D;\n&#x0D;\nFigure 1 – Area map with ADS-B track and airport information &#x0D;\nMultiple witnesses, located on the ground in the vicinity of the airport, reported seeing the airplane approaching Runway 19 for landing, from over the village. The witnesses then stated that the airplane increased throttle and entered a steep left bank near the North end of Nanwalek Airport before losing control and spiraling down to the ground. Some witnesses reported seeing a dog on the runway when the accident airplane was on final approach.&#x0D;\nA pilot, in a second Smokey Bay Airplane a few miles in trail of the accident airplane also inbound to Nanwalek Airport, recalled hearing the accident pilot state, over the radio, “I’m going around, there’s something on the runway,” just before the accident.&#x0D;\nThe surviving passenger was later interviewed at a hospital in Anchorage, Alaska. He reported approaching Nanwalek Airport from the village side and recalled that the airplane was offset to the right of runway centerline on final approach. He then stated that the airplane entered a sharp, steeper than normal, left banking turn before losing control and rapidly spiraling down to the surface (See figure 2).  &#x0D;\n&#x0D;\n&#x0D;\nFigure 2 – Image of accident airplane after recovery from beach (NTSB Photo)&#x0D;\n&#x0D;\nThe airplane came to rest on the beach about 350 ft northwest of the approach end of Runway 19. First responders subsequently pulled the airplane wreckage to higher ground to keep the airplane from becoming submerged as the tide began to rise.   &#x0D;\nThe left wing was separated from the fuselage, held only by the control cables, and rotated forward of the main wreckage. The right wing exhibited spanwise deformation to the outboard section, beyond the lift strut, consistent with impact damage. Both the aft section of the fuselage, forward of the empennage, and the nose section of the fuselage, forward of the cockpit, exhibited damage consistent with rotational forces on impact.&#x0D;\nDuring the onsite investigation, no preimpact anomalies were visually observed with the flight control system. The flap selector was found in the full down position. The three propeller blades exhibited rotational signatures.&#x0D;\nThe wreckage has been recovered to a secure facility for further examination.",
+    "cm_injuryOnboardCount": 3,
+    "cm_injury_onboard_Fatal": 2,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 3,
+    "cm_fatalInjuryCount": 2,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation"
+  },
+  {
+    "cm_mkey": 200090,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": false,
+    "cm_completionStatus": "In work",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ENG25LA053",
+    "cm_originalPublishedDate": null,
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "None",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "26264",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "BOEING",
+        "model": "767",
+        "numberOfEngines": 2,
+        "registrationNumber": "N347AZ",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "System/Component Failure (Non-Powerplant)",
+            "cicttPhaseSOEGroup": "Enroute",
+            "cm_eventCode": "404333",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Enroute-descent",
+            "cm_tier1Num": "404",
+            "cm_tier2Name": "Flight control sys malf/fail",
+            "cm_tier2Num": "333"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": null,
+        "flightScheduledType": "NSCH",
+        "flightServiceType": "CARG",
+        "flightTerminalType": "DOM",
+        "operatorName": "Air Transport International",
+        "registeredOwner": "CARGO AIRCRAFT MANAGEMENT INC",
+        "regulationFlightConductedUnder": "121",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-09-08T15:49:36.682Z",
+    "cm_mostRecentReportType": "Prelim",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 21.317825,
+    "cm_Longitude": -157.92025,
+    "cm_city": "Honolulu",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-25T18:14:00Z",
+    "cm_state": "HI",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "INC",
+    "cm_launch": "None",
+    "cm_reportDate": "2025-09-22T04:00:00Z",
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": null,
+    "factualNarrative": null,
+    "prelimNarrative": "On  April 25, 2025, about 1814 Hawaii standard time, an Amazon Prime Air Boeing 767-319 operated by Air Transport International departed from Ontario International Airport (ONT), Ontario, California and intended to land at Lihue Airport (LIH), Lihue, Hawaii but diverted to Daniel K. Inouye International Airport (HNL), Honolulu, Hawaii due to an inoperative horizontal stabilizer and the need for a longer runway. The airplane landed at HNL without issue. There were two flight crew members on board, and the flight was conducted as a Title 14 Code of Federal Regulations Part 121 cargo flight.&#x0D;\nHistory of Flight&#x0D;\nOn descent into LIH, the autopilot repeatedly disconnected. The crew ran the autopilot disconnect checklist, which did not resolve the issue. The crew started hand-flying the airplane at about 10,000 feet and reported that “noticeable down pressure on [the] yoke [was required] to keep [the] airplane descending.” The crew noticed the horizontal stabilizer was inoperative at 3.4 units on the stabilizer position indicator. They tried to use the alternate electric trim switches, but the stabilizer remained stuck.&#x0D;\nThe crew leveled off the airplane at 3,000 feet. They selected flaps 5 to reduce the control column force required to maintain the desired pitch. Next, they performed the stabilizer trim checklist per the quick reference handbook (QRH), but the issue persisted. The crew also performed the unscheduled stabilizer trim checklist, with no improvement. The crew reported that they did not receive a “STAB TRIM” engine indicating and crew alerting system (EICAS) message or the associated cockpit warning light at any point during the flight. The crew declared an emergency and diverted to HNL, where they landed safely with flaps 25 selected.&#x0D;\nHorizontal Stabilizer Trim Control System Description&#x0D;\nThe horizontal stabilizer is a moveable airfoil at the back of the airplane which trims the airplane longitudinally. Its overall function is to alter its angle of attack during flight, as necessary, to keep the airplane in a condition of maneuvering and speed stability. The stabilizer control system on the incident airplane is controlled by electrical inputs. These inputs are received by two Stabilizer Trim Control Modules (STCMs). The STCMs direct left and center hydraulic system pressure to the horizontal stabilizer trim actuator (HSTA).&#x0D;\nThe HSTA is located forward and above the stabilizer center section and is attached to bulkhead structure at the top and to stabilizer structure at the bottom (figure 1). The HSTA includes two drive hydraulic motors and two hydraulically released secondary brakes. These work together to rotate the ballscrew, thereby moving the horizontal stabilizer about its center section pivot points and changing its angle of attack.&#x0D;\n&#x0D;\nFigure 1. HSTA location and components labeled (Source: Boeing, modified. Image copyright © Boeing. Reproduced with permission).&#x0D;\n&#x0D;\nInvestigation&#x0D;\nThe NTSB was notified of this incident on April 29, 2025, and it was originally graded as a class 5 investigation. After initial investigation, it was upgraded to a class 3 investigation on September 8, 2025.&#x0D;\nThe airplane had undergone scheduled maintenance about one month before the incident flight during which an overhauled HSTA was installed. At the time of the incident flight, the overhauled HSTA had been installed on the aircraft for 11 cycles and 31 flight hours. The HSTA was removed after landing and sent to the component manufacturer for examination under the direction of the NTSB.&#x0D;\nThe flight data from the incident is being reviewed, and the investigation is ongoing.",
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 2,
+    "cm_onboard_Total": 2,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation"
+  },
+  {
+    "cm_mkey": 200063,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "CEN25LA163",
+    "cm_originalPublishedDate": "2025-06-20T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "On-Ground",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 3,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0,
+            "cm_lapchildren_Fatal": 0,
+            "cm_lapchildren_Minor": 0,
+            "cm_lapchildren_None": 0,
+            "cm_lapchildren_Serious": 0
+          }
+        ],
+        "SerialNumber": "7130",
+        "aircraftCategory": "HELI",
+        "amateurBuilt": false,
+        "make": "MESSERSCHMITT-BOLKOW-BLOHM",
+        "model": "BK 117",
+        "numberOfEngines": 2,
+        "registrationNumber": "N880SL",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Collision on Takeoff or Landing",
+            "cicttPhaseSOEGroup": "Initial Climb",
+            "cm_eventCode": "350490",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Initial climb",
+            "cm_tier1Num": "350",
+            "cm_tier2Name": "Collision during takeoff/land",
+            "cm_tier2Num": "490"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Fire",
+            "cicttPhaseSOEGroup": "Post-Impact",
+            "cm_eventCode": "700170",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Post-impact",
+            "cm_tier1Num": "700",
+            "cm_tier2Name": "Fire/smoke (post-impact)",
+            "cm_tier2Num": "170"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Post-Impact",
+            "cm_eventCode": "700460",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Post-impact",
+            "cm_tier1Num": "700",
+            "cm_tier2Name": "Evacuation",
+            "cm_tier2Num": "460"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0202152044",
+            "cm_findingReportText": "Personnel issues Task monitoring/vigilance - Pilot",
+            "cm_findingText": "Personnel issues - Psychological - Attention/monitoring - Task monitoring/vigilance - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0204102044",
+            "cm_findingReportText": "Personnel issues Incorrect action sequence - Pilot",
+            "cm_findingText": "Personnel issues - Action/decision - Action - Incorrect action sequence - Pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TS"
+          },
+          {
+            "cm_engineNum": 2,
+            "engineType": "TS"
+          }
+        ],
+        "airMedical": true,
+        "airMedicalType": null,
+        "flightOperationType": "OWRK",
+        "flightScheduledType": "NSCH",
+        "flightServiceType": "PAX",
+        "flightTerminalType": "DOM",
+        "operatorName": "AIR METHODS LLC",
+        "registeredOwner": "AIR METHODS LLC",
+        "regulationFlightConductedUnder": "135",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-25T18:24:07.331Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain directional control during the initial climb at night from a confined area landing zone, that resulted in an impact with a tree, a loss of control, and a subsequent impact with terrain.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 38.837712,
+    "cm_Longitude": -90.09583,
+    "cm_city": "Hartford",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-24T20:51:00Z",
+    "cm_state": "IL",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The purpose of the public relations flight with the air medical helicopter was to perform landing zone training with a fire department. Prior to the flight, the pilot discussed the confined area landing zone characteristics with another company pilot, and he studied satellite imagery of the confined area landing zone. The flight manifest and the flight risk assessment tool were completed and submitted to the operational control center, which then issued a flight release after approval. Prior to initiating the approach, the pilot performed a high reconnaissance to identify the confined area landing zone and the obstacles which consisted of a tree and power lines. The pilot then performed a low reconnaissance while simultaneously performing a steep approach. The helicopter landed in the vacant lot, consisting of a flat grass field, across the street from the fire department.&#x0D;\nSeveral hours later after the training was completed, the pilot performed a ground reconnaissance, noting the tree and the power lines. Ground personnel illuminated the power lines near the confined area landing zone for the night takeoff. The pilot, who was utilizing night vision goggles with the helicopter’s searchlight activated, brought the helicopter to an in ground effect hover, and he balanced the torque indications for the two turboshaft engines. The pilot decided to use the power lines in front of the helicopter as a visual reference for the initial climb. During the initial climb, the helicopter inadvertently drifted rearward, and the tail rotor system impacted the tree. The helicopter rotated to the right, descended, and it came to rest partially upright. Shortly after impacting the ground, a postimpact fire initiated, and partially consumed the helicopter.&#x0D;\nThe front right seat pilot and the rear left seat (aft facing) flight nurse were able to egress on their own from the helicopter. The front left seat flight nurse required assistance from ground personnel to egress from the helicopter. The fire department was able to immediately perform fire suppression efforts on the helicopter. The helicopter sustained substantial damage to the fuselage, the main rotor system, the empennage, and the tail rotor system. The helicopter was not equipped with a crash resistant fuel system, nor was it required by regulation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 3,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 3,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 3,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 3,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-06-20T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200055,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "DCA25LA190",
+    "cm_originalPublishedDate": "2025-09-16T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "None",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 2,
+            "cm_cabincrew_Serious": 1,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 36,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "32465",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "BOEING",
+        "model": "737-7H4",
+        "numberOfEngines": 2,
+        "registrationNumber": "N461WN",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Turbulence",
+            "cicttPhaseSOEGroup": "Enroute",
+            "cm_eventCode": "404360",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Enroute-descent",
+            "cm_tier1Num": "404",
+            "cm_tier2Name": "Turbulence encounter",
+            "cm_tier2Num": "360"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0303202083",
+            "cm_findingReportText": "Environmental issues Convective turbulence - Effect on personnel",
+            "cm_findingText": "Environmental issues - Conditions/weather/phenomena - Turbulence - Convective turbulence - Effect on personnel",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0204101532",
+            "cm_findingReportText": "Personnel issues Incorrect action performance - Cabin crew",
+            "cm_findingText": "Personnel issues - Action/decision - Action - Incorrect action performance - Cabin crew",
+            "cm_inPc": false
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TF"
+          },
+          {
+            "cm_engineNum": 2,
+            "engineType": "TF"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": null,
+        "flightScheduledType": "SCHD",
+        "flightServiceType": "PAX",
+        "flightTerminalType": "DOM",
+        "operatorName": "SOUTHWEST AIRLINES CO",
+        "registeredOwner": "SOUTHWEST AIRLINES CO",
+        "regulationFlightConductedUnder": "121",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-23T01:03:39.136Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The airplane’s encounter with moderate turbulence during descent.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 36.0,
+    "cm_Longitude": -95.0,
+    "cm_city": "Tahlequah",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-20T09:20:00Z",
+    "cm_state": "OK",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "Southwest Airlines Flight 2782, a scheduled domestic passenger flight from Dallas Love Field Airport (DAL), Dallas, Texas, to Tulsa International Airport (TUL), Tulsa, Oklahoma, encountered moderate turbulence during descent. As a result, a flight attendant sustained a serious injury.&#x0D;\n&#x0D;\nAccording to the flight crew, all flight attendants (FAs) were briefed prior to departure that no cabin service would be conducted due to forecast turbulence. They were instructed to remain seated for the duration of the short 39-minute flight. Following passenger boarding and prior to pushback, the captain made a public address (PA) announcement advising passengers that, due to current and forecasted weather conditions, the FAs would remain seated for safety reasons and cabin service would not be provided.&#x0D;\n&#x0D;\nThe flight crew reported that before descent, at approximately FL250 (25,000 feet), the captain made a descent PA announcement advising passengers to remain seated due to expected turbulence during the descent into Tulsa.&#x0D;\n&#x0D;\nThe flight crew reported that they chimed (pressed the ATTEND call button once) the cabin between FL190 and FL180 to indicate final descent. Per Southwest Airlines procedures, the 18,000-foot chime directs flight attendants to secure the cabin for arrival and make passengers final announcements. The policy specifies that if turbulence prevents a compliance check or walkthrough, the flight attendants are required to stop duties and secure themselves in a jumpseat. The flight crew reported the high-low chime occurred earlier than the standard FL180 due to anticipated weather and received the normal confirmation from the cabin crew.&#x0D;\n&#x0D;\nThe flight crew were set up for the ILS approach to runway 36R and began their descent for the approach. They inquired and received ride reports from Tulsa approach, who indicated light to moderate turbulence and heavy rain reported from a regional jet.&#x0D;\nDuring the descent into Tulsa, at approximately 15,000 feet mean sea level (MSL), the airplane encountered moderate turbulence while operating in instrument meteorological conditions (IMC). &#x0D;\n&#x0D;\nDespite prior instructions from the flight crew, the FAs in the “C” and “B” position left their jumpseats during final descent. The “C” FA had to use the lavatory and the “B” FA got up to prepare the cabin for landing.  FA “B” stated it was an automatic response to prepare the cabin even though she remembered afterwards being briefed to remain seated.  &#x0D;\n&#x0D;\nFA “B” was standing in the aft galley and making an announcement to the passengers when she experienced two pronounced jolts of turbulence. The turbulence caused the flight attendant to become airborne and subsequently impact the cabin floor with significant force, resulting in serious spinal injuries.&#x0D;\n&#x0D;\nThe “C” FA notified the flight crew that the “B” FA was injured.  The flight crew requested medical assistance before arrival, and emergency personnel met the aircraft at the gate. The injured FA was subsequently transported to a local hospital.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 40,
+    "cm_onboard_Total": 41,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "IMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-09-16T18:00:00Z"
+  },
+  {
+    "cm_mkey": 200028,
+    "airportId": "KHOU",
+    "airportName": "William P. Hobby Airport",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "DCA25LA185",
+    "cm_originalPublishedDate": "2025-10-23T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "None",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 2,
+            "cm_cabincrew_Serious": 1,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 134,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "36725",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "BOEING",
+        "model": "737",
+        "numberOfEngines": 2,
+        "registrationNumber": "N7724A",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Standing",
+            "cm_eventCode": "150460",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Standing",
+            "cm_tier1Num": "150",
+            "cm_tier2Name": "Evacuation",
+            "cm_tier2Num": "460"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "System/Component Failure (Powerplant)",
+            "cicttPhaseSOEGroup": "Initial Climb",
+            "cm_eventCode": "350342",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Initial climb",
+            "cm_tier1Num": "350",
+            "cm_tier2Name": "Loss of engine power (partial)",
+            "cm_tier2Num": "342"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0105720001",
+            "cm_findingReportText": "Aircraft (general) - Failure",
+            "cm_findingText": "Aircraft - Aircraft power plant - Engine (turbine/turboprop) - (general) - Failure",
+            "cm_inPc": false
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0304102591",
+            "cm_findingReportText": "Environmental issues Air quality/dust/smoke - Contributed to outcome",
+            "cm_findingText": "Environmental issues - Task environment - Physical workspace - Air quality/dust/smoke - Contributed to outcome",
+            "cm_inPc": false
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0201201032",
+            "cm_findingReportText": "Personnel issues Illness/injury - Cabin crew",
+            "cm_findingText": "Personnel issues - Physical - Impairment/incapacitation - Illness/injury - Cabin crew",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TF"
+          },
+          {
+            "cm_engineNum": 2,
+            "engineType": "TF"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": null,
+        "flightScheduledType": "SCHD",
+        "flightServiceType": "PAX",
+        "flightTerminalType": "INT",
+        "operatorName": "SOUTHWEST AIRLINES CO",
+        "registeredOwner": "SOUTHWEST AIRLINES CO",
+        "regulationFlightConductedUnder": "121",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-17T22:49:44.031Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "Serious Injury to a flight attendant sustained during an evacuation.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 29.639213,
+    "cm_Longitude": -95.283913,
+    "cm_city": "Houston",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-17T11:42:00Z",
+    "cm_state": "TX",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": "2025-10-23T04:00:00Z",
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "Southwest Airlines flight 3006, a scheduled international passenger flight from William P. Hobby Airport (HOU), Houston, Texas, to Los Cabos International Airport (SJD), San Jose del Cabo, Mexico, experienced a right engine failure resulting in an air turnback. During the turnback, a burning odor was reported in the cabin and an evacuation was commanded after landing. During the evacuation, one flight attendant (FA) sustained a serious injury. &#x0D;\nAccording to the flight crew, they were on day two, leg two, of a three-day line experience rotation. The first officer (FO), pilot flying, was returning from leave and the captain (CA) was a line check airman for the company. During the preflight, the flight crew discussed the automatic terminal information service (ATIS) reporting windshear and planned for a precautionary takeoff profile. The flight crew briefed the engine out procedures and the takeoff profile for runway 22. The taxi and takeoff were normal. &#x0D;\nDuring climb out, the flight crew observed the right engine exhaust gas temperature (EGT) indication momentarily increase into the red overtemp range, then decrease. The flight crew then heard a “popping” noise and observed the right engine N1 indication decrease to approximately 50%. The CA declared an emergency with air traffic control (ATC) and initiated the Engine Fire, Severe Damage or Separation quick reference checklist (QRC) and the quick reference handbook (QRH) procedures. The FO continued as the pilot flying and coordinated vectors for a return to HOU.&#x0D;\nThe “A” FA contacted the cockpit to inform them of a burning odor in the cabin. The CA informed the FAs that they had an engine malfunction and were returning to HOU. The CA then made a public announcement informing the passengers that they would be landing in 20 minutes. &#x0D;\nAfter completing all appropriate checklists, the CA assumed control of the aircraft, and the FO transitioned to the pilot monitoring. The approach and landing were uneventful. ATC requested that the flight crew exit the runway at the end and coordinate with airport rescue firefighting (ARFF). After clearing the runway and stopping, the CA contacted the FA’s and was informed that there was still a strong burning odor in the cabin. At that time, the CA elected to initiate an evacuation of the airplane. The CA informed ARFF of the decision and the FO began the QRH for an evacuation. The flight crew completed the QRH procedure, including left engine shutdown and FLAP 40 extension, and the CA commanded an evacuation via the left side of the aircraft.&#x0D;\nThe FO evacuated the aircraft to assist with the evacuation while the CA remained onboard until all passengers had evacuated. The CA observed passengers re-entering the aircraft from the overwing exits and then utilizing the door slides. After all passengers and flight attendants had evacuated the aircraft, the CA conducted a final walkthrough and evacuated the aircraft. On the ground, the CA learned that ARFF personnel had directed passengers back into the aircraft due to concerns of injuries sliding off the wing.&#x0D;\nAccording to the “B” FA, seated in the aft galley, during takeoff there was a loud noise and followed by a burning odor. As the aircraft continued to climb the odor intensity decreased and they inspected the area and were unable to identify a source. The B FA contacted the A FA and informed them of the odor. The CA made an announcement that they had experienced an engine failure, and they would be landing in approximately 20 minutes. After landing and stopping, the CA called the FAs and asked if the odor still existed, to which the B FA replied that they still smelled a burning odor. &#x0D;\nAfter the evacuation, the B FA reported an injury to their ankle. They were diagnosed with a hairline fracture.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 138,
+    "cm_onboard_Total": 139,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-10-23T18:00:00Z"
+  },
+  {
+    "cm_mkey": 200025,
+    "airportId": "SJU",
+    "airportName": "Luis Munoz Marin International Airport",
+    "cm_closed": false,
+    "cm_completionStatus": "In work",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "DCA25LA184",
+    "cm_originalPublishedDate": null,
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Unknown",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 5,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 228,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "11195",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "AIRBUS",
+        "model": "A321-271NX",
+        "numberOfEngines": 2,
+        "registrationNumber": "N607FR",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Abnormal Runway Contact",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "551092",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-flare/touchdown",
+            "cm_tier1Num": "551",
+            "cm_tier2Name": "Hard landing",
+            "cm_tier2Num": "092"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": null,
+        "flightScheduledType": "SCHD",
+        "flightServiceType": "PAX",
+        "flightTerminalType": "DOM",
+        "operatorName": "Frontier Airlines",
+        "registeredOwner": "BANK OF UTAH TRUSTEE",
+        "regulationFlightConductedUnder": "121",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-01T17:10:35.902Z",
+    "cm_mostRecentReportType": "Prelim",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 18.4394,
+    "cm_Longitude": -66.001801,
+    "cm_city": "San Juan",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-15T21:40:00Z",
+    "cm_state": "PR",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "INC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": null,
+    "factualNarrative": null,
+    "prelimNarrative": "On April 15, 2025, about 2140, Atlantic daylight time (ADT), Frontier Airlines, flight 3506, an Airbus A321-271NX, N607FR, sustained nose wheel and engine damage during an attempted landing at the Luis Munoz Marin International Airport (SJU), San Juan, Puerto Rico. The 235 passengers and crew onboard were uninjured. The flight was operated as a Title 14 Code of Federal Regulations Part 121 scheduled domestic passenger flight from Orlando International Airport (MCO), Orlando, Florida to SJU.&#x0D;\n&#x0D;\nAccording to the flight crew, the first officer (FO) was the pilot flying, and the captain was the pilot monitoring during the night flight to SJU. The approach was stable but required a slight lateral correction to maintain centerline while descending through about 150 to 100 feet above ground level (agl) on approach to runway 10.&#x0D;\n&#x0D;\nAn aural RETARD alert is designed to occur at a radio altitude (RA) of 20 ft on manual landing to advise the flight crew to reduce the thrust levers to idle. The FO recalled that during the approach, she brought the thrust levers back to idle at 20 ft RA while the RETARD aural alert sounded.&#x0D;\n&#x0D;\nThe captain recalled that the landing flare began normally but became high at about 15 ft RA. The FO stated that around 15 ft RA, the captain noted that the aircraft was too high, so she corrected with a shallow descent and then a gradual flare. As the aircraft was about to touch down, the captain called for a go-around.  The captain stated that he believed the aircraft was “running out of flying speed quickly, as the throttles were retarded and the pitch attitude was increasing” so he assumed control. He recalled that the airplane was slightly nose down with the thrust at the takeoff/go-around (TOGA) setting when the airplane then touched down firmly.&#x0D;\n&#x0D;\nThe captain stated that during the go-around, they heard a loud bang coming from under the fuselage and the FO called out that an engine failure was displayed on the electronic centralized aircraft monitor (ECAM) display.&#x0D;\n&#x0D;\nThe air traffic control tower (ATCT) controller reported an engine fire, but according to the flight crew, they only had an indication of an engine failure. Unsure of the damage sustained, the captain asked for a foreign object debris (FOD) sweep of the runway and a description of any debris found. Some metal and tire debris were found on the runway and reported to the flight crew.&#x0D;\n&#x0D;\nThe captain stated that he flew a low pass by the ATCT to see if the controllers could determine if all three landing gear appeared to be down. The ATCT controller reported that the landing gear was intact, and the flight crew prepared for a visual approach to runway 8. At touchdown, the airplane behaved normally so the captain elected to clear the runway and set the parking brake as the fire department approached to inspect the number one engine for any fire. No fire was present, and the captain elected to coordinate for airstairs to deplane the aircraft rather than using the evacuation slides.  He felt there was no threat to life and the slides posed a greater danger to passengers than the airstairs. He also noted that there were 8 wheelchair passengers on board. The passengers were unloaded via airstairs and bussed to the terminal.&#x0D;\n&#x0D;\nInvestigation&#x0D;\n&#x0D;\nOn March 16, 2025, the National Transportation Safety Board (NTSB) was notified by Frontier Airlines about the event and, in response, began an incident investigation. As part of the investigative process, the NTSB invited qualified parties to participate in the investigation. These included the Federal Aviation Administration (FAA), Frontier Airlines, the Air Line Pilots Association, International (ALPA), and Pratt &amp; Whitney. In accordance with the provisions of Annex 13 to the Convention on International Civil Aviation, an Accredited Representative from the Bureau d'Enquêtes et d'Analyses (BEA) of France, the State of Design and Manufacture of the airplane, was appointed to support the investigation, with Airbus and EASA as technical advisors.&#x0D;\n&#x0D;\nNTSB group chairs in the areas of operations, human performance, and flight data recorders were assigned. The flight data recorder (FDR) and the cockpit voice recorder (CVR) were removed from the airplane and shipped to the NTSB’s Vehicle Recorder Laboratory located in Washington, DC, for analysis. A preliminary review of the FDR has been completed and a plot showing several parameters is shown in figure 1. The data revealed that the airplane initially touched down on all three landing gear with a maximum recorded vertical acceleration of about 2.2g. This value is above the hard landing threshold of 1.8g per Frontier Airlines aircraft maintenance manual (AMM) Chapter 5 limitations.&#x0D;\n&#x0D;\n&#x0D;\n&#x0D;\n&#x0D;\n&#x0D;\n&#x0D;\n&#x0D;\nFigure 1. Plot of the FDR data from the event landing.&#x0D;\n&#x0D;\nA post incident inspection of the airplane revealed that the nose landing gear (NLG) left wheel and tire had separated from its axle and departed the aircraft after the initial hard landing (figure 2). One of the wheel halves had fractured and there were numerous scratches and gouges noted on the NLG along with damage to the tow fitting. Metal fragments from the wheel assembly appear to have been ingested by the number one (left) engine and damage was found on the engine's inlet cowl liner, thrust reverser, fan blades, and guide vanes. The left inboard trailing edge flaps were also damaged. None of this damage met the definition of substantial damage or affected the flight control system of the airplane.&#x0D;\n&#x0D;\nOn May 5-6, 2025, the operational factors group, with assistance from an NTSB Human Performance Specialist convened in Denver, Colorado. The group interviewed the Frontier airlines flight crew, the Director of Training and the Director of Operations.&#x0D;\n&#x0D;\n &#x0D;\nFigure 2. Nose landing gear with its left wheel missing (Source: Frontier Airlines)&#x0D;\n&#x0D;\n&#x0D;\nIn January 2021, an article titled “A Focus on the Landing Flare” was published by Airbus in their Safety First magazine. The article analyzes two case studies to highlight operational pitfalls and reinforce best practices during the flare phase of landing. You can read the full article on Airbus’s official Safety First website here: A Focus on the Landing Flare.&#x0D;\n&#x0D;\nThe investigation continues.",
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 235,
+    "cm_onboard_Total": 235,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation"
+  },
+  {
+    "cm_mkey": 200010,
+    "airportId": "MMSL",
+    "airportName": "Cabo San Lucas International",
+    "cm_closed": true,
+    "cm_completionStatus": "N/A",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "GAA25WA137",
+    "cm_originalPublishedDate": "2025-09-25T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 12,
+            "cm_passengers_Serious": 1
+          }
+        ],
+        "SerialNumber": "600",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "GULFSTREAM AEROSPACE",
+        "model": "G-V",
+        "numberOfEngines": 2,
+        "registrationNumber": "N1948Z",
+        "gaFlight": false,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Undershoot/Overshoot",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550370",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Landing area undershoot",
+            "cm_tier2Num": "370"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Abnormal Runway Contact",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552094",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Landing gear collapse",
+            "cm_tier2Num": "094"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552300",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Runway excursion",
+            "cm_tier2Num": "300"
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TF"
+          },
+          {
+            "cm_engineNum": 2,
+            "engineType": "TF"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "BUS",
+        "flightScheduledType": "NSCH",
+        "flightServiceType": "PAX",
+        "flightTerminalType": "INT",
+        "operatorName": "Talon Air",
+        "registeredOwner": "BANK OF UTAH TRUSTEE",
+        "regulationFlightConductedUnder": "135",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-21T16:28:57.307Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 22.9475,
+    "cm_Longitude": -109.937,
+    "cm_city": "Cabo San Lucas",
+    "cm_country": "MX",
+    "cm_eventDate": "2025-04-10T16:30:00Z",
+    "cm_state": null,
+    "cm_agency": "Other",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "None",
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 14,
+    "cm_onboard_Total": 15,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation"
+  },
+  {
+    "cm_mkey": 200106,
+    "airportId": "PWA",
+    "airportName": "WILEY POST",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Minor",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "CEN25LA167",
+    "cm_originalPublishedDate": "2025-06-13T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 1,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 1,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "65195",
+        "aircraftCategory": "HELI",
+        "amateurBuilt": false,
+        "make": "BELL HELICOPTER TEXTRON CANADA",
+        "model": "505",
+        "numberOfEngines": 1,
+        "registrationNumber": "N9TV",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "551231",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-flare/touchdown",
+            "cm_tier1Num": "551",
+            "cm_tier2Name": "Dynamic rollover",
+            "cm_tier2Num": "231"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0106202320",
+            "cm_findingReportText": "Aircraft Lateral/bank control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Lateral/bank control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TS"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "BUS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": "GRIFFIN TELEVISION OKC LLC",
+        "registeredOwner": "GRIFFIN TELEVISION OKC LLC",
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-06T00:39:34.383Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s improper landing technique that allowed the helicopter’s right skid to get caught on the landing platform, which resulted in a dynamic rollover.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 35.536132,
+    "cm_Longitude": -97.642411,
+    "cm_city": "Bethany",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-30T17:52:00Z",
+    "cm_state": "OK",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "After completing a two-hour news gathering flight, the pilot returned to the airport and attempted to land on a dolly landing platform. The pilot stated that he landed off-center on the platform, then attempted to back out and straighten the helicopter. The helicopter’s right skid got caught in the middle of the platform, and the helicopter rolled right and experienced a dynamic rollover, which resulted in substantial damage. The pilot reported that there were no preaccident mechanical malfunctions or failures of the helicopter that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 1,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 2,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 1,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-06-13T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200083,
+    "airportId": "W29",
+    "airportName": "BAY BRIDGE",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ERA25LA190",
+    "cm_originalPublishedDate": "2025-09-16T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 1,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0,
+            "cm_lapchildren_Fatal": 0,
+            "cm_lapchildren_Minor": 0,
+            "cm_lapchildren_None": 0,
+            "cm_lapchildren_Serious": 0
+          }
+        ],
+        "SerialNumber": "1405",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "CIRRUS DESIGN CORP",
+        "model": "SR22",
+        "numberOfEngines": 1,
+        "registrationNumber": "N771SL",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "553230",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-aborted after touchdown",
+            "cm_tier1Num": "553",
+            "cm_tier2Name": "Loss of control on ground",
+            "cm_tier2Num": "230"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-13T00:19:38.744Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain control of the airplane during an aborted landing, which resulted in a runway excursion.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 38.976863,
+    "cm_Longitude": -76.332344,
+    "cm_city": "Stevensville",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-30T10:39:00Z",
+    "cm_state": "MD",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot was approaching the destination airport for landing. He described that while on final approach, the airplane crossed the runway numbers at an indicated airspeed of 88 knots with full flaps extended. During the landing roll, the pilot pitched the nose up to alleviate a “shaking” of the nose landing gear.  The nose landing gear lifted from the runway, and the airplane then landed hard and bounced. The pilot applied full power and right rudder to abort the landing. The airplane lifted off but then descended back to the runway and veered left. The airplane exited the left side of the runway and the nose landing gear collapsed as the airplane traversed a taxiway. The airplane impacted rocks and came to rest next to a retention pond. The airplane’s wings and empennage sustained substantial damage during the accident sequence.  The pilot reported that there were no preaccident mechanical malfunctions or failures with the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 1,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation"
+  },
+  {
+    "cm_mkey": 200116,
+    "airportId": "None",
+    "airportName": "Payne's Landing",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ERA25LA196",
+    "cm_originalPublishedDate": "2025-11-06T05:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 1,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "JA612-01-21",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": true,
+        "make": "CHRIS WALLEN/MICHAEL PLISKE",
+        "model": "JUST ACFT HIGHLANDER",
+        "numberOfEngines": 1,
+        "registrationNumber": "N788MP",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Abnormal Runway Contact",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552096",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Nose over/nose down",
+            "cm_tier2Num": "096"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0102324211",
+            "cm_findingReportText": "Aircraft Brake - Incorrect use/operation",
+            "cm_findingText": "Aircraft - Aircraft systems - Landing gear system - Brake - Incorrect use/operation",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-07T19:41:06.22Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s inadvertent application of brake pressure during landing, which resulted in a nose over.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 35.0,
+    "cm_Longitude": -83.0,
+    "cm_city": "Brasstown",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-30T10:29:00Z",
+    "cm_state": "NC",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": "2025-11-06T05:00:00Z",
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot said his feet were inadvertently too high on the rudder pedals on landing which resulted in his inadvertent application of brake pressure. As such, when the airplane touched down, it nosed over resulting in substantial damage to the vertical stabilizer, empennage and fuselage. The pilot stated that there were no preimpact mechanical malfunctions or failures of the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 1,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-11-06T18:00:00Z"
+  },
+  {
+    "cm_mkey": 200088,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Fatal",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "CEN25LA164",
+    "cm_originalPublishedDate": "2025-08-12T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Destroyed",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 1,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "802A-1187",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "AIR TRACTOR",
+        "model": "AT802",
+        "numberOfEngines": 1,
+        "registrationNumber": "N4025K",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Enroute",
+            "cm_eventCode": "402000",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Enroute-cruise",
+            "cm_tier1Num": "402",
+            "cm_tier2Name": "Unknown or undetermined",
+            "cm_tier2Num": "000"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": null,
+            "cicttPhaseSOEGroup": "Unknown",
+            "cm_eventCode": "990990",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Unknown",
+            "cm_tier1Num": "990",
+            "cm_tier2Name": "Missing aircraft",
+            "cm_tier2Num": "990"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0500000000",
+            "cm_findingReportText": "Not determined (general) - Unknown/Not determined",
+            "cm_findingText": "Not determined - Not determined - (general) - (general) - Unknown/Not determined",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TP"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "FERY",
+        "flightScheduledType": "NSCH",
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": "SAAMA Aviation SpA",
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-01T19:21:09.298Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The airplane’s impact with the ocean for undetermined reasons based on the available evidence.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 46.951667,
+    "cm_Longitude": -49.641667,
+    "cm_city": "Atlantic Ocean",
+    "cm_country": "CA",
+    "cm_eventDate": "2025-04-29T08:40:00Z",
+    "cm_state": null,
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The float equipped airplane was en route on a ferry flight from St. John’s, Newfoundland, Canada, to Santa Maria, Portugal, when 130 nautical miles east-southeast of St. John’s, the airplane disappeared from radar over the Atlantic Ocean. An emergency locator transmitter was activated shortly after.&#x0D;\n&#x0D;\nSearch and rescue assets discovered one of the two pontoons, a plastic container containing a backpack, a seat cushion, and an empty life raft floating on the ocean surface in the vicinity where the airplane went missing. An oil slick was also observed on the water next to the pontoon. The search continued through the following day. The airplane and pilot have not been located. &#x0D;\n&#x0D;\nADS-B information showed the airplane took off and climbed to approximately 6,000 ft msl and proceeded on an easterly heading. About 21 minutes into the flight, the pilot reported picking up ice and requested a higher altitude. He was cleared and climbed to 7,000 ft. About 35 minutes into the flight, the airplane made a slight right turn and proceeded east-southeast. About 1 hour and 6 minutes into the flight, the airplane began a 2,000 ft/min. descent to the ocean surface. Just before reaching the surface, the airplane made a 180o turn toward the west. ADS-B data ended 1 hour and 10 minutes after takeoff.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 1,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 1,
+    "cm_fatalInjuryCount": 1,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "IMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-12T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200154,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "CEN25LA176",
+    "cm_originalPublishedDate": "2025-08-11T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 1,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 1,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 1,
+            "cm_passengers_Serious": 0,
+            "cm_lapchildren_Fatal": 0,
+            "cm_lapchildren_Minor": 0,
+            "cm_lapchildren_None": 0,
+            "cm_lapchildren_Serious": 0
+          }
+        ],
+        "SerialNumber": "LJ-626",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "BEECH",
+        "model": "C90",
+        "numberOfEngines": 2,
+        "registrationNumber": "N501MS",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Fuel",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "502192",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Approach-IFR final approach",
+            "cm_tier1Num": "502",
+            "cm_tier2Name": "Fuel exhaustion",
+            "cm_tier2Num": "192"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "System/Component Failure (Powerplant)",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "502341",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Approach-IFR final approach",
+            "cm_tier1Num": "502",
+            "cm_tier2Name": "Loss of engine power (total)",
+            "cm_tier2Num": "341"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": null,
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "502060",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Approach-IFR final approach",
+            "cm_tier1Num": "502",
+            "cm_tier2Name": "Attempted remediation/recovery",
+            "cm_tier2Num": "060"
+          },
+          {
+            "cm_eventNum": 4,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Emergency Descent",
+            "cm_eventCode": "600440",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 4,
+            "cm_tier1Name": "Emergency descent",
+            "cm_tier1Num": "600",
+            "cm_tier2Name": "Off-field or emergency landing",
+            "cm_tier2Num": "440"
+          },
+          {
+            "cm_eventNum": 5,
+            "cicttEventSOEGroup": "Collision on Takeoff or Landing",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550490",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 5,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Collision during takeoff/land",
+            "cm_tier2Num": "490"
+          },
+          {
+            "cm_eventNum": 6,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Post-Impact",
+            "cm_eventCode": "700460",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 6,
+            "cm_tier1Name": "Post-impact",
+            "cm_tier1Num": "700",
+            "cm_tier2Name": "Evacuation",
+            "cm_tier2Num": "460"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0206103044",
+            "cm_findingReportText": "Personnel issues Fuel planning - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Planning/preparation - Fuel planning - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0202152044",
+            "cm_findingReportText": "Personnel issues Task monitoring/vigilance - Pilot",
+            "cm_findingText": "Personnel issues - Psychological - Attention/monitoring - Task monitoring/vigilance - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0203201044",
+            "cm_findingReportText": "Personnel issues Knowledge of procedures - Pilot",
+            "cm_findingText": "Personnel issues - Experience/knowledge - Knowledge - Knowledge of procedures - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0204152044",
+            "cm_findingReportText": "Personnel issues Decision making/judgment - Pilot",
+            "cm_findingText": "Personnel issues - Action/decision - Info processing/decision - Decision making/judgment - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 5,
+            "cm_findingCode": "0107101024",
+            "cm_findingReportText": "Aircraft Fuel - Fluid level",
+            "cm_findingText": "Aircraft - Fluids/misc hardware - Fluids - Fuel - Fluid level",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "TP"
+          },
+          {
+            "cm_engineNum": 2,
+            "engineType": "TP"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "BUS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": "GM INTERCOM LLC",
+        "registeredOwner": "ALCYONE TRUST CORP TRUSTEE",
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-15T02:30:48.205Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s improper fuel planning, which resulted in fuel exhaustion and a total loss of power to both engines.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 32.590019,
+    "cm_Longitude": -96.71,
+    "cm_city": "Lancaster",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-28T15:37:00Z",
+    "cm_state": "TX",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The twin-engine airplane departed for the international cross-country flight with 380 gallons of Jet A fuel onboard. No fuel stops were performed during the flight. During the approach to the destination airport, the pilot reported that the right engine instruments began to display a decrease in power, until a total loss of power occurred. Shortly after, the left engine sustained a total loss of power. The pilot performed a forced landing to a flat corn field, located about 19.5 miles southeast of the destination airport. The two controllable pitch propellers were not feathered, and the main landing gear was not extended prior to landing in the field. The airplane came to rest upright in the field. The three occupants were able to egress from the airplane without further incident.&#x0D;\nThe airplane sustained substantial damage to the fuselage and the left wing, and no evidence of a reported fire was noted with the right engine. During the recovery operation, the airframe fuel system was found intact and there were no visible signs of fuel leakage on the airframe. The airframe can contain up to 384 gallons of usable fuel. For the left side of the airplane, about 1 pint of fuel was recovered from the main fuel tank and about 9 gallons of fuel were recovered from the nacelle fuel tank. For the right side of the airplane, about 2 pints of fuel were recovered from the main fuel tank and no fuel was recovered from the nacelle fuel tank. The pilot did not provide any accident flight fuel planning calculation documents. The airplane was not equipped with a low fuel warning light system, nor was it required to be.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 2,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 1,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 3,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 1,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-11T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200077,
+    "airportId": "LKV",
+    "airportName": "LAKE COUNTY",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA143",
+    "cm_originalPublishedDate": "2025-07-03T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 1,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 1
+          }
+        ],
+        "SerialNumber": "28-21205",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "PIPER",
+        "model": "PA-28-140",
+        "numberOfEngines": 1,
+        "registrationNumber": "N4505R",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552230",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Loss of control on ground",
+            "cm_tier2Num": "230"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552300",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Runway excursion",
+            "cm_tier2Num": "300"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552470",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 4,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Collision with terr/obj (non-CFIT)",
+            "cm_tier2Num": "470"
+          },
+          {
+            "cm_eventNum": 4,
+            "cicttEventSOEGroup": null,
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552060",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Attempted remediation/recovery",
+            "cm_tier2Num": "060"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-30T20:15:47.306Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain directional control during the landing roll.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 42.161111,
+    "cm_Longitude": -120.39908,
+    "cm_city": "Lakeview",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-28T13:15:00Z",
+    "cm_state": "OR",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "According to the pilot, upon arrival at the airport, they observed the windsock indicating the wind was from the north at 15 knots. He performed a no-flap, straight in approach to runway 35, and the airplane touched down just before the 1,000 ft runway marker. After touchdown the airplane veered to the right of the runway, and he attempted to correct back to the runway with brake and left rudder inputs. As the airplane continued off runway heading, the pilot initiated a go-around and was about 5 to 10 ft above ground level when the stall warning horn annunciated. The pilot reduced back pressure, and the airplane touched back down on the runway. The pilot stated that he had insufficient braking after touchdown and the airplane exited the runway surface and struck an agricultural ditch. The airplane sustained substantial damage to the fuselage and right wing.&#x0D;\nThe pilot reported that there were no preaccident mechanical malfunctions or failures with the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 2,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 2,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 2,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 2,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-07-03T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200094,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Minor",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ANC25LA036",
+    "cm_originalPublishedDate": "2025-08-11T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 1,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "2308",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "STINSON",
+        "model": "108",
+        "numberOfEngines": 1,
+        "registrationNumber": "N9308K",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Enroute",
+            "cm_eventCode": "400470",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Enroute",
+            "cm_tier1Num": "400",
+            "cm_tier2Name": "Collision with terr/obj (non-CFIT)",
+            "cm_tier2Num": "470"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0201201544",
+            "cm_findingReportText": "Personnel issues Alcohol - Pilot",
+            "cm_findingText": "Personnel issues - Physical - Impairment/incapacitation - Alcohol - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0202154544",
+            "cm_findingReportText": "Personnel issues Monitoring environment - Pilot",
+            "cm_findingText": "Personnel issues - Psychological - Attention/monitoring - Monitoring environment - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0106201220",
+            "cm_findingReportText": "Aircraft Altitude - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Altitude - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0302202081",
+            "cm_findingReportText": "Environmental issues Tree(s) - Effect on equipment",
+            "cm_findingText": "Environmental issues - Physical environment - Object/animal/substance - Tree(s) - Effect on equipment",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-15T00:40:38.122Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot's failure to maintain obstacle clearance which resulted in an in-flight collision with a tree. Contributing to the accident was his impairment from the effects of alcohol consumption.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 64.710847,
+    "cm_Longitude": -147.19166,
+    "cm_city": "North Pole",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-25T03:00:00Z",
+    "cm_state": "AK",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot departed an unknown airstrip and made an emergency landing at a US Army airfield. The left wing strut was substantially damaged and consistent with an impact with a tree. The pilot was uncooperative with first responders and smelled of alcohol and appeared to be under the influence. A police officer found an open container of alcohol in the airplane and transported the pilot to the hospital.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 1,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 1,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 1,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-11T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200175,
+    "airportId": "FUL",
+    "airportName": "FULLERTON MUNI",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA157",
+    "cm_originalPublishedDate": "2025-08-11T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 1,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 1,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "0553",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "CIRRUS DESIGN CORP",
+        "model": "SR22T",
+        "numberOfEngines": 1,
+        "registrationNumber": "N415DG",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552300",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Runway excursion",
+            "cm_tier2Num": "300"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 5,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 8,
+            "cm_findingCode": "0302101781",
+            "cm_findingReportText": "Environmental issues Sloped/uneven terrain - Effect on equipment",
+            "cm_findingText": "Environmental issues - Physical environment - Terrain - Sloped/uneven terrain - Effect on equipment",
+            "cm_inPc": false
+          },
+          {
+            "cm_findingNum": 9,
+            "cm_findingCode": "0106204020",
+            "cm_findingReportText": "Aircraft Descent/approach/glide path - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Descent/approach/glide path - Not attained/maintained",
+            "cm_inPc": false
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": "TRUONGTON AVIATION LLC",
+        "registeredOwner": "TRUONGTON AVIATION LLC",
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-20T17:46:36.477Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to attain a proper touchdown point, which resulted in a runway overrun and collision with terrain.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 33.872014,
+    "cm_Longitude": -117.97978,
+    "cm_city": "Fullerton",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-24T17:40:00Z",
+    "cm_state": "CA",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot of the airplane reported that he was conducting a 180° power-off approach and landing. While landing on the 3,121 ft long runway, the airplane touched down about halfway down the runway. The pilot was unable to stop the airplane within the available runway length, and the airplane exited the departure end of the runway and struck a grassy berm, which resulted in the airplane’s nose gear collapse, and substantial damage to the firewall.&#x0D;\nThe pilot initially reported that the brake system did not function as they expected; however, a brake system examination did not reveal any preaccident mechanical failures or malfunctions that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 2,
+    "cm_onboard_Total": 2,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-11T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200067,
+    "airportId": null,
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ERA25LA186",
+    "cm_originalPublishedDate": "2025-09-16T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 1,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0,
+            "cm_lapchildren_Fatal": 0,
+            "cm_lapchildren_Minor": 0,
+            "cm_lapchildren_None": 0,
+            "cm_lapchildren_Serious": 0
+          }
+        ],
+        "SerialNumber": "TE-248",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "BEECH",
+        "model": "95-C55",
+        "numberOfEngines": 2,
+        "registrationNumber": "N591R",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "System/Component Failure (Powerplant)",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "500341",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Approach",
+            "cm_tier1Num": "500",
+            "cm_tier2Name": "Loss of engine power (total)",
+            "cm_tier2Num": "341"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Fuel",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "500191",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Approach",
+            "cm_tier1Num": "500",
+            "cm_tier2Name": "Fuel starvation",
+            "cm_tier2Num": "191"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0204151044",
+            "cm_findingReportText": "Personnel issues Identification/recognition - Pilot",
+            "cm_findingText": "Personnel issues - Action/decision - Info processing/decision - Identification/recognition - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0206151044",
+            "cm_findingReportText": "Personnel issues Preflight inspection - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Inspection - Preflight inspection - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0107101025",
+            "cm_findingReportText": "Aircraft Fuel - Fluid management",
+            "cm_findingText": "Aircraft - Fluids/misc hardware - Fluids - Fuel - Fluid management",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 3,
+            "engineType": "REC"
+          },
+          {
+            "cm_engineNum": 4,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-30T00:05:38.58Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s inadequate preflight inspection, and inadequate inflight fuel management, which resulted in a total loss of engine power due to fuel starvation and subsequent forced landing.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 38.96,
+    "cm_Longitude": -82.07,
+    "cm_city": "Lakin",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-23T16:21:00Z",
+    "cm_state": "WV",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot of the multi-engine airplane reported that while returning to the departure airport at an altitude of 3,000 ft mean sea level, he began to make a left banking turn when the left engine experienced a total loss of power. He immediately feathered the propeller and applied power to the right engine, which was also no longer producing power, and he realized that both engines had lost power. The pilot attempted to maintain control of the airplane while searching for an adequate landing location, but ultimately landed in heavily wooded terrain. The airplane sustained substantial damage to the fuselage, empennage, horizontal stabilizer, and both wings.&#x0D;\nA postaccident examination of the airplane revealed that the left auxiliary fuel tank was about ¾-full of fuel, while the right auxiliary tank was about ½-full of fuel. Both main fuel tanks contained no fuel. After the accident, the pilot articulated that the reason for the loss of engine power was fuel starvation. Based on the (inaccurate) fuel quantity indicators in the cockpit, he believed that each main fuel tank was between ¼- and ½-full. He did not visually look inside of the fuel tanks during the preflight inspection and that he did not get fuel before departing. The pilot also described that he should have immediately switched to auxiliary fuel tanks following the losses of engine power.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 1,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation"
+  },
+  {
+    "cm_mkey": 200049,
+    "airportId": "KOAK",
+    "airportName": "Oakland International",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA139",
+    "cm_originalPublishedDate": "2025-08-11T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 1,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 3,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "40.491",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "DIAMOND AIRCRAFT IND INC",
+        "model": "DA 40",
+        "numberOfEngines": 1,
+        "registrationNumber": "N22QT",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Takeoff",
+            "cm_eventCode": "300470",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Takeoff",
+            "cm_tier1Num": "300",
+            "cm_tier2Name": "Collision with terr/obj (non-CFIT)",
+            "cm_tier2Num": "470"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Loss of Control (Inflight)",
+            "cicttPhaseSOEGroup": "Takeoff",
+            "cm_eventCode": "300240",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Takeoff",
+            "cm_tier1Num": "300",
+            "cm_tier2Name": "Loss of control in flight",
+            "cm_tier2Num": "240"
+          },
+          {
+            "cm_eventNum": 4,
+            "cicttEventSOEGroup": null,
+            "cicttPhaseSOEGroup": "Takeoff",
+            "cm_eventCode": "300060",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Takeoff",
+            "cm_tier1Num": "300",
+            "cm_tier2Name": "Attempted remediation/recovery",
+            "cm_tier2Num": "060"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0106202320",
+            "cm_findingReportText": "Aircraft Lateral/bank control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Lateral/bank control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 5,
+            "cm_findingCode": "0106202420",
+            "cm_findingReportText": "Aircraft Yaw control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Yaw control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 6,
+            "cm_findingCode": "0106202220",
+            "cm_findingReportText": "Aircraft Pitch control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Pitch control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 7,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 8,
+            "cm_findingCode": "0303404082",
+            "cm_findingReportText": "Environmental issues Crosswind - Effect on operation",
+            "cm_findingText": "Environmental issues - Conditions/weather/phenomena - Wind - Crosswind - Effect on operation",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 2,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": "ALAMEDA AERO CLUB",
+        "registeredOwner": "ALAMEDA AERO CLUB",
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-28T20:56:03.332Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain airplane control during takeoff with a left quartering crosswind.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 37.732452,
+    "cm_Longitude": -122.21958,
+    "cm_city": "Oakland",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-20T11:24:00Z",
+    "cm_state": "CA",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot was performing a takeoff in a free-castering nosewheel equipped airplane, with a left quartering crosswind. As the airplane accelerated, he utilized right rudder to maintain runway centerline. When the airplane became airborne, it drifted to the right, over the grass area adjacent to the runway. The pilot applied left aileron to counteract the right drift, and the airplane pitched nose down. As he applied back pressure on the control stick, the stall warning horn activated, and he neutralized the flight controls. The airplane subsequently yawed left, and the pilot applied right aileron and rudder control inputs to correct the yaw and continued the takeoff. Following an uneventful landing, a postflight examination of the airplane revealed both wings and the rudder had struck the ground, which resulted in substantial damage to the rudder. At the time of the accident, the pilot was departing runway 28R, and the wind was from 290° at 7 knots. &#x0D;\nThe pilot reported that there were no preaccident mechanical malfunctions or failures with the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 4,
+    "cm_onboard_Total": 4,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-11T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200040,
+    "airportId": "PVT",
+    "airportName": "Private",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "CEN25LA161",
+    "cm_originalPublishedDate": "2025-08-21T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 1,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "7AC-2552",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "CHAMPION",
+        "model": "AERONCA 7AC",
+        "numberOfEngines": 1,
+        "registrationNumber": "N83871",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Maneuvering",
+            "cm_eventCode": "450470",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Maneuvering",
+            "cm_tier1Num": "450",
+            "cm_tier2Name": "Collision with terr/obj (non-CFIT)",
+            "cm_tier2Num": "470"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0106201220",
+            "cm_findingReportText": "Aircraft Altitude - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Altitude - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0203101044",
+            "cm_findingReportText": "Personnel issues Qualification/certification - Pilot",
+            "cm_findingText": "Personnel issues - Experience/knowledge - Experience/qualifications - Qualification/certification - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0202152044",
+            "cm_findingReportText": "Personnel issues Task monitoring/vigilance - Pilot",
+            "cm_findingText": "Personnel issues - Psychological - Attention/monitoring - Task monitoring/vigilance - Pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": "S&S AVIATION LLC",
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-29T20:03:58.235Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The non-certificated pilot’s failure to maintain altitude while maneuvering at low altitude that resulted in a descent and impact into terrain.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 30.126632,
+    "cm_Longitude": -92.446775,
+    "cm_city": "Estherwood",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-19T15:00:00Z",
+    "cm_state": "LA",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The non-certificated pilot stated that he departed from a local airport to drop candy for family members on his private airstrip. As he approached the airstrip, he descended to 200 ft agl and then descended further to drop the candy. The pilot said he got distracted as he looked over his left shoulder during the attempted candy drop, and the airplane impacted the terrain. The airplane sustained substantial damage to the left wing spar. The pilot stated there was no mechanical malfunction/failure of the airplane that would have precluded normal airplane operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 1,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-21T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200048,
+    "airportId": "4S2",
+    "airportName": "KEN JERNSTEDT AIRFIELD",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA138",
+    "cm_originalPublishedDate": "2025-07-03T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "115",
+        "aircraftCategory": "GLI",
+        "amateurBuilt": false,
+        "make": "SCHWEIZER",
+        "model": "SGS 2-33A",
+        "numberOfEngines": 0,
+        "registrationNumber": "N5786S",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "508500",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Approach-VFR pattern final",
+            "cm_tier1Num": "508",
+            "cm_tier2Name": "Loss of lift",
+            "cm_tier2Num": "500"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550440",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Off-field or emergency landing",
+            "cm_tier2Num": "440"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0303104091",
+            "cm_findingReportText": "Environmental issues Thermal lifting - Contributed to outcome",
+            "cm_findingText": "Environmental issues - Conditions/weather/phenomena - Temp/humidity/pressure - Thermal lifting - Contributed to outcome",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106201221",
+            "cm_findingReportText": "Aircraft Altitude - Attain/maintain not possible",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Altitude - Attain/maintain not possible",
+            "cm_inPc": true
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "INST",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-22T20:36:46.576Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The glider’s encounter with atmospheric conditions where the lift was not sufficient to maintain flight.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 45.67428,
+    "cm_Longitude": -121.52163,
+    "cm_city": "Hood River",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-19T11:37:00Z",
+    "cm_state": "OR",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The flight instructor reported that while turning final, the glider encountered a loss of lift and there was not sufficient altitude to reach the airport. The instructor chose to land in an orchard, and during the landing roll, the glider struck several small trees, which resulted in substantial damage to the left wing and left horizontal stabilizer. The pilot reported that there were no preaccident mechanical malfunctions or failures with the glider that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 2,
+    "cm_onboard_Total": 2,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-07-03T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200050,
+    "airportId": "PVF",
+    "airportName": "PLACERVILLE",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA140",
+    "cm_originalPublishedDate": "2025-07-03T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 1,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "15067482",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "CESSNA",
+        "model": "150",
+        "numberOfEngines": 1,
+        "registrationNumber": "N6682S",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550230",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Loss of control on ground",
+            "cm_tier2Num": "230"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0303404082",
+            "cm_findingReportText": "Environmental issues Crosswind - Effect on operation",
+            "cm_findingText": "Environmental issues - Conditions/weather/phenomena - Wind - Crosswind - Effect on operation",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": null
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-22T21:26:28.409Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain directional control while landing with a crosswind.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 38.725592,
+    "cm_Longitude": -120.74895,
+    "cm_city": "Placerville",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-19T09:55:00Z",
+    "cm_state": "CA",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot of the tailwheel equipped airplane reported that during the landing rollout, with a 9-knot left cross wind, the airplane veered left, and he was unable to counter the effects of the wind. The airplane departed the runway, continued down an embankment, and came to rest in a ditch.  Both wings sustained substantial damage. &#x0D;\nThe pilot reported that there were no preaccident mechanical malfunctions or failures with the airplane that would have precluded normal operations.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 1,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-07-03T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200052,
+    "airportId": "PVT",
+    "airportName": "Crossroads Grill Airstrip",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Serious",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ERA25LA183",
+    "cm_originalPublishedDate": "2025-09-05T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 1,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 1
+          }
+        ],
+        "SerialNumber": "LCF2",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": true,
+        "make": "FRANK LOWELL C",
+        "model": "PIETENPOL",
+        "numberOfEngines": 1,
+        "registrationNumber": "N497AR",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Inflight)",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "509240",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Approach-VFR go-around",
+            "cm_tier1Num": "509",
+            "cm_tier2Name": "Loss of control in flight",
+            "cm_tier2Num": "240"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Loss of Control (Inflight)",
+            "cicttPhaseSOEGroup": "Approach",
+            "cm_eventCode": "509241",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Approach-VFR go-around",
+            "cm_tier1Num": "509",
+            "cm_tier2Name": "Aerodynamic stall/spin",
+            "cm_tier2Num": "241"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Uncontrolled Descent",
+            "cm_eventCode": "650470",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Uncontrolled descent",
+            "cm_tier1Num": "650",
+            "cm_tier2Name": "Collision with terr/obj (non-CFIT)",
+            "cm_tier2Num": "470"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106204220",
+            "cm_findingReportText": "Aircraft Angle of attack - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Angle of attack - Not attained/maintained",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-05-12T19:12:27.462Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain control of the airplane during an attempted go around in gusty tailwind conditions, which resulted in an aerodynamic stall and impact with terrain.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 35.83353,
+    "cm_Longitude": -81.23142,
+    "cm_city": "Taylorsville",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-18T16:52:00Z",
+    "cm_state": "NC",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot reported that the winds were calm during approach, but as the airplane arrived on final approach to land, the wind velocity increased significantly and changed direction. After feeling a strong tailwind, the pilot attempted to perform a go-around and turned the airplane to the right to avoid powerlines and trees. After leveling the airplane’s wings, and while at a height of about 20 ft above the ground, another tailwind gust struck the airplane and the right wing encountered an aerodynamic stall. The airplane’s right wing  and nose subsequently impacted the ground before coming to rest in a nearly vertical attitude. The airplane’s wings and fuselage were substantially damaged. The pilot reported that there were no mechanical malfunctions or failures with the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 2,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 1,
+    "cm_injury_onboard_Serious": 1,
+    "cm_onboard_None": 0,
+    "cm_onboard_Total": 2,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 1,
+    "cm_seriousInjuryCount": 1,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-09-05T18:00:00Z"
+  },
+  {
+    "cm_mkey": 200274,
+    "airportId": "81B",
+    "airportName": "Oxford County Regional Airport",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ERA25LA221",
+    "cm_originalPublishedDate": "2025-11-14T05:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_cabincrew_Fatal": 0,
+            "cm_cabincrew_Minor": 0,
+            "cm_cabincrew_None": 0,
+            "cm_cabincrew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0,
+            "cm_lapchildren_Fatal": 0,
+            "cm_lapchildren_Minor": 0,
+            "cm_lapchildren_None": 0,
+            "cm_lapchildren_Serious": 0
+          }
+        ],
+        "SerialNumber": "18117",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "CESSNA",
+        "model": "170",
+        "numberOfEngines": 1,
+        "registrationNumber": "N2607V",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550230",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Loss of control on ground",
+            "cm_tier2Num": "230"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552300",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Runway excursion",
+            "cm_tier2Num": "300"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 3,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 5,
+            "cm_findingCode": "0206304040",
+            "cm_findingReportText": "Personnel issues Aircraft control - Instructor/check pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Instructor/check pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 6,
+            "cm_findingCode": "0303404085",
+            "cm_findingReportText": "Environmental issues Crosswind - Response/compensation",
+            "cm_findingText": "Environmental issues - Conditions/weather/phenomena - Wind - Crosswind - Response/compensation",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "INST",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-06-09T19:36:50.173Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The flight instructor’s failure to maintain directional control during the landing roll in gusty crosswind conditions.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 44.158543,
+    "cm_Longitude": -70.484053,
+    "cm_city": "Oxford",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-18T14:15:00Z",
+    "cm_state": "ME",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": "2025-11-14T05:00:00Z",
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The flight instructor reported that he assumed control of the tailwheel-equipped airplane near the conclusion of the local instructional flight. During the approach to land on runway 15, he observed the wind from 240° at 12 knots with occasional wind gust of 18 knots. During the landing roll with a right crosswind, the airplane encountered a wind gust. The airplane veered left of the runway centerline and its nose rotated right. The pilot applied left rudder and full engine power but was unable to regain directional control. The airplane exited the right side of the runway, traversed through a swale, impacted a culvert, and its left wing impacted the ground as it crossed a taxiway. The airplane came to rest in a grassy area adjacent to the taxiway. The airplane’s fuselage and left wing were substantially damaged during the accident sequence. The flight instructor reported that there were no preaccident mechanical malfunctions or failure with the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 2,
+    "cm_onboard_Total": 2,
+    "cm_injuryOngroundCount": 0,
+    "cm_hasonGroundInjuryMatrix": true,
+    "cm_injury_onground_Fatal": 0,
+    "cm_injury_onground_Minor": 0,
+    "cm_injury_onground_Serious": 0,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-11-14T18:00:00Z"
+  },
+  {
+    "cm_mkey": 200051,
+    "airportId": "01CL",
+    "airportName": "SWANSBORO COUNTRY",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA141",
+    "cm_originalPublishedDate": "2025-07-03T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 1,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "5913",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "LUSCOMBE",
+        "model": "8",
+        "numberOfEngines": 1,
+        "registrationNumber": "N1286B",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550230",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Loss of control on ground",
+            "cm_tier2Num": "230"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Other",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "552470",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Landing-landing roll",
+            "cm_tier1Num": "552",
+            "cm_tier2Name": "Collision with terr/obj (non-CFIT)",
+            "cm_tier2Num": "470"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "550300",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Landing",
+            "cm_tier1Num": "550",
+            "cm_tier2Name": "Runway excursion",
+            "cm_tier2Num": "300"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0206304044",
+            "cm_findingReportText": "Personnel issues Aircraft control - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-23T00:14:35.184Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to maintain directional control during the landing roll.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 38.79966,
+    "cm_Longitude": -120.73742,
+    "cm_city": "Placerville",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-18T12:00:00Z",
+    "cm_state": "CA",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot of the tailwheel equipped airplane reported that while on final for the runway, about 10 ft above ground level, the airplane sank and hit the runway. Subsequently, the airplane veered to the left, exited the runway, and impacted trees before it came to rest nose low, adjacent to the runway. Both wings and the fuselage were substantially damaged. &#x0D;\nThe pilot reported that there were no preaccident mechanical malfunctions or failures with the airplane that would have precluded normal operation. At the time of the accident, the pilot was landing on runway 9 and the wind was light and variable.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 1,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-07-03T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200053,
+    "airportId": "SVR",
+    "airportName": "South Valley Regional Airport",
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "None",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "WPR25LA142",
+    "cm_originalPublishedDate": "2025-08-11T04:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 0,
+            "cm_crew_None": 2,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 0,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "28-7325218",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": false,
+        "make": "PIPER",
+        "model": "PA28",
+        "numberOfEngines": 1,
+        "registrationNumber": "N15984",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Loss of Control (Ground)",
+            "cicttPhaseSOEGroup": "Takeoff",
+            "cm_eventCode": "300230",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Takeoff",
+            "cm_tier1Num": "300",
+            "cm_tier2Name": "Loss of control on ground",
+            "cm_tier2Num": "230"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Collision on Takeoff or Landing",
+            "cicttPhaseSOEGroup": "Takeoff",
+            "cm_eventCode": "300490",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 3,
+            "cm_tier1Name": "Takeoff",
+            "cm_tier1Num": "300",
+            "cm_tier2Name": "Collision during takeoff/land",
+            "cm_tier2Num": "490"
+          },
+          {
+            "cm_eventNum": 3,
+            "cicttEventSOEGroup": "Runway Excursion",
+            "cicttPhaseSOEGroup": "Takeoff",
+            "cm_eventCode": "300300",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Takeoff",
+            "cm_tier1Num": "300",
+            "cm_tier2Name": "Runway excursion",
+            "cm_tier2Num": "300"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0106202020",
+            "cm_findingReportText": "Aircraft Directional control - Not attained/maintained",
+            "cm_findingText": "Aircraft - Aircraft oper/perf/capability - Performance/control parameters - Directional control - Not attained/maintained",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0206304046",
+            "cm_findingReportText": "Personnel issues Aircraft control - Student/instructed pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Aircraft control - Student/instructed pilot",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 4,
+            "cm_findingCode": "0303401582",
+            "cm_findingReportText": "Environmental issues Tailwind - Effect on operation",
+            "cm_findingText": "Environmental issues - Conditions/weather/phenomena - Wind - Tailwind - Effect on operation",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 5,
+            "cm_findingCode": "0204102540",
+            "cm_findingReportText": "Personnel issues Delayed action - Instructor/check pilot",
+            "cm_findingText": "Personnel issues - Action/decision - Action - Delayed action - Instructor/check pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "INST",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": "Nightline Air",
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": true
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-23T00:34:36.486Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot's failure to maintain directional control during takeoff. Contributing to the accident was the pilot inadvertently using a runway that resulted in a tailwind condition and the flight instructors delayed remedial action.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 40.617875,
+    "cm_Longitude": -111.9965,
+    "cm_city": "West Jordan",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-15T14:35:00Z",
+    "cm_state": "UT",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": null,
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The flight instructor and student were performing a simulated soft-field takeoff from a paved runway. During the takeoff roll, the airplane rotated at about 65 mph, and began to drift left of the runway centerline. The student pilot then lowered the nose, and the airplane settled back onto the runway. The student then attempted to abort the takeoff and reduced the power to idle as the airplane exited the left side of the runway and struck a directional sign. The airplane sustained substantial damage to the left wing.&#x0D;\nThe pilot reported that there were no preimpact mechanical failures or malfunctions that would have precluded normal operation.&#x0D;\nWinds at the time of the accident were recorded to be 10 knots at 340°, about 20 minutes prior to the accident were recorded to be variable at 6 knots, and about 40 minutes before the accident, the winds were 11 gusting to 16 knots at 150°.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 0,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 0,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 2,
+    "cm_onboard_Total": 2,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 0,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-08-11T17:00:00Z"
+  },
+  {
+    "cm_mkey": 200046,
+    "airportId": "NA",
+    "airportName": null,
+    "cm_closed": true,
+    "cm_completionStatus": "Completed",
+    "cm_hasSafetyRec": false,
+    "cm_highestInjury": "Minor",
+    "cm_isStudy": false,
+    "cm_mode": "Aviation",
+    "cm_ntsbNum": "ERA25LA182",
+    "cm_originalPublishedDate": "2025-11-06T05:00:00Z",
+    "cm_vehicles": [
+      {
+        "cm_vehicleNum": 1,
+        "DamageLevel": "Substantial",
+        "ExplosionType": "None",
+        "FireType": "None",
+        "cm_injuries": [
+          {
+            "cm_hasonBoardInjuryMatrix": true,
+            "cm_crew_Fatal": 0,
+            "cm_crew_Minor": 1,
+            "cm_crew_None": 0,
+            "cm_crew_Serious": 0,
+            "cm_passengers_Fatal": 0,
+            "cm_passengers_Minor": 0,
+            "cm_passengers_None": 1,
+            "cm_passengers_Serious": 0
+          }
+        ],
+        "SerialNumber": "AA2A0122",
+        "aircraftCategory": "AIR",
+        "amateurBuilt": true,
+        "make": "ROBB AVIATION LLC",
+        "model": "AVENTURA II",
+        "numberOfEngines": 1,
+        "registrationNumber": "N744RA",
+        "gaFlight": true,
+        "cm_events": [
+          {
+            "cm_eventNum": 1,
+            "cicttEventSOEGroup": "Abnormal Runway Contact",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "551095",
+            "cm_isDefiningEvent": true,
+            "cm_sequenceNum": 1,
+            "cm_tier1Name": "Landing-flare/touchdown",
+            "cm_tier1Num": "551",
+            "cm_tier2Name": "Landing gear not configured",
+            "cm_tier2Num": "095"
+          },
+          {
+            "cm_eventNum": 2,
+            "cicttEventSOEGroup": "Abnormal Runway Contact",
+            "cicttPhaseSOEGroup": "Landing",
+            "cm_eventCode": "551096",
+            "cm_isDefiningEvent": false,
+            "cm_sequenceNum": 2,
+            "cm_tier1Name": "Landing-flare/touchdown",
+            "cm_tier1Num": "551",
+            "cm_tier2Name": "Nose over/nose down",
+            "cm_tier2Num": "096"
+          }
+        ],
+        "cm_findings": [
+          {
+            "cm_findingNum": 1,
+            "cm_findingCode": "0102323011",
+            "cm_findingReportText": "Aircraft Gear extension and retract sys - Incorrect use/operation",
+            "cm_findingText": "Aircraft - Aircraft systems - Landing gear system - Gear extension and retract sys - Incorrect use/operation",
+            "cm_inPc": true
+          },
+          {
+            "cm_findingNum": 2,
+            "cm_findingCode": "0206301544",
+            "cm_findingReportText": "Personnel issues Use of equip/system - Pilot",
+            "cm_findingText": "Personnel issues - Task performance - Use of equip/info - Use of equip/system - Pilot",
+            "cm_inPc": true
+          }
+        ],
+        "cm_engines": [
+          {
+            "cm_engineNum": 1,
+            "engineType": "REC"
+          }
+        ],
+        "airMedical": false,
+        "airMedicalType": null,
+        "flightOperationType": "PERS",
+        "flightScheduledType": null,
+        "flightServiceType": null,
+        "flightTerminalType": null,
+        "operatorName": null,
+        "registeredOwner": null,
+        "regulationFlightConductedUnder": "091",
+        "revenueSightseeing": false,
+        "secondPilotPresent": false
+      }
+    ],
+    "cm_recentReportPublishDate": "2025-04-22T18:56:14.878Z",
+    "cm_mostRecentReportType": "Final",
+    "cm_probableCause": "The pilot’s failure to configure the airplane for a water landing.",
+    "cm_HazmatInvolved": false,
+    "cm_Latitude": 32.51856,
+    "cm_Longitude": -86.28604,
+    "cm_city": "Elmore",
+    "cm_country": "USA",
+    "cm_eventDate": "2025-04-13T18:40:00Z",
+    "cm_state": "AL",
+    "cm_agency": "NTSB",
+    "cm_boardLaunch": false,
+    "cm_boardMeetingDate": null,
+    "cm_docketDate": null,
+    "cm_eventType": "ACC",
+    "cm_launch": "None",
+    "cm_reportDate": "2025-11-06T05:00:00Z",
+    "cm_reportNum": null,
+    "cm_reportType": "DirectorBrief",
+    "analysisNarrative": "The pilot of the amphibious airplane departed on a personal flight and performed several water landings on a lake. Upon leaving the area of the lake for the return flight to the departure airport, he lowered the landing gear (deviating from his standard procedure of lowering the landing gear while in the airport traffic pattern). Upon reaching the airport, and realizing there was still daylight remaining, he elected to perform one more water landing on a nearby river. Approaching the river, he lowered the flaps but neglected to verify the correct position of the landing gear and touched down on water with the landing gear extended. After touchdown the airplane nosed down and came to an abrupt stop resulting in substantial damage to the fuselage. The pilot stated that there was no preimpact mechanical malfunctions or failures or of the airplane that would have precluded normal operation.",
+    "factualNarrative": null,
+    "prelimNarrative": null,
+    "cm_injuryOnboardCount": 1,
+    "cm_injury_onboard_Fatal": 0,
+    "cm_injury_onboard_Minor": 1,
+    "cm_injury_onboard_Serious": 0,
+    "cm_onboard_None": 1,
+    "cm_onboard_Total": 2,
+    "cm_fatalInjuryCount": 0,
+    "cm_minorInjuryCount": 1,
+    "cm_seriousInjuryCount": 0,
+    "accidentSiteCondition": "VMC",
+    "cm_topicMode": "Aviation",
+    "cm_docketOriginalPublishDate": "2025-11-06T18:00:00Z"
+  }
+]
