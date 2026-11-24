@@ -49,7 +49,7 @@ data/raw/bea/*.pdf
 data/processed/
 
 # Model caches
-models/
+/models/
 .cache/
 
 # Logs
