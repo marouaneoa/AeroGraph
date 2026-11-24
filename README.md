@@ -6,47 +6,47 @@
 
 **AeroGraph** transforms unstructured aviation crash investigations and near-miss incident reports into a validated causal Knowledge Graph, paired with a citation-grounded, fail-closed Graph-RAG query engine.
 
-## 🎯 Key Capabilities
+## Key Capabilities
 
-1. **Ontology-Grounded Extraction** — Every extracted node and edge maps to standardized aviation taxonomies ([CICTT](https://www.icao.int/safety/AIG/cictt) and [HFACS](https://www.hfacs.com/hfacs-framework.html)).
-2. **Neuro-Symbolic Validation** — Extracted causal triples are checked against SHACL/ontology rules before entering the graph.
-3. **Cross-Dataset Causal Linking** — Connects near-miss precursors in [NASA ASRS](https://asrs.arc.nasa.gov/search/database.html) to fatal probable-cause chains in [NTSB CAROL](https://data.ntsb.gov/carol-main-public/).
-4. **Fail-Closed Grounded Graph-RAG** — Combines vector search with multi-hop graph traversal, enforcing span-level citations and explicit abstention when evidence is missing.
+1. **Ontology-Grounded Extraction** — Every extracted node and edge maps to standardized aviation taxonomies ([CICTT](https://www.icao.int/safety/AIG/cictt), [ICAO ADREP](https://www.icao.int/safety/AIG/taxonomy), and [HFACS](https://www.hfacs.com/hfacs-framework.html)).
+2. **Neuro-Symbolic Validation** — Extracted causal triples are checked against OWL/SHACL rules (including SHACL-SPARQL causal direction checks) before entering the graph.
+3. **Cross-Dataset Causal Linking** — Connects near-miss precursors in [NASA ASRS](https://asrs.arc.nasa.gov/search/database.html) to probable-cause chains in [NTSB CAROL](https://data.ntsb.gov/carol-main-public/).
+4. **Fail-Closed Grounded Graph-RAG** — Combines vector search with multi-hop causal traversal, enforcing span-level verbatim citations and explicit abstention when evidence is missing or contested.
 
-## 🏗️ Architecture
+## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    AeroGraph Pipeline                     │
-├──────────────┬──────────────┬──────────────┬─────────────┤
-│  Ingestion   │  Extraction  │  Validation  │  Graph-RAG  │
-│              │              │              │             │
-│ NTSB CAROL   │ LLM + Pydantic │ pyshacl   │ Hybrid      │
-│ NASA ASRS    │ Schema-Bound │ OWL/SHACL    │ Retriever   │
-│ BEA Reports  │ Extraction   │ Constraints  │ + Citations │
-└──────┬───────┴──────┬───────┴──────┬───────┴──────┬──────┘
-       │              │              │              │
-       ▼              ▼              ▼              ▼
-   Raw Data     Structured      Validated       Query
-   Storage      Triples         Knowledge       Engine
-                                Graph (Neo4j)   (FastAPI)
++-------------------------------------------------------------+
+|                     AeroGraph Pipeline                      |
++---------------+---------------+---------------+-------------+
+|   Ingestion   |  Extraction   |  Validation   |  Graph-RAG  |
+|               |               |               |             |
+| NTSB CAROL    | LLM / Grounded| pyshacl +     | Hybrid      |
+| NASA ASRS PDF | Schema-Bound  | SHACL-SPARQL  | Retriever   |
+| Curated JSON  | Extraction    | Constraints   | + Citations |
++-------+-------+-------+-------+-------+-------+------+------+
+        |               |               |              |
+        v               v               v              v
+    Raw / Sample    Structured      Validated       Query
+    Datasets        Triples         Knowledge       Engine
+                                    Graph (Neo4j    (FastAPI)
+                                    / Local Store)
 ```
 
-## 📊 Data Sources
+## Data Sources
 
 | Dataset | Description |
 |---------|-------------|
-| **NTSB CAROL** | US civil aviation accidents & incidents (1962–present) |
-| **NASA ASRS** | 2M+ voluntary near-miss & incident narratives |
-| **BEA Reports** | French/English investigation reports |
+| **NTSB CAROL** | US civil aviation accidents & incidents (1962–present), `FileExport` JSON/CSV |
+| **NASA ASRS** | Voluntary near-miss & incident narratives and curated Report Set PDFs |
+| **BEA Reports** | French/English investigation reports *(planned for v2)* |
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
 - Python 3.11+
-- Docker & Docker Compose
-- Neo4j 5.x (included in Docker Compose)
+- Docker & Docker Compose (optional, for running Neo4j 5 Community + containerized API)
 
 ### Setup
 
@@ -55,70 +55,103 @@
 git clone https://github.com/marouaneoa/AeroGraph.git
 cd AeroGraph
 
-# Start services (Neo4j + API)
-docker compose up -d
-
-# Install Python dependencies
+# Create a virtual environment and install dependencies
+python -m venv .venv
+source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Run the ingestion pipeline
-python -m aerograph.ingest
+# Optional: start Neo4j + API via Docker Compose
+docker compose up -d
+```
 
-# Start the API server
+### CLI Pipeline Commands
+
+```bash
+# 1. Ingest NTSB & ASRS sample datasets (add --fetch-remote for live downloads)
+python -m aerograph ingest all
+
+# 2. Validate extracted records against OWL ontology and SHACL shapes
+python -m aerograph validate
+
+# 3. Build and populate the Knowledge Graph (Neo4j if available, else local JSON store)
+python -m aerograph build-graph
+
+# 4. Run a fail-closed Graph-RAG query
+python -m aerograph query "What HFACS factors contributed to DCA24MA063?"
+
+# 5. Run the 50-question evaluation benchmark
+python -m aerograph benchmark
+
+# 6. Start the FastAPI server
 python -m aerograph.api
 ```
 
-### Running Tests
+### Running Tests & Checks
 
 ```bash
 pytest tests/ -v
+ruff check aerograph/ tests/
+mypy aerograph/ --ignore-missing-imports
 ```
 
-## 📁 Project Structure
+## Benchmark Results (50-Question QA Evaluation)
+
+Measured locally on the curated 35 NTSB + 60 NASA ASRS dataset (`python -m aerograph benchmark`):
+
+| Metric (50-Question Benchmark) | Naive Vector RAG | AeroGraph Graph-RAG |
+| :--- | :---: | :---: |
+| **Answer Keyword Recall** | 71.0% | 86.2% |
+| **Multi-Hop Causal Recall** | 45.5% | 88.6% |
+| **Citation Precision** | 43.8% | 58.4% |
+| **Hallucination / Unsupported Rate** | 30.0% | 18.0% |
+| **Fail-Closed Abstention Accuracy** | 0.0% | 40.0% |
+
+## Project Structure
 
 ```
 AeroGraph/
 ├── aerograph/              # Main Python package
 │   ├── api/                # FastAPI backend
-│   ├── extraction/         # LLM extraction pipeline
-│   ├── graph/              # Neo4j graph operations
-│   ├── ingestion/          # Data ingestion (NTSB, ASRS, BEA)
+│   ├── evaluation/         # Benchmark suite (Graph-RAG vs Naive Vector RAG)
+│   ├── extraction/         # LLM & ontology-grounded extraction pipeline
+│   ├── graph/              # Neo4j & local graph backends + cross-dataset linker
+│   ├── ingestion/          # Data ingestion (NTSB CAROL, NASA ASRS PDF/CSV)
 │   ├── models/             # Pydantic schemas & domain models
-│   ├── ontology/           # Ontology loading & SHACL validation
-│   ├── rag/                # Graph-RAG retriever & query engine
+│   ├── ontology/           # OWL/Turtle loading & SHACL validation gate
+│   ├── rag/                # Hybrid Graph-RAG retriever & query engine
 │   └── utils/              # Shared utilities
 ├── ontology/               # OWL/Turtle ontology & SHACL shapes
-├── data/                   # Data directory (raw & processed)
-├── tests/                  # Test suite
-├── notebooks/              # Jupyter demo notebooks
+├── data/                   # Raw, processed, curated samples, and benchmark data
+├── tests/                  # Unit & API test suite (pytest)
+├── notebooks/              # Demo notebooks (planned)
 ├── docker/                 # Docker configurations
 ├── .github/                # GitHub Actions CI/CD
-└── docs/                   # Documentation
+└── docs/                   # Architecture documentation (planned)
 ```
 
-## 🔬 Graph Schema
+## Graph Schema
 
 ### Core Node Types
 - `Investigation` — NTSB accident/incident records
 - `IncidentReport` — NASA ASRS near-miss narratives
 - `Aircraft` — Aircraft involved in events
 - `FlightPhase` — ADREP-standardized flight phases
-- `OccurrenceCategory` — CICTT occurrence codes (LOC-I, CFIT, etc.)
-- `HFACSFactor` — Human factors from the HFACS framework
-- `Claim` — Extracted causal claims with temporal validity
-- `EvidenceSpan` — Verbatim source quotes supporting claims
+- `OccurrenceCategory` — CICTT occurrence codes (`LOC-I`, `CFIT`, `SCF-NP`, `RI`, `RE`, etc.)
+- `HFACSFactor` — Human factors across 4 tiers from the HFACS framework
+- `Claim` — Extracted causal claims with temporal validity (`active`, `superseded`)
+- `EvidenceSpan` — Verbatim source quotes with character offsets supporting claims
 
 ### Core Relationships
-- `INVOLVED_AIRCRAFT`, `OCCURRED_IN_PHASE`, `CLASSIFIED_AS`
-- `ENABLES` (causal chain across HFACS tiers)
-- `CONTRIBUTED_TO`, `PRECURSOR_FOR` (cross-dataset linking)
-- `SUPPORTED_BY`, `SUPERSEDED_BY` (evidence tracking)
+- `INVOLVED_AIRCRAFT`, `OCCURRED_IN_PHASE`, `CLASSIFIED_AS`, `HAS_CLAIM`, `EXHIBITS_FACTOR`
+- `ENABLES` (hierarchical causal chain from higher to lower HFACS tiers)
+- `CONTRIBUTED_TO`, `PRECURSOR_FOR` (cross-dataset ASRS to NTSB linking)
+- `SUPPORTED_BY`, `SUPERSEDED_BY` (verbatim evidence & docket revision tracking)
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
-## 📖 References
+## References
 
 - [CAST/ICAO CICTT](https://www.icao.int/safety/AIG/cictt) — Common Taxonomy Team
 - [HFACS Framework](https://www.hfacs.com/hfacs-framework.html) — Human Factors Analysis
