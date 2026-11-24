@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import date
 
-from aerograph.extraction.pipeline import ExtractionPipeline
 from aerograph.models.domain import (
     Aircraft,
     AircraftCategory,
@@ -16,6 +15,8 @@ from aerograph.models.domain import (
     OccurrenceCategory,
     Severity,
 )
+
+from aerograph.extraction.pipeline import ExtractionPipeline
 
 
 class TestExtractionPipeline:

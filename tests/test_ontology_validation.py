@@ -5,8 +5,6 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from rdflib import RDF, XSD, Graph, Literal, URIRef
-
 from aerograph.models.domain import (
     Aircraft,
     AircraftCategory,
@@ -25,6 +23,8 @@ from aerograph.models.domain import (
     PropulsionType,
     Severity,
 )
+from rdflib import RDF, XSD, Graph, Literal, URIRef
+
 from aerograph.ontology.validator import AERO, OntologyManager
 
 

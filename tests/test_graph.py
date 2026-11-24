@@ -6,10 +6,6 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from aerograph.extraction.pipeline import ExtractionPipeline
-from aerograph.graph.client import GraphClient, GraphIngestor
-from aerograph.graph.linker import CrossDatasetLinker
-from aerograph.graph.store import LocalGraphStore, build_and_populate_local_graph
 from aerograph.models.domain import (
     Aircraft,
     AircraftCategory,
@@ -30,6 +26,11 @@ from aerograph.models.domain import (
     OccurrenceCategory,
     Severity,
 )
+
+from aerograph.extraction.pipeline import ExtractionPipeline
+from aerograph.graph.client import GraphClient, GraphIngestor
+from aerograph.graph.linker import CrossDatasetLinker
+from aerograph.graph.store import LocalGraphStore, build_and_populate_local_graph
 
 
 class TestLocalGraphStore:

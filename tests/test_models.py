@@ -5,8 +5,6 @@ from __future__ import annotations
 from datetime import date
 
 import pytest
-from pydantic import ValidationError
-
 from aerograph.models.domain import (
     Aircraft,
     AircraftCategory,
@@ -26,6 +24,7 @@ from aerograph.models.domain import (
     PropulsionType,
     Severity,
 )
+from pydantic import ValidationError
 
 
 class TestEnumerations:

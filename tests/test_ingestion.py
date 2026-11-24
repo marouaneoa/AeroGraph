@@ -7,9 +7,6 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-from aerograph.ingestion.asrs import ASRSIngestor
-from aerograph.ingestion.ntsb import NTSBIngestor
-from aerograph.ingestion.pipeline import IngestionPipeline
 from aerograph.models.domain import (
     AircraftCategory,
     CICTTCode,
@@ -17,6 +14,10 @@ from aerograph.models.domain import (
     PropulsionType,
     Severity,
 )
+
+from aerograph.ingestion.asrs import ASRSIngestor
+from aerograph.ingestion.ntsb import NTSBIngestor
+from aerograph.ingestion.pipeline import IngestionPipeline
 
 
 class TestNTSBIngestor:
