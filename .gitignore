@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# Neo4j data (local)
+neo4j_data/
+neo4j_logs/
+neo4j_plugins/
+
+# Data files (too large for git)
+data/raw/ntsb/*.json
+data/raw/ntsb/*.csv
+data/raw/asrs/*.pdf
+data/raw/asrs/*.csv
+data/raw/bea/*.pdf
+!data/raw/ntsb/.gitkeep
+!data/raw/asrs/.gitkeep
+!data/raw/bea/.gitkeep
+
+# Processed data
+data/processed/
+
+# Model caches
+models/
+.cache/
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+*.Zone.Identifier
+
+# Ruff
+.ruff_cache/
+
+# mypy
+.mypy_cache/
