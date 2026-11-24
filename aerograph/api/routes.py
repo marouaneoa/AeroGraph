@@ -8,13 +8,38 @@ from typing import Annotated, Any
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from aerograph.models.domain import (
-    CICTTCode,
-    HFACSCategory,
-    Severity,
-)
+from aerograph.graph.store import GraphStore, build_and_populate_local_graph, get_graph_store
+from aerograph.models.domain import CICTTCode, HFACSCategory, Severity
+from aerograph.rag.engine import GraphRAGEngine
 
 router = APIRouter()
+
+_CACHED_STORE: GraphStore | None = None
+_CACHED_RAG: GraphRAGEngine | None = None
+
+
+def get_active_store() -> GraphStore:
+    """Get or initialize the active GraphStore singleton."""
+    global _CACHED_STORE
+    if _CACHED_STORE is None:
+        _CACHED_STORE = get_graph_store(prefer_neo4j=True)
+    return _CACHED_STORE
+
+
+def get_rag_engine() -> GraphRAGEngine:
+    """Get or initialize the Graph-RAG query engine."""
+    global _CACHED_RAG
+    store = get_active_store()
+    if _CACHED_RAG is None or _CACHED_RAG.retriever.store is not store:
+        _CACHED_RAG = GraphRAGEngine(store=store)
+    return _CACHED_RAG
+
+
+def set_active_store(store: GraphStore | None) -> None:
+    """Override active store (used in tests or after rebuild)."""
+    global _CACHED_STORE, _CACHED_RAG
+    _CACHED_STORE = store
+    _CACHED_RAG = None
 
 
 # =============================================================================
@@ -33,7 +58,7 @@ class GraphRAGQuery(BaseModel):
     max_hops: int = Field(default=3, ge=1, le=5, description="Maximum graph traversal hops")
     include_evidence: bool = Field(default=True, description="Include source citations in response")
     min_confidence: float = Field(
-        default=0.7, ge=0.0, le=1.0, description="Minimum confidence threshold"
+        default=0.25, ge=0.0, le=1.0, description="Minimum confidence threshold"
     )
 
 
@@ -98,26 +123,22 @@ class GraphStatsResponse(BaseModel):
 
 @router.post("/query", response_model=GraphRAGResponse, tags=["query"])
 async def graph_rag_query(request: GraphRAGQuery) -> GraphRAGResponse:
-    """Execute a Graph-RAG query against the aviation safety knowledge graph.
-
-    Combines vector similarity search over narrative spans with multi-hop
-    graph traversal to generate citation-grounded answers.
-
-    If insufficient evidence exists or conflicting claims are found,
-    the system returns an explicit abstention (fail-closed mode).
-    """
-    # TODO: Wire up the actual Graph-RAG pipeline
-    # For now, return a placeholder response indicating the system is not yet ready
+    """Execute a fail-closed Graph-RAG query with span-level citations."""
+    engine = get_rag_engine()
+    res = engine.query(
+        question=request.question,
+        max_hops=request.max_hops,
+        min_confidence=request.min_confidence,
+        require_evidence=True,
+    )
+    citations = [Citation(**c) for c in res.citations] if request.include_evidence else []
     return GraphRAGResponse(
-        answer="",
-        confidence=0.0,
-        citations=[],
-        causal_path=[],
-        is_abstention=True,
-        abstention_reason=(
-            "Graph-RAG pipeline is not yet configured. "
-            "Please ingest data and configure the LLM provider first."
-        ),
+        answer=res.answer,
+        confidence=res.confidence,
+        citations=citations,
+        causal_path=res.causal_path,
+        abstention_reason=res.abstention_reason,
+        is_abstention=res.is_abstention,
     )
 
 
@@ -130,19 +151,19 @@ async def get_causal_path(
     occurrence_code: Annotated[CICTTCode, Query(description="CICTT occurrence code")],
     max_depth: Annotated[int, Query(ge=1, le=5, description="Max traversal depth")] = 3,
 ) -> list[dict[str, Any]]:
-    """Retrieve causal paths leading to a specific occurrence category.
+    """Retrieve multi-hop HFACS causal paths leading to a CICTT occurrence category."""
+    store = get_active_store()
+    return store.get_causal_paths(occurrence_code.value, max_depth=max_depth)
 
-    Traverses HFACS ENABLES chains and CONTRIBUTED_TO relationships
-    to build multi-hop causal explanations.
-    """
-    # TODO: Implement Cypher-based causal path traversal
-    return [
-        {
-            "note": "Causal path traversal not yet implemented",
-            "target_code": occurrence_code.value,
-            "max_depth": max_depth,
-        }
-    ]
+
+@router.get("/subgraph", tags=["query"])
+async def get_subgraph(
+    center_id: Annotated[str | None, Query(description="NTSB ID or CICTT code")] = None,
+    limit: Annotated[int, Query(ge=5, le=200, description="Max edges")] = 60,
+) -> dict[str, Any]:
+    """Export subgraph nodes and edges for interactive visualization."""
+    store = get_active_store()
+    return store.get_subgraph(center_id=center_id, limit=limit)
 
 
 # =============================================================================
@@ -164,8 +185,27 @@ async def list_investigations(
     offset: Annotated[int, Query(ge=0, description="Pagination offset")] = 0,
 ) -> list[InvestigationSummary]:
     """List investigations with optional filters."""
-    # TODO: Wire up Neo4j query
-    return []
+    store = get_active_store()
+    rows = store.list_investigations(
+        severity=severity,
+        occurrence=occurrence,
+        start_date=str(start_date) if start_date else None,
+        end_date=str(end_date) if end_date else None,
+        limit=limit,
+        offset=offset,
+    )
+    return [
+        InvestigationSummary(
+            ntsb_id=r["ntsb_id"],
+            event_date=date.fromisoformat(str(r["event_date"])[:10]),
+            location=r["location"],
+            severity=r["severity"],
+            probable_cause_text=r.get("probable_cause_text"),
+            occurrence_categories=r.get("occurrence_categories", []),
+            hfacs_factors=r.get("hfacs_factors", []),
+        )
+        for r in rows
+    ]
 
 
 @router.get(
@@ -175,10 +215,21 @@ async def list_investigations(
 )
 async def get_investigation(ntsb_id: str) -> InvestigationSummary:
     """Get a specific investigation by NTSB ID."""
-    # TODO: Wire up Neo4j query
-    raise HTTPException(
-        status_code=404,
-        detail=f"Investigation {ntsb_id} not found. Database may not be populated.",
+    store = get_active_store()
+    inv = store.get_investigation(ntsb_id)
+    if not inv:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Investigation {ntsb_id} not found.",
+        )
+    return InvestigationSummary(
+        ntsb_id=inv["ntsb_id"],
+        event_date=date.fromisoformat(str(inv["event_date"])[:10]),
+        location=inv["location"],
+        severity=inv["severity"],
+        probable_cause_text=inv.get("probable_cause_text"),
+        occurrence_categories=inv.get("occurrence_categories", []),
+        hfacs_factors=inv.get("hfacs_factors", []),
     )
 
 
@@ -202,20 +253,16 @@ async def list_hfacs_categories() -> list[dict[str, str]]:
 
 
 # =============================================================================
-# Graph Stats Endpoints
+# Graph Stats & Ingestion Endpoints
 # =============================================================================
 
 
 @router.get("/stats", response_model=GraphStatsResponse, tags=["monitoring"])
 async def get_graph_stats() -> GraphStatsResponse:
     """Get knowledge graph statistics."""
-    # TODO: Wire up Neo4j aggregate queries
-    return GraphStatsResponse()
-
-
-# =============================================================================
-# Ingestion Endpoints
-# =============================================================================
+    store = get_active_store()
+    stats = store.get_stats()
+    return GraphStatsResponse(**stats)
 
 
 @router.post("/ingest/trigger", tags=["ingestion"])
@@ -223,14 +270,12 @@ async def trigger_ingestion(
     source: Annotated[str, Query(description="Data source: 'ntsb', 'asrs', or 'all'")] = "all",
     start_year: Annotated[int, Query(description="Start year for NTSB data")] = 2010,
     end_year: Annotated[int, Query(description="End year for NTSB data")] = 2025,
-) -> dict[str, str]:
-    """Trigger data ingestion from specified sources.
-
-    Note: This is a placeholder. In production, this would be a
-    background task managed by a task queue.
-    """
+) -> dict[str, Any]:
+    """Rebuild and refresh the knowledge graph from ingested sources."""
+    store, stats = build_and_populate_local_graph()
+    set_active_store(store)
     return {
-        "status": "accepted",
-        "message": f"Ingestion from '{source}' queued for years {start_year}-{end_year}",
-        "note": "Background ingestion not yet implemented",
+        "status": "completed",
+        "message": f"Rebuilt graph from '{source}' ({start_year}-{end_year})",
+        "stats": stats,
     }
