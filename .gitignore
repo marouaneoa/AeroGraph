@@ -69,6 +69,8 @@ coverage.xml
 .DS_Store
 Thumbs.db
 *.Zone.Identifier
+aerograph_project_blueprint.md
+PROGRESS.md
 
 # Ruff
 .ruff_cache/
