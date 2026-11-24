@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from aerograph.config import Settings, Neo4jSettings, LLMSettings, EmbeddingSettings
+from aerograph.config import EmbeddingSettings, LLMSettings, Neo4jSettings, Settings
 
 
 @pytest.fixture

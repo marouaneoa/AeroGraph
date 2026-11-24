@@ -5,25 +5,24 @@ from __future__ import annotations
 from datetime import date
 
 import pytest
+from pydantic import ValidationError
 
 from aerograph.models.domain import (
     Aircraft,
     AircraftCategory,
+    CausalTriple,
     CICTTCode,
     Claim,
     ClaimStatus,
-    CausalTriple,
     DataSource,
     EvidenceSpan,
     ExtractionResult,
-    FlightPhase,
     FlightPhaseCode,
     HFACSCategory,
     HFACSFactor,
     HFACSLevel,
     IncidentReport,
     Investigation,
-    OccurrenceCategory,
     PropulsionType,
     Severity,
 )
@@ -151,7 +150,7 @@ class TestClaim:
 
     def test_claim_confidence_bounds(self) -> None:
         """Confidence must be between 0 and 1."""
-        with pytest.raises(Exception):
+        with pytest.raises(ValidationError):
             Claim(statement="Test claim", confidence=1.5)
 
 
