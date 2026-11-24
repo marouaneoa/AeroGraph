@@ -165,5 +165,36 @@ def info() -> None:
     console.print(f"  Ontology Dir: {settings.ontology_dir}")
 
 
+@app.command()
+def query(
+    question: str = typer.Argument(..., help="Aviation safety question to query"),
+    max_hops: int = typer.Option(3, help="Maximum causal graph traversal hops"),
+) -> None:
+    """Query the AeroGraph Knowledge Graph using fail-closed Graph-RAG."""
+    from aerograph.graph.store import get_graph_store
+    from aerograph.rag.engine import GraphRAGEngine
+
+    store = get_graph_store(prefer_neo4j=True)
+    engine = GraphRAGEngine(store=store)
+    resp = engine.query(question, max_hops=max_hops)
+    if resp.is_abstention:
+        console.print(f"[yellow]ABSTAINED:[/yellow] {resp.abstention_reason}")
+        return
+    console.print(f"[bold green]Answer (confidence={resp.confidence:.2f}):[/bold green]")
+    console.print(resp.answer)
+
+
+@app.command()
+def benchmark() -> None:
+    """Run the 50-question Graph-RAG vs Naive Vector RAG evaluation benchmark."""
+    from aerograph.evaluation.benchmark import BenchmarkRunner
+    from aerograph.graph.store import get_graph_store
+
+    store = get_graph_store(prefer_neo4j=False)
+    runner = BenchmarkRunner(store=store)
+    results = runner.run()
+    console.print(runner.format_markdown_table(results))
+
+
 if __name__ == "__main__":
     app()
