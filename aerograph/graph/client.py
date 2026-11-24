@@ -1,10 +1,8 @@
-"""Neo4j graph client for AeroGraph knowledge graph operations.
-
-Provides async-compatible Neo4j driver management and Cypher query execution.
-"""
+"""Neo4j graph client and ingestor for AeroGraph knowledge graph operations."""
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
@@ -12,10 +10,18 @@ from typing import TYPE_CHECKING, Any
 from neo4j import Driver, GraphDatabase, Session
 
 from aerograph.config import Neo4jSettings, get_settings
+from aerograph.models.domain import ClaimStatus
 from aerograph.utils.logging import get_logger
 
 if TYPE_CHECKING:
-    from aerograph.models.domain import IncidentReport, Investigation
+    from aerograph.models.domain import (
+        Aircraft,
+        Claim,
+        EvidenceSpan,
+        ExtractionResult,
+        IncidentReport,
+        Investigation,
+    )
 
 logger = get_logger(__name__)
 
@@ -65,35 +71,19 @@ class GraphClient:
             logger.info("Neo4j connectivity verified")
             return True
         except Exception as e:
-            logger.error(f"Neo4j connectivity check failed: {e}")
+            logger.debug(f"Neo4j connectivity check failed: {e}")
             return False
 
     def run_query(
         self, cypher: str, parameters: dict[str, Any] | None = None
     ) -> list[dict[str, Any]]:
-        """Execute a Cypher query and return results as list of dicts.
-
-        Args:
-            cypher: Cypher query string.
-            parameters: Optional query parameters.
-
-        Returns:
-            List of result records as dictionaries.
-        """
+        """Execute a Cypher query and return results as list of dicts."""
         with self.session() as session:
             result = session.run(cypher, parameters or {})
             return [record.data() for record in result]
 
     def run_write(self, cypher: str, parameters: dict[str, Any] | None = None) -> Any:
-        """Execute a write Cypher query within a transaction.
-
-        Args:
-            cypher: Cypher write query string.
-            parameters: Optional query parameters.
-
-        Returns:
-            Query result summary.
-        """
+        """Execute a write Cypher query within a transaction."""
         with self.session() as session:
             result = session.execute_write(lambda tx: tx.run(cypher, parameters or {}).consume())
             return result
@@ -101,7 +91,6 @@ class GraphClient:
     def setup_constraints(self) -> None:
         """Create uniqueness constraints and indexes for the AeroGraph schema."""
         constraints = [
-            # Uniqueness constraints
             (
                 "CREATE CONSTRAINT investigation_id IF NOT EXISTS "
                 "FOR (i:Investigation) REQUIRE i.ntsb_id IS UNIQUE"
@@ -109,6 +98,10 @@ class GraphClient:
             (
                 "CREATE CONSTRAINT incident_report_acn IF NOT EXISTS "
                 "FOR (r:IncidentReport) REQUIRE r.asrs_acn IS UNIQUE"
+            ),
+            (
+                "CREATE CONSTRAINT aircraft_key IF NOT EXISTS "
+                "FOR (a:Aircraft) REQUIRE a.key IS UNIQUE"
             ),
             (
                 "CREATE CONSTRAINT occurrence_category_code IF NOT EXISTS "
@@ -122,7 +115,11 @@ class GraphClient:
                 "CREATE CONSTRAINT flight_phase_code IF NOT EXISTS "
                 "FOR (fp:FlightPhase) REQUIRE fp.adrep_phase IS UNIQUE"
             ),
-            # Indexes for search performance
+            (
+                "CREATE CONSTRAINT evidence_span_id IF NOT EXISTS "
+                "FOR (e:EvidenceSpan) REQUIRE e.span_id IS UNIQUE"
+            ),
+            ("CREATE CONSTRAINT claim_id IF NOT EXISTS FOR (c:Claim) REQUIRE c.claim_id IS UNIQUE"),
             (
                 "CREATE INDEX investigation_date IF NOT EXISTS "
                 "FOR (i:Investigation) ON (i.event_date)"
@@ -137,21 +134,28 @@ class GraphClient:
         for cypher in constraints:
             try:
                 self.run_write(cypher)
-                logger.debug(f"Applied: {cypher[:60]}...")
             except Exception as e:
-                logger.warning(f"Constraint/index may already exist: {e}")
+                logger.warning(f"Constraint/index setup note: {e}")
 
         logger.info(f"Applied {len(constraints)} constraints/indexes")
 
-    def seed_taxonomy_nodes(self) -> None:
-        """Seed the graph with CICTT and HFACS taxonomy reference nodes.
+    def setup_vector_index(self, dimension: int = 384) -> None:
+        """Create Neo4j 5 native vector index on EvidenceSpan embeddings."""
+        cypher = (
+            "CREATE VECTOR INDEX evidence_embeddings IF NOT EXISTS "
+            "FOR (e:EvidenceSpan) ON (e.embedding) "
+            "OPTIONS {indexConfig: {`vector.dimensions`: $dim, "
+            "`vector.similarity_function`: 'cosine'}}"
+        )
+        try:
+            self.run_write(cypher, {"dim": dimension})
+        except Exception as e:
+            logger.warning(f"Vector index creation skipped: {e}")
 
-        These are static reference data that should exist before any
-        extraction results are ingested.
-        """
+    def seed_taxonomy_nodes(self) -> None:
+        """Seed the graph with CICTT, HFACS, and ADREP FlightPhase reference nodes."""
         from aerograph.models.domain import CICTTCode, FlightPhaseCode
 
-        # CICTT Occurrence Categories
         cictt_descriptions = {
             "ARC": "Abnormal Runway Contact",
             "BIRD": "Birdstrike / Wildlife",
@@ -193,9 +197,6 @@ class GraphClient:
                 },
             )
 
-        logger.info(f"Seeded {len(CICTTCode)} CICTT occurrence categories")
-
-        # HFACS Factors
         hfacs_data = {
             "ORG-RM": (4, "Resource Management"),
             "ORG-OC": (4, "Organizational Climate"),
@@ -224,9 +225,6 @@ class GraphClient:
                 {"code": hfacs_code, "level": level, "label": label},
             )
 
-        logger.info(f"Seeded {len(hfacs_data)} HFACS factors")
-
-        # Flight Phases
         phase_labels = {
             "standing": "Standing",
             "taxi": "Taxi",
@@ -248,7 +246,7 @@ class GraphClient:
                 {"phase": phase_code.value, "label": label},
             )
 
-        logger.info(f"Seeded {len(FlightPhaseCode)} flight phases")
+        logger.info("Seeded CICTT, HFACS, and FlightPhase taxonomy nodes")
 
 
 class GraphIngestor:
@@ -256,6 +254,17 @@ class GraphIngestor:
 
     def __init__(self, client: GraphClient) -> None:
         self.client = client
+
+    @staticmethod
+    def aircraft_key(aircraft: Aircraft) -> str:
+        """Compute deterministic unique key for an Aircraft node."""
+        reg = aircraft.registration or "unregistered"
+        return f"{aircraft.make.upper()}:{aircraft.model.upper()}:{reg.upper()}"
+
+    @staticmethod
+    def _stable_id(prefix: str, *parts: str) -> str:
+        digest = hashlib.sha1("::".join(parts).encode("utf-8")).hexdigest()[:16]
+        return f"{prefix}_{digest}"
 
     def ingest_investigation(self, investigation: Investigation) -> None:
         """Ingest a single Investigation node into Neo4j."""
@@ -306,6 +315,81 @@ class GraphIngestor:
                 "source": report.source.value,
             },
         )
+
+    def ingest_aircraft(self, aircraft: Aircraft) -> str:
+        """Ingest an Aircraft node and return its key."""
+        key = self.aircraft_key(aircraft)
+        self.client.run_write(
+            """
+            MERGE (a:Aircraft {key: $key})
+            SET a.make = $make,
+                a.model = $model,
+                a.category = $category,
+                a.propulsion_type = $propulsion_type,
+                a.registration = $registration,
+                a.serial_number = $serial_number
+            """,
+            {
+                "key": key,
+                "make": aircraft.make,
+                "model": aircraft.model,
+                "category": aircraft.category.value,
+                "propulsion_type": aircraft.propulsion_type.value,
+                "registration": aircraft.registration or "",
+                "serial_number": aircraft.serial_number or "",
+            },
+        )
+        return key
+
+    def ingest_evidence_span(self, span: EvidenceSpan) -> str:
+        """Ingest an EvidenceSpan node and return its span_id."""
+        span_id = self._stable_id("ev", span.source_doc_id, span.verbatim_quote)
+        self.client.run_write(
+            """
+            MERGE (e:EvidenceSpan {span_id: $span_id})
+            SET e.source_doc_id = $source_doc_id,
+                e.section = $section,
+                e.verbatim_quote = $verbatim_quote,
+                e.char_start = $char_start,
+                e.char_end = $char_end,
+                e.source = $source
+            """,
+            {
+                "span_id": span_id,
+                "source_doc_id": span.source_doc_id,
+                "section": span.section or "",
+                "verbatim_quote": span.verbatim_quote,
+                "char_start": span.char_start,
+                "char_end": span.char_end,
+                "source": span.source.value,
+            },
+        )
+        return span_id
+
+    def ingest_claim(self, claim: Claim, source_id: str) -> str:
+        """Ingest a Claim node and return its claim_id."""
+        claim_id = self._stable_id("cl", source_id, claim.statement)
+        self.client.run_write(
+            """
+            MERGE (c:Claim {claim_id: $claim_id})
+            SET c.statement = $statement,
+                c.status = $status,
+                c.confidence = $confidence,
+                c.valid_from = $valid_from,
+                c.valid_to = $valid_to,
+                c.source_investigation_id = $source_investigation_id
+            """,
+            {
+                "claim_id": claim_id,
+                "statement": claim.statement,
+                "status": claim.status.value,
+                "confidence": claim.confidence,
+                "valid_from": str(claim.valid_from) if claim.valid_from else None,
+                "valid_to": str(claim.valid_to) if claim.valid_to else None,
+                "source_investigation_id": claim.source_investigation_id or source_id,
+            },
+        )
+        return claim_id
 
     def link_investigation_aircraft(self, ntsb_id: str, aircraft_key: str) -> None:
         """Create INVOLVED_AIRCRAFT relationship."""
@@ -362,13 +446,116 @@ class GraphIngestor:
             {"hfacs_code": hfacs_code, "cictt_code": cictt_code},
         )
 
-    def link_precursor(self, asrs_acn: str, cictt_code: str) -> None:
-        """Create PRECURSOR_FOR cross-dataset link (ASRS → NTSB category)."""
+    def link_precursor(
+        self,
+        asrs_acn: str,
+        cictt_code: str,
+        score: float = 0.8,
+        explanation: str = "",
+    ) -> None:
+        """Create PRECURSOR_FOR cross-dataset link (ASRS -> NTSB category)."""
         self.client.run_write(
             """
             MATCH (r:IncidentReport {asrs_acn: $acn})
             MATCH (o:OccurrenceCategory {cictt_code: $code})
-            MERGE (r)-[:PRECURSOR_FOR]->(o)
+            MERGE (r)-[rel:PRECURSOR_FOR]->(o)
+            SET rel.score = $score, rel.explanation = $explanation
             """,
-            {"acn": asrs_acn, "code": cictt_code},
+            {"acn": asrs_acn, "code": cictt_code, "score": score, "explanation": explanation},
         )
+
+    def link_claim_evidence(self, claim_id: str, span_id: str) -> None:
+        """Create SUPPORTED_BY relationship from Claim to EvidenceSpan."""
+        self.client.run_write(
+            """
+            MATCH (c:Claim {claim_id: $claim_id})
+            MATCH (e:EvidenceSpan {span_id: $span_id})
+            MERGE (c)-[:SUPPORTED_BY]->(e)
+            """,
+            {"claim_id": claim_id, "span_id": span_id},
+        )
+
+    def link_claim_superseded(self, old_claim_id: str, new_claim_id: str) -> None:
+        """Create SUPERSEDED_BY relationship for preliminary -> final revisions."""
+        self.client.run_write(
+            """
+            MATCH (old:Claim {claim_id: $old_id})
+            MATCH (new:Claim {claim_id: $new_id})
+            MERGE (old)-[:SUPERSEDED_BY]->(new)
+            """,
+            {"old_id": old_claim_id, "new_id": new_claim_id},
+        )
+
+    def link_source_claim(self, source_id: str, claim_id: str, is_ntsb: bool) -> None:
+        """Link Investigation or IncidentReport to its extracted Claim."""
+        label = "Investigation" if is_ntsb else "IncidentReport"
+        key_prop = "ntsb_id" if is_ntsb else "asrs_acn"
+        self.client.run_write(
+            f"""
+            MATCH (s:{label} {{{key_prop}: $source_id}})
+            MATCH (c:Claim {{claim_id: $claim_id}})
+            MERGE (s)-[:HAS_CLAIM]->(c)
+            """,
+            {"source_id": source_id, "claim_id": claim_id},
+        )
+
+    def link_source_hfacs(self, source_id: str, hfacs_code: str, is_ntsb: bool) -> None:
+        """Link Investigation or IncidentReport to observed HFACSFactor."""
+        label = "Investigation" if is_ntsb else "IncidentReport"
+        key_prop = "ntsb_id" if is_ntsb else "asrs_acn"
+        self.client.run_write(
+            f"""
+            MATCH (s:{label} {{{key_prop}: $source_id}})
+            MATCH (h:HFACSFactor {{code: $code}})
+            MERGE (s)-[:EXHIBITS_FACTOR]->(h)
+            """,
+            {"source_id": source_id, "code": hfacs_code},
+        )
+
+    def ingest_extraction_result(self, result: ExtractionResult) -> None:
+        """Persist a full validated ExtractionResult into Neo4j."""
+        is_ntsb = bool(result.investigations)
+        for inv in result.investigations:
+            self.ingest_investigation(inv)
+            for ac in result.aircraft:
+                ac_key = self.ingest_aircraft(ac)
+                self.link_investigation_aircraft(inv.ntsb_id, ac_key)
+            for fp in result.flight_phases:
+                self.link_investigation_phase(inv.ntsb_id, fp.adrep_phase.value)
+            for occ in result.occurrence_categories:
+                self.link_investigation_occurrence(inv.ntsb_id, occ.cictt_code.value)
+            for factor in result.hfacs_factors:
+                self.link_source_hfacs(inv.ntsb_id, factor.code.value, is_ntsb=True)
+
+        for rep in result.incident_reports:
+            self.ingest_incident_report(rep)
+            for factor in result.hfacs_factors:
+                self.link_source_hfacs(rep.asrs_acn, factor.code.value, is_ntsb=False)
+
+        span_ids = [self.ingest_evidence_span(span) for span in result.evidence_spans]
+        active_claim_ids: list[str] = []
+        superseded_claim_ids: list[str] = []
+
+        for idx, claim in enumerate(result.claims):
+            cid = self.ingest_claim(claim, result.source_id)
+            if result.investigations or result.incident_reports:
+                self.link_source_claim(result.source_id, cid, is_ntsb=is_ntsb)
+            if span_ids:
+                self.link_claim_evidence(cid, span_ids[min(idx, len(span_ids) - 1)])
+            if claim.status == ClaimStatus.SUPERSEDED:
+                superseded_claim_ids.append(cid)
+            elif claim.status == ClaimStatus.ACTIVE:
+                active_claim_ids.append(cid)
+
+        if superseded_claim_ids and active_claim_ids:
+            for old_cid in superseded_claim_ids:
+                self.link_claim_superseded(old_cid, active_claim_ids[0])
+
+        for triple in result.causal_triples:
+            pred = triple.predicate.upper()
+            if pred == "ENABLES":
+                self.link_hfacs_enables(triple.subject_id, triple.object_id)
+            elif pred == "CONTRIBUTED_TO":
+                self.link_hfacs_contributed_to(triple.subject_id, triple.object_id)
+            elif pred == "PRECURSOR_FOR":
+                self.link_precursor(triple.subject_id, triple.object_id)
