@@ -9,12 +9,16 @@ This module handles:
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, XSD
 from pyshacl import validate as shacl_validate
+from rdflib import RDF, XSD, Graph, Literal, Namespace, URIRef
 
 from aerograph.config import get_settings
 from aerograph.utils.logging import get_logger
+
+if TYPE_CHECKING:
+    from aerograph.models.domain import HFACSFactor, Investigation
 
 logger = get_logger(__name__)
 
@@ -49,8 +53,7 @@ class OntologyManager:
         if self.ontology_path.exists():
             self.ontology_graph.parse(str(self.ontology_path), format="turtle")
             logger.info(
-                f"Loaded ontology with {len(self.ontology_graph)} triples "
-                f"from {self.ontology_path}"
+                f"Loaded ontology with {len(self.ontology_graph)} triples from {self.ontology_path}"
             )
         else:
             logger.warning(f"Ontology file not found: {self.ontology_path}")
@@ -60,8 +63,7 @@ class OntologyManager:
         if self.shapes_path.exists():
             self.shapes_graph.parse(str(self.shapes_path), format="turtle")
             logger.info(
-                f"Loaded SHACL shapes with {len(self.shapes_graph)} triples "
-                f"from {self.shapes_path}"
+                f"Loaded SHACL shapes with {len(self.shapes_graph)} triples from {self.shapes_path}"
             )
         else:
             logger.warning(f"SHACL shapes file not found: {self.shapes_path}")
@@ -86,8 +88,7 @@ class OntologyManager:
         violations = self._extract_violations(results_graph) if not conforms else []
 
         logger.info(
-            f"SHACL validation {'PASSED' if conforms else 'FAILED'}: "
-            f"{len(violations)} violation(s)"
+            f"SHACL validation {'PASSED' if conforms else 'FAILED'}: {len(violations)} violation(s)"
         )
 
         return ValidationResult(
@@ -102,18 +103,10 @@ class OntologyManager:
         SH = Namespace("http://www.w3.org/ns/shacl#")
 
         for result in results_graph.subjects(RDF.type, SH.ValidationResult):
-            focus_node = str(
-                results_graph.value(result, SH.focusNode, default="unknown")
-            )
-            path = str(
-                results_graph.value(result, SH.resultPath, default="unknown")
-            )
-            message = str(
-                results_graph.value(result, SH.resultMessage, default="No message")
-            )
-            severity = str(
-                results_graph.value(result, SH.resultSeverity, default="Violation")
-            )
+            focus_node = str(results_graph.value(result, SH.focusNode) or "unknown")
+            path = str(results_graph.value(result, SH.resultPath) or "unknown")
+            message = str(results_graph.value(result, SH.resultMessage) or "No message")
+            severity = str(results_graph.value(result, SH.resultSeverity) or "Violation")
 
             violations.append(
                 SHACLViolation(
@@ -126,7 +119,7 @@ class OntologyManager:
 
         return violations
 
-    def investigation_to_rdf(self, investigation: "Investigation") -> Graph:
+    def investigation_to_rdf(self, investigation: Investigation) -> Graph:
         """Convert an Investigation Pydantic model to an RDF data graph.
 
         Args:
@@ -135,8 +128,6 @@ class OntologyManager:
         Returns:
             RDF graph containing the investigation as triples.
         """
-        from aerograph.models.domain import Investigation
-
         g = Graph()
         g.bind("aero", AERO)
 
@@ -148,24 +139,26 @@ class OntologyManager:
         g.add((node, AERO.severity, Literal(investigation.severity.value, datatype=XSD.string)))
 
         if investigation.probable_cause_text:
-            g.add((
-                node,
-                AERO.probable_cause_text,
-                Literal(investigation.probable_cause_text, datatype=XSD.string),
-            ))
+            g.add(
+                (
+                    node,
+                    AERO.probable_cause_text,
+                    Literal(investigation.probable_cause_text, datatype=XSD.string),
+                )
+            )
         if investigation.report_url:
-            g.add((
-                node,
-                AERO.report_url,
-                Literal(investigation.report_url, datatype=XSD.anyURI),
-            ))
+            g.add(
+                (
+                    node,
+                    AERO.report_url,
+                    Literal(investigation.report_url, datatype=XSD.anyURI),
+                )
+            )
 
         return g
 
-    def hfacs_factor_to_rdf(self, factor: "HFACSFactor") -> Graph:
+    def hfacs_factor_to_rdf(self, factor: HFACSFactor) -> Graph:
         """Convert an HFACSFactor Pydantic model to an RDF data graph."""
-        from aerograph.models.domain import HFACSFactor
-
         g = Graph()
         g.bind("aero", AERO)
 

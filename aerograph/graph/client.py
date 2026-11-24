@@ -5,13 +5,17 @@ Provides async-compatible Neo4j driver management and Cypher query execution.
 
 from __future__ import annotations
 
+from collections.abc import Generator
 from contextlib import contextmanager
-from typing import Any, Generator
+from typing import TYPE_CHECKING, Any
 
-from neo4j import GraphDatabase, Driver, Session, Result
+from neo4j import Driver, GraphDatabase, Session
 
-from aerograph.config import get_settings, Neo4jSettings
+from aerograph.config import Neo4jSettings, get_settings
 from aerograph.utils.logging import get_logger
+
+if TYPE_CHECKING:
+    from aerograph.models.domain import IncidentReport, Investigation
 
 logger = get_logger(__name__)
 
@@ -64,7 +68,9 @@ class GraphClient:
             logger.error(f"Neo4j connectivity check failed: {e}")
             return False
 
-    def run_query(self, cypher: str, parameters: dict[str, Any] | None = None) -> list[dict]:
+    def run_query(
+        self, cypher: str, parameters: dict[str, Any] | None = None
+    ) -> list[dict[str, Any]]:
         """Execute a Cypher query and return results as list of dicts.
 
         Args:
@@ -89,9 +95,7 @@ class GraphClient:
             Query result summary.
         """
         with self.session() as session:
-            result = session.execute_write(
-                lambda tx: tx.run(cypher, parameters or {}).consume()
-            )
+            result = session.execute_write(lambda tx: tx.run(cypher, parameters or {}).consume())
             return result
 
     def setup_constraints(self) -> None:
@@ -127,10 +131,7 @@ class GraphClient:
                 "CREATE INDEX investigation_severity IF NOT EXISTS "
                 "FOR (i:Investigation) ON (i.severity)"
             ),
-            (
-                "CREATE INDEX hfacs_level IF NOT EXISTS "
-                "FOR (h:HFACSFactor) ON (h.level)"
-            ),
+            ("CREATE INDEX hfacs_level IF NOT EXISTS FOR (h:HFACSFactor) ON (h.level)"),
         ]
 
         for cypher in constraints:
@@ -148,7 +149,7 @@ class GraphClient:
         These are static reference data that should exist before any
         extraction results are ingested.
         """
-        from aerograph.models.domain import CICTTCode, HFACSCategory, HFACSLevel, FlightPhaseCode
+        from aerograph.models.domain import CICTTCode, FlightPhaseCode
 
         # CICTT Occurrence Categories
         cictt_descriptions = {
@@ -157,12 +158,15 @@ class GraphClient:
             "CFIT": "Controlled Flight Into Terrain",
             "CTOL": "Collision with Obstacle During Takeoff/Landing",
             "EVAC": "Evacuation",
+            "EXTL": "External Load",
             "F-NI": "Fire/Smoke (Non-Impact)",
             "F-POST": "Fire/Smoke (Post-Impact)",
             "GCOL": "Ground Collision",
+            "GTOW": "Glider Towing",
             "ICE": "Icing",
             "LOC-G": "Loss of Control - Ground",
             "LOC-I": "Loss of Control - Inflight",
+            "LOLI": "Loss of Lifting Conditions",
             "LALT": "Low Altitude Operations",
             "MED": "Medical",
             "NAV": "Navigation Errors",
@@ -176,14 +180,17 @@ class GraphClient:
             "USOS": "Undershoot / Overshoot",
             "UIMC": "Unintended Flight into IMC",
             "UNK": "Unknown / Undetermined",
+            "WILD": "Wildlife (non-bird)",
             "WSTRW": "Windshear / Thunderstorm",
         }
 
-        for code in CICTTCode:
+        for cictt_code in CICTTCode:
             self.run_write(
-                "MERGE (o:OccurrenceCategory {cictt_code: $code}) "
-                "SET o.description = $description",
-                {"code": code.value, "description": cictt_descriptions.get(code.value, "")},
+                "MERGE (o:OccurrenceCategory {cictt_code: $code}) SET o.description = $description",
+                {
+                    "code": cictt_code.value,
+                    "description": cictt_descriptions.get(cictt_code.value, ""),
+                },
             )
 
         logger.info(f"Seeded {len(CICTTCode)} CICTT occurrence categories")
@@ -211,11 +218,10 @@ class GraphClient:
             "ACT-EV": (1, "Exceptional Violation"),
         }
 
-        for code, (level, label) in hfacs_data.items():
+        for hfacs_code, (level, label) in hfacs_data.items():
             self.run_write(
-                "MERGE (h:HFACSFactor {code: $code}) "
-                "SET h.level = $level, h.label = $label",
-                {"code": code, "level": level, "label": label},
+                "MERGE (h:HFACSFactor {code: $code}) SET h.level = $level, h.label = $label",
+                {"code": hfacs_code, "level": level, "label": label},
             )
 
         logger.info(f"Seeded {len(hfacs_data)} HFACS factors")
@@ -235,11 +241,11 @@ class GraphClient:
             "unknown": "Unknown",
         }
 
-        for code in FlightPhaseCode:
+        for phase_code in FlightPhaseCode:
+            label = phase_labels.get(phase_code.value, phase_code.value)
             self.run_write(
-                "MERGE (fp:FlightPhase {adrep_phase: $phase}) "
-                "SET fp.label = $label",
-                {"phase": code.value, "label": phase_labels.get(code.value, code.value)},
+                "MERGE (fp:FlightPhase {adrep_phase: $phase}) SET fp.label = $label",
+                {"phase": phase_code.value, "label": label},
             )
 
         logger.info(f"Seeded {len(FlightPhaseCode)} flight phases")
@@ -251,10 +257,8 @@ class GraphIngestor:
     def __init__(self, client: GraphClient) -> None:
         self.client = client
 
-    def ingest_investigation(self, investigation: "Investigation") -> None:
+    def ingest_investigation(self, investigation: Investigation) -> None:
         """Ingest a single Investigation node into Neo4j."""
-        from aerograph.models.domain import Investigation
-
         self.client.run_write(
             """
             MERGE (i:Investigation {ntsb_id: $ntsb_id})
@@ -280,10 +284,8 @@ class GraphIngestor:
             },
         )
 
-    def ingest_incident_report(self, report: "IncidentReport") -> None:
+    def ingest_incident_report(self, report: IncidentReport) -> None:
         """Ingest a single IncidentReport node into Neo4j."""
-        from aerograph.models.domain import IncidentReport
-
         self.client.run_write(
             """
             MERGE (r:IncidentReport {asrs_acn: $asrs_acn})
@@ -305,9 +307,7 @@ class GraphIngestor:
             },
         )
 
-    def link_investigation_aircraft(
-        self, ntsb_id: str, aircraft_key: str
-    ) -> None:
+    def link_investigation_aircraft(self, ntsb_id: str, aircraft_key: str) -> None:
         """Create INVOLVED_AIRCRAFT relationship."""
         self.client.run_write(
             """

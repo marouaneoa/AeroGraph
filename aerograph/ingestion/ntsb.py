@@ -67,8 +67,7 @@ class NTSBIngestor(BaseIngestor):
         all_records: list[dict[str, Any]] = []
 
         logger.info(
-            f"Fetching NTSB records for years {start_year}-{end_year}, "
-            f"FAR parts: {far_parts}"
+            f"Fetching NTSB records for years {start_year}-{end_year}, FAR parts: {far_parts}"
         )
 
         try:
@@ -77,9 +76,7 @@ class NTSBIngestor(BaseIngestor):
                     for part in far_parts:
                         records = self._fetch_year_part(client, year, part)
                         all_records.extend(records)
-                        logger.info(
-                            f"  Year {year}, Part {part}: {len(records)} records"
-                        )
+                        logger.info(f"  Year {year}, Part {part}: {len(records)} records")
         except httpx.HTTPError as e:
             logger.error(f"HTTP error fetching NTSB data: {e}")
             logger.info("Falling back to cached/sample data if available")
@@ -133,7 +130,7 @@ class NTSBIngestor(BaseIngestor):
         """
         records = []
         try:
-            with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
+            with open(csv_path, encoding="utf-8", errors="replace") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
                     records.append(dict(row))
@@ -162,8 +159,7 @@ class NTSBIngestor(BaseIngestor):
                 logger.warning(f"Failed to parse NTSB record {ntsb_id}: {e}")
 
         logger.info(
-            f"Parsed {len(investigations)} investigations "
-            f"from {len(raw_records)} raw records"
+            f"Parsed {len(investigations)} investigations from {len(raw_records)} raw records"
         )
         return investigations
 
@@ -181,9 +177,7 @@ class NTSBIngestor(BaseIngestor):
 
         # Parse event date
         event_date = self._parse_date(
-            record.get("EventDate")
-            or record.get("ev_date")
-            or record.get("EventDate")
+            record.get("EventDate") or record.get("ev_date") or record.get("EventDate")
         )
         if not event_date:
             return None
@@ -196,25 +190,17 @@ class NTSBIngestor(BaseIngestor):
 
         # Parse severity
         severity = self._parse_severity(
-            record.get("InjurySeverity")
-            or record.get("inj_tot_f")
-            or record.get("HighestInjury")
+            record.get("InjurySeverity") or record.get("inj_tot_f") or record.get("HighestInjury")
         )
 
         # Parse probable cause
         probable_cause = (
-            record.get("ProbableCause")
-            or record.get("probable_cause")
-            or record.get("narr_cause")
+            record.get("ProbableCause") or record.get("probable_cause") or record.get("narr_cause")
         )
 
         # Parse coordinates
-        latitude = self._parse_float(
-            record.get("Latitude", record.get("latitude"))
-        )
-        longitude = self._parse_float(
-            record.get("Longitude", record.get("longitude"))
-        )
+        latitude = self._parse_float(record.get("Latitude", record.get("latitude")))
+        longitude = self._parse_float(record.get("Longitude", record.get("longitude")))
 
         # FAR Part
         far_part = record.get("FARPart", record.get("far_part"))
@@ -228,7 +214,7 @@ class NTSBIngestor(BaseIngestor):
             severity=severity,
             probable_cause_text=probable_cause,
             far_part=far_part,
-            report_url=f"https://data.ntsb.gov/carol-main-public/basic-search",
+            report_url="https://data.ntsb.gov/carol-main-public/basic-search",
         )
 
     def parse_aircraft(self, raw_records: list[dict[str, Any]]) -> list[Aircraft]:
@@ -287,7 +273,7 @@ class NTSBIngestor(BaseIngestor):
         if not value:
             return Severity.NONE
         value_lower = str(value).lower().strip()
-        if "fatal" in value_lower or value_lower.isdigit() and int(value_lower) > 0:
+        if "fatal" in value_lower or (value_lower.isdigit() and int(value_lower) > 0):
             return Severity.FATAL
         if "serious" in value_lower:
             return Severity.SERIOUS

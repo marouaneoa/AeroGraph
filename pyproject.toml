@@ -33,11 +33,11 @@ dependencies = [
     "rdflib>=7.0,<8",
     "pyshacl>=0.25,<1",
     # Knowledge Graph
-    "neo4j>=5.14,<6",
-    # Vector & Embeddings
-    "sentence-transformers>=2.2,<4",
+    "neo4j>=5.14,<7",
+    # Vector & Hybrid Search (lightweight default; dense embeddings optional)
+    "scikit-learn>=1.3,<2",
     # LLM
-    "openai>=1.6,<2",
+    "openai>=1.6,<4",
     # Backend API
     "fastapi>=0.108,<1",
     "uvicorn[standard]>=0.25,<1",
@@ -48,6 +48,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+embeddings = [
+    "sentence-transformers>=2.2,<4",
+]
+anthropic = [
+    "anthropic>=0.40,<1",
+]
 dev = [
     "pytest>=7.4,<9",
     "pytest-asyncio>=0.23,<1",
@@ -85,6 +91,7 @@ select = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests requiring Neo4j",

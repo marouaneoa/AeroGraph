@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-import json
 import tempfile
 from datetime import date
 from pathlib import Path
 
-import pytest
-
-from aerograph.ingestion.ntsb import NTSBIngestor
 from aerograph.ingestion.asrs import ASRSIngestor
-from aerograph.models.domain import Severity, AircraftCategory, PropulsionType
+from aerograph.ingestion.ntsb import NTSBIngestor
+from aerograph.models.domain import AircraftCategory, PropulsionType, Severity
 
 
 class TestNTSBIngestor:

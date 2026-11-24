@@ -75,7 +75,7 @@ class BaseIngestor(ABC):
         if not filepath.exists():
             logger.warning(f"Raw data file not found: {filepath}")
             return []
-        with open(filepath, "r", encoding="utf-8") as f:
-            records = json.load(f)
+        with open(filepath, encoding="utf-8") as f:
+            records: list[dict[str, Any]] = json.load(f)
         logger.info(f"Loaded {len(records)} raw records from {filepath}")
         return records

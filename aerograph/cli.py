@@ -15,9 +15,7 @@ console = Console()
 
 @app.command()
 def ingest(
-    source: str = typer.Argument(
-        ..., help="Data source to ingest: 'ntsb', 'asrs', or 'all'"
-    ),
+    source: str = typer.Argument(..., help="Data source to ingest: 'ntsb', 'asrs', or 'all'"),
     start_year: int = typer.Option(2010, help="Start year for NTSB data"),
     end_year: int = typer.Option(2025, help="End year for NTSB data"),
     batch_size: int = typer.Option(50, help="Batch size for processing"),
@@ -32,12 +30,8 @@ def ingest(
 
 @app.command()
 def validate(
-    ontology_path: str = typer.Option(
-        "ontology/aerograph.ttl", help="Path to ontology file"
-    ),
-    shapes_path: str = typer.Option(
-        "ontology/shapes.shacl.ttl", help="Path to SHACL shapes file"
-    ),
+    ontology_path: str = typer.Option("ontology/aerograph.ttl", help="Path to ontology file"),
+    shapes_path: str = typer.Option("ontology/shapes.shacl.ttl", help="Path to SHACL shapes file"),
 ) -> None:
     """Validate the knowledge graph against SHACL shapes."""
     console.print(f"[bold green]Validating graph against {shapes_path}...[/bold green]")

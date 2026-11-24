@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from aerograph.config import Settings, Neo4jSettings, LLMSettings, get_settings
+from aerograph.config import LLMSettings, Neo4jSettings, Settings
 
 
 class TestSettings:

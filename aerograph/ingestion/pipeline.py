@@ -7,12 +7,11 @@ Coordinates the ingestion of aviation safety data from multiple sources
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 from aerograph.config import get_settings
-from aerograph.ingestion.ntsb import NTSBIngestor
 from aerograph.ingestion.asrs import ASRSIngestor
-from aerograph.models.domain import DataSource, Investigation, IncidentReport
+from aerograph.ingestion.ntsb import NTSBIngestor
+from aerograph.models.domain import IncidentReport, Investigation
 from aerograph.utils.logging import get_logger
 
 logger = get_logger(__name__)

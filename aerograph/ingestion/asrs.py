@@ -76,7 +76,7 @@ class ASRSIngestor(BaseIngestor):
         """
         records = []
         try:
-            with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
+            with open(csv_path, encoding="utf-8", errors="replace") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
                     records.append(dict(row))
@@ -135,14 +135,10 @@ class ASRSIngestor(BaseIngestor):
                                 current_report["synopsis"] = synopsis_text
 
                         elif "Primary Problem:" in line:
-                            current_report["primary_problem"] = (
-                                line.split(":", 1)[-1].strip()
-                            )
+                            current_report["primary_problem"] = line.split(":", 1)[-1].strip()
 
                         elif "Reporter:" in line:
-                            current_report["reporter_type"] = (
-                                line.split(":", 1)[-1].strip()
-                            )
+                            current_report["reporter_type"] = line.split(":", 1)[-1].strip()
 
                         else:
                             current_text += line + " "
@@ -152,9 +148,7 @@ class ASRSIngestor(BaseIngestor):
                     current_report["narrative"] = current_text.strip()
                     records.append(current_report)
 
-            logger.info(
-                f"Parsed {len(records)} reports from PDF: {pdf_path.name}"
-            )
+            logger.info(f"Parsed {len(records)} reports from PDF: {pdf_path.name}")
         except Exception as e:
             logger.error(f"Error parsing ASRS PDF {pdf_path}: {e}")
 
@@ -179,28 +173,18 @@ class ASRSIngestor(BaseIngestor):
                 acn = record.get("acn", record.get("ACN", "unknown"))
                 logger.warning(f"Failed to parse ASRS record {acn}: {e}")
 
-        logger.info(
-            f"Parsed {len(reports)} incident reports "
-            f"from {len(raw_records)} raw records"
-        )
+        logger.info(f"Parsed {len(reports)} incident reports from {len(raw_records)} raw records")
         return reports
 
     def _parse_record(self, record: dict[str, Any]) -> IncidentReport | None:
         """Parse a single ASRS record into an IncidentReport model."""
         # Handle different field naming conventions
-        acn = (
-            record.get("acn")
-            or record.get("ACN")
-            or record.get("Accession Number")
-        )
+        acn = record.get("acn") or record.get("ACN") or record.get("Accession Number")
         if not acn:
             return None
 
         synopsis = (
-            record.get("synopsis")
-            or record.get("Synopsis")
-            or record.get("Report Synopsis")
-            or ""
+            record.get("synopsis") or record.get("Synopsis") or record.get("Report Synopsis") or ""
         )
         if not synopsis:
             # Try to extract from narrative
@@ -216,9 +200,7 @@ class ASRSIngestor(BaseIngestor):
         )
 
         narrative = (
-            record.get("narrative")
-            or record.get("Narrative")
-            or record.get("Report Narrative")
+            record.get("narrative") or record.get("Narrative") or record.get("Report Narrative")
         )
 
         primary_problem = (
@@ -228,9 +210,7 @@ class ASRSIngestor(BaseIngestor):
         )
 
         reporter_type = (
-            record.get("reporter_type")
-            or record.get("Reporter")
-            or record.get("Person Type")
+            record.get("reporter_type") or record.get("Reporter") or record.get("Person Type")
         )
 
         return IncidentReport(
