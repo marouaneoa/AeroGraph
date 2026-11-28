@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 from typing import Any, Protocol
 
-from aerograph.config import PROJECT_ROOT, get_settings
-from aerograph.graph.client import GraphClient, GraphIngestor
+from aerograph.config import DEFAULT_DATA_DIR, get_settings
+from aerograph.graph.client import GraphClient
 from aerograph.graph.linker import CrossDatasetLink
 from aerograph.models.domain import (
     CICTTCode,
@@ -26,7 +28,9 @@ from aerograph.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-DEFAULT_GRAPH_PATH = PROJECT_ROOT / "data" / "processed" / "knowledge_graph.json"
+DEFAULT_GRAPH_PATH = DEFAULT_DATA_DIR / "processed" / "knowledge_graph.json"
+SNAPSHOT_VERSION = 2
+CAUSAL_TYPES = frozenset({"ENABLES", "CONTRIBUTED_TO"})
 
 CICTT_LABELS: dict[str, str] = {
     "ARC": "Abnormal Runway Contact",
@@ -86,8 +90,6 @@ HFACS_LABELS: dict[str, tuple[int, str]] = {
 class GraphStore(Protocol):
     """Protocol for AeroGraph knowledge graph storage backends."""
 
-    def ingest_extraction_result(self, result: ExtractionResult) -> None: ...
-    def add_cross_dataset_links(self, links: list[CrossDatasetLink]) -> None: ...
     def get_stats(self) -> dict[str, Any]: ...
     def list_investigations(
         self,
@@ -100,7 +102,7 @@ class GraphStore(Protocol):
     ) -> list[dict[str, Any]]: ...
     def get_investigation(self, ntsb_id: str) -> dict[str, Any] | None: ...
     def get_causal_paths(
-        self, occurrence_code: str, max_depth: int = 3
+        self, occurrence_code: str, max_depth: int = 3, source_id: str | None = None
     ) -> list[dict[str, Any]]: ...
     def get_subgraph(self, center_id: str | None = None, limit: int = 60) -> dict[str, Any]: ...
     def get_searchable_documents(self) -> list[dict[str, Any]]: ...
@@ -133,7 +135,7 @@ class LocalGraphStore:
         self.evidence_spans: dict[str, dict[str, Any]] = {}
         # Edge list of dicts: {source_type, source_id, type, target_type, target_id, props}
         self.edges: list[dict[str, Any]] = []
-        self._edge_keys: set[tuple[str, str, str, str, str]] = set()
+        self._edge_keys: set[tuple[str, ...]] = set()
 
         if persist_path and persist_path.exists():
             self.load(persist_path)
@@ -152,30 +154,31 @@ class LocalGraphStore:
         target_id: str,
         props: dict[str, Any] | None = None,
     ) -> None:
-        key = (source_type, source_id, rel_type, target_type, target_id)
-        if key in self._edge_keys:
-            if props:
-                for edge in self.edges:
-                    if (
-                        edge["source_type"],
-                        edge["source_id"],
-                        edge["type"],
-                        edge["target_type"],
-                        edge["target_id"],
-                    ) == key:
-                        edge["props"].update(props)
-                        break
-            return
-        self._edge_keys.add(key)
-        self.edges.append(
-            {
-                "source_type": source_type,
-                "source_id": source_id,
-                "type": rel_type,
-                "target_type": target_type,
-                "target_id": target_id,
-                "props": props or {},
-            }
+        edge = {
+            "source_type": source_type,
+            "source_id": source_id,
+            "type": rel_type,
+            "target_type": target_type,
+            "target_id": target_id,
+            "props": props or {},
+        }
+        key = self._edge_key(edge)
+        if key not in self._edge_keys:
+            self._edge_keys.add(key)
+            self.edges.append(edge)
+
+    @staticmethod
+    def _edge_key(edge: dict[str, Any]) -> tuple[str, ...]:
+        props = edge["props"]
+        return (
+            edge["source_type"],
+            edge["source_id"],
+            edge["type"],
+            edge["target_type"],
+            edge["target_id"],
+            props.get("source_doc_id", ""),
+            props.get("document_version", ""),
+            *props.get("evidence_span_ids", []),
         )
 
     def ingest_extraction_result(self, result: ExtractionResult) -> None:
@@ -264,95 +267,72 @@ class LocalGraphStore:
                     factor.code.value,
                 )
 
-        span_ids: list[str] = []
-        for span in result.evidence_spans:
-            sid = self._stable_id("ev", span.source_doc_id, span.verbatim_quote)
-            self.evidence_spans[sid] = {
-                "span_id": sid,
-                "source_doc_id": span.source_doc_id,
-                "section": span.section or "",
-                "verbatim_quote": span.verbatim_quote,
-                "char_start": span.char_start,
-                "char_end": span.char_end,
-                "source": span.source.value,
-            }
-            span_ids.append(sid)
+        spans = {span.span_id: span for span in result.evidence_spans}
+        for span_id, span in spans.items():
+            self.evidence_spans[span_id] = {**span.model_dump(mode="json"), "span_id": span_id}
 
-        active_cids: list[str] = []
-        superseded_cids: list[str] = []
+        claim_ids_by_span: dict[str, str] = {}
+        revision_pairs: list[tuple[str, str]] = []
         src_type = "Investigation" if is_ntsb else "IncidentReport"
-        for idx, claim in enumerate(result.claims):
-            cid = self._stable_id("cl", result.source_id, claim.statement)
+        for claim in result.claims:
+            supports = [span_id for span_id in claim.evidence_span_ids if span_id in spans]
+            if not supports:
+                continue
+            cid = self._stable_id("cl", result.source_id, claim.statement, *supports)
             self.claims[cid] = {
+                **claim.model_dump(mode="json"),
                 "claim_id": cid,
-                "statement": claim.statement,
-                "status": claim.status.value,
-                "confidence": claim.confidence,
-                "valid_from": str(claim.valid_from) if claim.valid_from else None,
-                "valid_to": str(claim.valid_to) if claim.valid_to else None,
                 "source_doc_id": result.source_id,
             }
             if result.investigations or result.incident_reports:
                 self._add_edge(src_type, result.source_id, "HAS_CLAIM", "Claim", cid)
-            if span_ids:
-                sid = span_ids[min(idx, len(span_ids) - 1)]
-                self._add_edge("Claim", cid, "SUPPORTED_BY", "EvidenceSpan", sid)
-            if claim.status == ClaimStatus.SUPERSEDED:
-                superseded_cids.append(cid)
-            elif claim.status == ClaimStatus.ACTIVE:
-                active_cids.append(cid)
-
-        if superseded_cids and active_cids:
-            for old_cid in superseded_cids:
-                self._add_edge("Claim", old_cid, "SUPERSEDED_BY", "Claim", active_cids[0])
+            for span_id in supports:
+                self._add_edge("Claim", cid, "SUPPORTED_BY", "EvidenceSpan", span_id)
+                claim_ids_by_span[span_id] = cid
+            if claim.status == ClaimStatus.ACTIVE:
+                revision_pairs.extend(
+                    (superseded_id, cid) for superseded_id in claim.supersedes_span_ids
+                )
+        for span_id, new_claim_id in revision_pairs:
+            old_claim_id = claim_ids_by_span.get(span_id)
+            if old_claim_id and self.claims[old_claim_id]["status"] == ClaimStatus.SUPERSEDED:
+                self._add_edge("Claim", old_claim_id, "SUPERSEDED_BY", "Claim", new_claim_id)
 
         for triple in result.causal_triples:
-            pred = triple.predicate.upper()
-            if pred == "ENABLES":
+            evidence = triple.evidence
+            if (
+                triple.predicate.upper() in CAUSAL_TYPES
+                and triple.reviewed
+                and is_ntsb
+                and evidence is not None
+                and evidence.span_id in spans
+                and evidence.document_version
+            ):
                 self._add_edge(
-                    "HFACSFactor",
+                    triple.subject_type,
                     triple.subject_id,
-                    "ENABLES",
-                    "HFACSFactor",
+                    triple.predicate.upper(),
+                    triple.object_type,
                     triple.object_id,
-                    {"confidence": triple.confidence, "source_doc_id": result.source_id},
-                )
-            elif pred == "CONTRIBUTED_TO":
-                self._add_edge(
-                    "HFACSFactor",
-                    triple.subject_id,
-                    "CONTRIBUTED_TO",
-                    "OccurrenceCategory",
-                    triple.object_id,
-                    {"confidence": triple.confidence, "source_doc_id": result.source_id},
-                )
-            elif pred == "PRECURSOR_FOR":
-                self._add_edge(
-                    "IncidentReport",
-                    triple.subject_id,
-                    "PRECURSOR_FOR",
-                    "OccurrenceCategory",
-                    triple.object_id,
-                    {"score": triple.confidence},
+                    {
+                        "source_doc_id": result.source_id,
+                        "document_version": evidence.document_version,
+                        "evidence_span_ids": [evidence.span_id],
+                    },
                 )
 
     def add_cross_dataset_links(self, links: list[CrossDatasetLink]) -> None:
-        """Persist cross-dataset PRECURSOR_FOR links in the local graph."""
-        for lnk in links:
-            self._add_edge(
-                "IncidentReport",
-                lnk.asrs_acn,
-                "PRECURSOR_FOR",
-                "OccurrenceCategory",
-                lnk.target_cictt_code,
-                {
-                    "score": lnk.combined_score,
-                    "shared_hfacs": lnk.shared_hfacs,
-                    "shared_phases": lnk.shared_phases,
-                    "linked_ntsb_ids": lnk.linked_ntsb_ids,
-                    "explanation": lnk.explanation,
-                },
-            )
+        """Record similarity candidates without adding a causal assertion."""
+        for link in links:
+            for ntsb_id in link.linked_ntsb_ids:
+                self._add_edge(
+                    "IncidentReport",
+                    link.asrs_acn,
+                    "RELATED_REPORT",
+                    "Investigation",
+                    ntsb_id,
+                    {"score": link.combined_score, "occurrence_code": link.target_cictt_code},
+                )
 
     def get_stats(self) -> dict[str, Any]:
         """Compute aggregate statistics of the knowledge graph."""
@@ -390,7 +370,7 @@ class LocalGraphStore:
         items: list[dict[str, Any]] = []
         ordered_ids = sorted(
             self.investigations,
-            key=lambda k: self.investigations[k]["event_date"],
+            key=lambda k: (self.investigations[k]["event_date"], k),
             reverse=True,
         )
         for ntsb_id in ordered_ids:
@@ -434,8 +414,9 @@ class LocalGraphStore:
                 if e["source_id"] == ntsb_id and e["type"] == "OCCURRED_IN_PHASE"
             }
         )
-        evidence = [ev for ev in self.evidence_spans.values() if ev["source_doc_id"] == ntsb_id]
-        claims = [c for c in self.claims.values() if c.get("source_doc_id") == ntsb_id]
+        context = self.get_causal_context_for_docs([ntsb_id], max_hops=0)
+        evidence = context["evidence_spans"]
+        claims = context["claims"]
         return {
             **inv,
             "occurrence_categories": occs,
@@ -445,133 +426,113 @@ class LocalGraphStore:
             "claims": claims,
         }
 
-    def get_causal_paths(self, occurrence_code: str, max_depth: int = 3) -> list[dict[str, Any]]:
-        """Traverse multi-hop HFACS ENABLES -> CONTRIBUTED_TO -> OccurrenceCategory paths."""
-        # Direct contributors to target occurrence category
-        direct_hfacs = {
-            e["source_id"]
-            for e in self.edges
-            if e["type"] == "CONTRIBUTED_TO" and e["target_id"] == occurrence_code
-        }
+    def get_causal_paths(
+        self, occurrence_code: str, max_depth: int = 3, source_id: str | None = None
+    ) -> list[dict[str, Any]]:
+        """Traverse reviewed causal assertions within the same case and version."""
+        if max_depth < 1:
+            return []
+        by_scope: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        for edge in self.edges:
+            props = edge["props"]
+            doc = props.get("source_doc_id")
+            version = props.get("document_version")
+            evidence = props.get("evidence_span_ids", [])
+            if (
+                edge["type"] in CAUSAL_TYPES
+                and doc
+                and version
+                and (source_id is None or source_id == doc)
+                and evidence
+                and all(
+                    (span := self.evidence_spans.get(span_id)) is not None
+                    and span["source_doc_id"] == doc
+                    and span["document_version"] == version
+                    for span_id in evidence
+                )
+            ):
+                by_scope.setdefault((doc, version), []).append(edge)
 
-        enables_reverse: dict[str, list[str]] = {}
-        for e in self.edges:
-            if e["type"] == "ENABLES":
-                enables_reverse.setdefault(e["target_id"], []).append(e["source_id"])
-
-        paths: list[dict[str, Any]] = []
-        seen_chains: set[tuple[str, ...]] = set()
-
-        def dfs(curr: str, chain: list[str], depth: int) -> None:
-            parents = enables_reverse.get(curr, [])
-            if not parents or depth >= max_depth:
-                full = tuple(chain)
-                if full not in seen_chains:
-                    seen_chains.add(full)
-                    paths.append(self._format_causal_path(list(full), occurrence_code))
-                return
-            for parent in sorted(set(parents)):
-                if parent not in chain:
-                    dfs(parent, [parent, *chain], depth + 1)
-
-        for leaf in sorted(direct_hfacs):
-            dfs(leaf, [leaf], 1)
-
-        # Sort longer multi-tier chains first
-        paths.sort(key=lambda p: len(p["hfacs_chain"]), reverse=True)
-        return paths
-
-    def _format_causal_path(self, hfacs_codes: list[str], occurrence_code: str) -> dict[str, Any]:
-        """Format a causal chain with human-readable labels, investigations, and precursors."""
-        chain_nodes = [
-            self.hfacs_factors.get(code, {"code": code, "level": 1, "label": code})
-            for code in hfacs_codes
-        ]
-        supporting_ntsb = sorted(
-            {
-                e["source_id"]
-                for e in self.edges
-                if e["type"] == "CLASSIFIED_AS" and e["target_id"] == occurrence_code
-            }
-        )
-        precursor_asrs = sorted(
-            {
-                e["source_id"]
-                for e in self.edges
-                if e["type"] == "PRECURSOR_FOR" and e["target_id"] == occurrence_code
-            }
-        )
-        return {
-            "target_code": occurrence_code,
-            "target_description": CICTT_LABELS.get(occurrence_code, occurrence_code),
-            "hfacs_chain": chain_nodes,
-            "supporting_investigations": supporting_ntsb[:10],
-            "precursor_incidents": precursor_asrs[:10],
-        }
+        paths = []
+        for (doc, version), edges in by_scope.items():
+            predecessors: dict[str, list[dict[str, Any]]] = {}
+            for edge in edges:
+                if edge["type"] == "ENABLES":
+                    predecessors.setdefault(edge["target_id"], []).append(edge)
+            pending = [
+                ([edge["source_id"]], edge["props"]["evidence_span_ids"])
+                for edge in edges
+                if edge["type"] == "CONTRIBUTED_TO" and edge["target_id"] == occurrence_code
+            ]
+            while pending:
+                chain, evidence = pending.pop()
+                paths.append(
+                    {
+                        "source_id": doc,
+                        "document_version": version,
+                        "target_code": occurrence_code,
+                        "target_description": CICTT_LABELS.get(occurrence_code, occurrence_code),
+                        "hfacs_chain": [self.hfacs_factors[code] for code in chain],
+                        "evidence_span_ids": list(dict.fromkeys(evidence)),
+                    }
+                )
+                if len(chain) < max_depth:
+                    for edge in predecessors.get(chain[0], []):
+                        if edge["source_id"] not in chain:
+                            pending.append(
+                                (
+                                    [edge["source_id"], *chain],
+                                    [*edge["props"]["evidence_span_ids"], *evidence],
+                                )
+                            )
+        return sort_paths(paths)
 
     def get_subgraph(self, center_id: str | None = None, limit: int = 80) -> dict[str, Any]:
-        """Export nodes and edges formatted for visual graph explorers (Cytoscape.js)."""
+        """Export graph data with causal assertions scoped to a selected case."""
         nodes: dict[str, dict[str, Any]] = {}
-        edges_out: list[dict[str, Any]] = []
-
-        if center_id and center_id in self.investigations:
-            inv = self.investigations[center_id]
-            nodes[center_id] = {
-                "id": center_id,
-                "label": center_id,
-                "type": "Investigation",
-                "data": inv,
-            }
-            relevant_edges = [e for e in self.edges if e["source_id"] == center_id]
-            occ_codes = {e["target_id"] for e in relevant_edges if e["type"] == "CLASSIFIED_AS"}
-            hfacs_codes = {e["target_id"] for e in relevant_edges if e["type"] == "EXHIBITS_FACTOR"}
-            for e in self.edges:
-                is_enables = e["type"] == "ENABLES" and (
-                    e["source_id"] in hfacs_codes or e["target_id"] in hfacs_codes
-                )
-                is_contrib = (
-                    e["type"] == "CONTRIBUTED_TO"
-                    and e["target_id"] in occ_codes
-                    and e["source_id"] in hfacs_codes
-                )
-                is_precursor = e["type"] == "PRECURSOR_FOR" and e["target_id"] in occ_codes
-                if e["source_id"] == center_id or is_enables or is_contrib or is_precursor:
-                    edges_out.append(e)
-        elif center_id and center_id in self.occurrences:
-            occ = self.occurrences[center_id]
-            nodes[center_id] = {
-                "id": center_id,
-                "label": f"{center_id}: {occ.get('description', '')}",
-                "type": "OccurrenceCategory",
-                "data": occ,
-            }
-            edges_out = [
-                e for e in self.edges if e["target_id"] == center_id or e["type"] == "ENABLES"
+        if center_id in self.investigations:
+            assert center_id is not None
+            self._ensure_visual_node(nodes, "Investigation", center_id)
+            edges = [
+                edge
+                for edge in self.edges
+                if edge["source_id"] == center_id
+                or edge["props"].get("source_doc_id") == center_id
+                or (edge["type"] == "RELATED_REPORT" and edge["target_id"] == center_id)
+            ]
+        elif center_id in self.incident_reports:
+            assert center_id is not None
+            self._ensure_visual_node(nodes, "IncidentReport", center_id)
+            edges = [edge for edge in self.edges if edge["source_id"] == center_id]
+        elif center_id in self.occurrences:
+            assert center_id is not None
+            self._ensure_visual_node(nodes, "OccurrenceCategory", center_id)
+            edges = [
+                edge
+                for edge in self.edges
+                if edge["target_id"] == center_id and edge["type"] == "CLASSIFIED_AS"
+            ]
+        elif center_id is None:
+            edges = [
+                edge for edge in self.edges if edge["type"] in {"CLASSIFIED_AS", "RELATED_REPORT"}
             ]
         else:
-            # Default: major Part 121/135 subgraph
-            edges_out = [
-                e
-                for e in self.edges
-                if e["type"] in ("CLASSIFIED_AS", "ENABLES", "CONTRIBUTED_TO", "PRECURSOR_FOR")
-            ]
-
-        edges_out = edges_out[:limit]
-        for e in edges_out:
-            self._ensure_visual_node(nodes, e["source_type"], e["source_id"])
-            self._ensure_visual_node(nodes, e["target_type"], e["target_id"])
-
+            edges = []
+        edges = sorted(edges, key=self._edge_key)[:limit]
+        for edge in edges:
+            self._ensure_visual_node(nodes, edge["source_type"], edge["source_id"])
+            self._ensure_visual_node(nodes, edge["target_type"], edge["target_id"])
         return {
             "nodes": list(nodes.values()),
             "edges": [
                 {
-                    "id": f"{e['source_id']}_{e['type']}_{e['target_id']}",
-                    "source": e["source_id"],
-                    "target": e["target_id"],
-                    "type": e["type"],
-                    "props": e.get("props", {}),
+                    "id": self._stable_id("edge", *self._edge_key(edge)),
+                    "source": edge["source_id"],
+                    "target": edge["target_id"],
+                    "type": edge["type"],
+                    "props": edge["props"],
                 }
-                for e in edges_out
+                for edge in edges
             ],
         }
 
@@ -631,72 +592,55 @@ class LocalGraphStore:
                     "evidence_spans": spans,
                 }
             )
-        return docs
+        return sorted(docs, key=lambda doc: doc["doc_id"])
 
     def get_causal_context_for_docs(self, doc_ids: list[str], max_hops: int = 3) -> dict[str, Any]:
-        """Collect 2-to-3-hop causal paths, active/superseded claims, and evidence spans."""
-        occurrences: set[str] = set()
-        hfacs_factors: set[str] = set()
-        claims: list[dict[str, Any]] = []
-        evidence_spans: list[dict[str, Any]] = []
-        precursor_links: list[dict[str, Any]] = []
-        superseded_pairs: list[dict[str, Any]] = []
-
         doc_set = set(doc_ids)
-        for e in self.edges:
-            if e["source_id"] in doc_set:
-                if e["type"] in ("CLASSIFIED_AS", "PRECURSOR_FOR"):
-                    occurrences.add(e["target_id"])
-                if e["type"] == "EXHIBITS_FACTOR":
-                    hfacs_factors.add(e["target_id"])
-                if e["type"] == "PRECURSOR_FOR":
-                    precursor_links.append(e)
-
-        for claim in self.claims.values():
-            if claim.get("source_doc_id") in doc_set:
-                claims.append(claim)
-                if claim.get("status") == ClaimStatus.SUPERSEDED.value:
-                    for e in self.edges:
-                        if e["type"] == "SUPERSEDED_BY" and e["source_id"] == claim["claim_id"]:
-                            superseded_pairs.append(
-                                {
-                                    "superseded_claim": claim["statement"],
-                                    "active_claim": self.claims.get(e["target_id"], {}).get(
-                                        "statement", ""
-                                    ),
-                                }
-                            )
-
-        for ev in self.evidence_spans.values():
-            if ev["source_doc_id"] in doc_set:
-                evidence_spans.append(ev)
-
-        causal_paths: list[dict[str, Any]] = []
-        for occ in sorted(occurrences):
-            causal_paths.extend(self.get_causal_paths(occ, max_depth=max_hops))
-
-        # Include precursor ASRS reports linked to matched occurrence categories
-        for e in self.edges:
-            if e["type"] == "PRECURSOR_FOR" and e["target_id"] in occurrences:
-                precursor_links.append(e)
-
+        classified = {
+            (edge["source_id"], edge["target_id"])
+            for edge in self.edges
+            if edge["type"] == "CLASSIFIED_AS" and edge["source_id"] in doc_set
+        }
+        claims = [claim for claim in self.claims.values() if claim["source_doc_id"] in doc_set]
+        evidence = [
+            span for span in self.evidence_spans.values() if span["source_doc_id"] in doc_set
+        ]
+        pairs = [
+            {
+                "superseded_claim": self.claims[edge["source_id"]],
+                "active_claim": self.claims[edge["target_id"]],
+            }
+            for edge in self.edges
+            if edge["type"] == "SUPERSEDED_BY"
+            and self.claims[edge["source_id"]]["source_doc_id"] in doc_set
+        ]
+        related = [
+            edge
+            for edge in self.edges
+            if edge["type"] == "RELATED_REPORT" and edge["target_id"] in doc_set
+        ]
         return {
-            "occurrences": sorted(occurrences),
-            "hfacs_factors": [
-                self.hfacs_factors[h] for h in sorted(hfacs_factors) if h in self.hfacs_factors
-            ],
-            "causal_paths": causal_paths,
-            "claims": claims,
-            "superseded_revisions": superseded_pairs,
-            "evidence_spans": evidence_spans,
-            "precursor_links": precursor_links[:10],
+            "occurrences": sorted({code for _, code in classified}),
+            "causal_paths": sort_paths(
+                [
+                    path
+                    for doc, code in sorted(classified)
+                    for path in self.get_causal_paths(code, max_hops, source_id=doc)
+                ]
+            ),
+            "claims": sorted(claims, key=lambda claim: claim["claim_id"]),
+            "superseded_revisions": sorted(
+                pairs, key=lambda pair: pair["active_claim"]["claim_id"]
+            ),
+            "evidence_spans": sorted(evidence, key=lambda span: span["span_id"]),
+            "related_reports": sorted(
+                related, key=lambda e: (-e["props"]["score"], e["source_id"])
+            ),
         }
 
-    def save(self, path: Path | None = None) -> Path:
-        """Persist local knowledge graph state to JSON."""
-        target = path or self.persist_path or DEFAULT_GRAPH_PATH
-        target.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            "schema_version": SNAPSHOT_VERSION,
             "investigations": self.investigations,
             "incident_reports": self.incident_reports,
             "aircraft": self.aircraft,
@@ -704,92 +648,184 @@ class LocalGraphStore:
             "evidence_spans": self.evidence_spans,
             "edges": self.edges,
         }
-        target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        logger.info(f"Persisted knowledge graph to {target}")
+
+    def save(self, path: Path | None = None) -> Path:
+        target = path or self.persist_path or graph_path()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=target.parent, delete=False
+        ) as output:
+            staged = Path(output.name)
+            try:
+                json.dump(self.snapshot(), output, ensure_ascii=False, sort_keys=True)
+                output.close()
+                os.replace(staged, target)
+            finally:
+                staged.unlink(missing_ok=True)
+        self.persist_path = target
         return target
 
+    def load_snapshot(self, data: dict[str, Any]) -> None:
+        if data.get("schema_version") != SNAPSHOT_VERSION:
+            raise ValueError("Graph snapshot uses an outdated schema. Rebuild the graph.")
+        self.investigations = data["investigations"]
+        self.incident_reports = data["incident_reports"]
+        self.aircraft = data["aircraft"]
+        self.claims = data["claims"]
+        self.evidence_spans = data["evidence_spans"]
+        self.edges = data["edges"]
+        self._edge_keys = {self._edge_key(edge) for edge in self.edges}
+
     def load(self, path: Path) -> None:
-        """Load persisted local knowledge graph from JSON."""
-        data = json.loads(path.read_text(encoding="utf-8"))
-        self.investigations = data.get("investigations", {})
-        self.incident_reports = data.get("incident_reports", {})
-        self.aircraft = data.get("aircraft", {})
-        self.claims = data.get("claims", {})
-        self.evidence_spans = data.get("evidence_spans", {})
-        self.edges = data.get("edges", [])
-        self._edge_keys = {
-            (
-                e["source_type"],
-                e["source_id"],
-                e["type"],
-                e["target_type"],
-                e["target_id"],
-            )
-            for e in self.edges
-        }
-        logger.info(
-            f"Loaded local knowledge graph from {path}: "
-            f"{len(self.investigations)} investigations, "
-            f"{len(self.incident_reports)} incident reports, "
-            f"{len(self.edges)} edges"
-        )
+        self.load_snapshot(json.loads(path.read_text(encoding="utf-8")))
+
+
+def sort_paths(paths: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(
+        paths,
+        key=lambda p: (
+            -len(p["hfacs_chain"]),
+            p["source_id"],
+            p["target_code"],
+            [node["code"] for node in p["hfacs_chain"]],
+            p["evidence_span_ids"],
+        ),
+    )
+
+
+def graph_path() -> Path:
+    return get_settings().ingestion.processed_data_dir / "knowledge_graph.json"
+
+
+NODE_TYPES = {
+    "Investigation": "investigations",
+    "IncidentReport": "incident_reports",
+    "Aircraft": "aircraft",
+    "Claim": "claims",
+    "EvidenceSpan": "evidence_spans",
+    "OccurrenceCategory": "occurrences",
+    "HFACSFactor": "hfacs_factors",
+    "FlightPhase": "flight_phases",
+}
+EDGE_TYPES = frozenset(
+    {
+        "INVOLVED_AIRCRAFT",
+        "OCCURRED_IN_PHASE",
+        "CLASSIFIED_AS",
+        "EXHIBITS_FACTOR",
+        "HAS_CLAIM",
+        "SUPPORTED_BY",
+        "SUPERSEDED_BY",
+        "RELATED_REPORT",
+        *CAUSAL_TYPES,
+    }
+)
 
 
 class Neo4jGraphStore:
-    """Neo4j-backed Knowledge Graph store implementing GraphStore."""
+    """Persist the validated graph as typed Neo4j nodes and relationships."""
 
     def __init__(self, client: GraphClient | None = None) -> None:
         self.client = client or GraphClient()
-        self.ingestor = GraphIngestor(self.client)
 
     def initialize(self) -> None:
-        """Create constraints, vector index, and seed taxonomy reference nodes."""
-        self.client.setup_constraints()
-        self.client.setup_vector_index()
-        self.client.seed_taxonomy_nodes()
+        self.client.run_write(
+            "CREATE CONSTRAINT aerograph_corpus_key IF NOT EXISTS "
+            "FOR (c:AeroGraphCorpus) REQUIRE c.key IS UNIQUE"
+        )
+        self.client.run_write(
+            "CREATE CONSTRAINT aerograph_node_identifier IF NOT EXISTS "
+            "FOR (n:AeroGraphNode) REQUIRE (n.kind, n.identifier) IS UNIQUE"
+        )
 
-    def ingest_extraction_result(self, result: ExtractionResult) -> None:
-        self.ingestor.ingest_extraction_result(result)
+    def replace(self, store: LocalGraphStore) -> None:
+        from neo4j import ManagedTransaction
 
-    def add_cross_dataset_links(self, links: list[CrossDatasetLink]) -> None:
-        for lnk in links:
-            self.ingestor.link_precursor(
-                asrs_acn=lnk.asrs_acn,
-                cictt_code=lnk.target_cictt_code,
-                score=lnk.combined_score,
-                explanation=lnk.explanation,
+        def write(tx: ManagedTransaction) -> None:
+            # Acquire a common write lock so concurrent initializers cannot interleave.
+            tx.run(
+                "MERGE (c:AeroGraphCorpus {key: 'portfolio'}) SET c.schema_version = $version",
+                version=SNAPSHOT_VERSION,
+            ).consume()
+            tx.run("MATCH (n:AeroGraphNode) DETACH DELETE n").consume()
+            for kind, attr in NODE_TYPES.items():
+                records = getattr(store, attr)
+                tx.run(
+                    f"UNWIND $rows AS row CREATE (n:AeroGraphNode:{kind}) "
+                    "SET n = row.props, n.kind = $kind, n.identifier = row.id",
+                    rows=[{"id": key, "props": value} for key, value in records.items()],
+                    kind=kind,
+                ).consume()
+            for edge_type in sorted({edge["type"] for edge in store.edges}):
+                if edge_type not in EDGE_TYPES:
+                    raise ValueError(f"Unsupported graph relationship {edge_type}")
+                tx.run(
+                    "UNWIND $edges AS row "
+                    "MATCH (a:AeroGraphNode {kind: row.source_type, identifier: row.source_id}) "
+                    "MATCH (b:AeroGraphNode {kind: row.target_type, identifier: row.target_id}) "
+                    f"CREATE (a)-[r:{edge_type}]->(b) SET r = row.props",
+                    edges=[e for e in store.edges if e["type"] == edge_type],
+                ).consume()
+
+        self.initialize()
+        with self.client.session() as session:
+            session.execute_write(write)
+
+    def is_ready(self) -> bool:
+        return bool(
+            self.client.run_query(
+                "MATCH (c:AeroGraphCorpus {key: 'portfolio', schema_version: $version}) "
+                "RETURN c.key",
+                {"version": SNAPSHOT_VERSION},
             )
+        )
+
+    def _projection(self) -> LocalGraphStore:
+        """Read the current corpus and reuse the local store's presentation contract."""
+        rows = self.client.run_query(
+            """
+            MATCH (c:AeroGraphCorpus {key: 'portfolio', schema_version: $version})
+            RETURN collect {
+                MATCH (n:AeroGraphNode)
+                RETURN properties(n) AS node
+                ORDER BY n.kind, n.identifier
+            } AS nodes,
+            collect {
+                MATCH (a:AeroGraphNode)-[r]->(b:AeroGraphNode)
+                RETURN {source_type: a.kind, source_id: a.identifier, type: type(r),
+                        target_type: b.kind, target_id: b.identifier, props: properties(r)} AS edge
+            } AS edges
+            """,
+            {"version": SNAPSHOT_VERSION},
+        )
+        view = LocalGraphStore()
+        if not rows:
+            return view
+        for item in rows[0]["nodes"]:
+            item = dict(item)
+            kind, key = item.pop("kind"), item.pop("identifier")
+            # Neo4j removes null properties. Restore nullable wire fields for parity.
+            if kind == "EvidenceSpan":
+                for field in (
+                    "section",
+                    "page",
+                    "char_start",
+                    "char_end",
+                    "source_url",
+                    "document_version",
+                ):
+                    item.setdefault(field, None)
+            elif kind == "Claim":
+                for field in ("valid_from", "valid_to", "confidence", "source_investigation_id"):
+                    item.setdefault(field, None)
+            elif kind == "IncidentReport":
+                item.setdefault("date", None)
+            getattr(view, NODE_TYPES[kind])[key] = item
+        view.edges = sorted(rows[0]["edges"], key=view._edge_key)
+        return view
 
     def get_stats(self) -> dict[str, Any]:
-        counts = self.client.run_query(
-            """
-            RETURN
-                count { (:Investigation) } AS total_investigations,
-                count { (:IncidentReport) } AS total_incident_reports,
-                count { (:Aircraft) } AS total_aircraft,
-                count { (:Claim) } AS total_claims,
-                count { (:EvidenceSpan) } AS total_evidence_spans,
-                count { ()-[r]->() } AS total_relationships
-            """
-        )
-        row = counts[0] if counts else {}
-        occ_rows = self.client.run_query(
-            "MATCH (:Investigation)-[:CLASSIFIED_AS]->(o:OccurrenceCategory) "
-            "RETURN o.cictt_code AS code, count(*) AS cnt"
-        )
-        sev_rows = self.client.run_query(
-            "MATCH (i:Investigation) RETURN i.severity AS sev, count(*) AS cnt"
-        )
-        return {
-            "total_investigations": row.get("total_investigations", 0),
-            "total_incident_reports": row.get("total_incident_reports", 0),
-            "total_aircraft": row.get("total_aircraft", 0),
-            "total_claims": row.get("total_claims", 0),
-            "total_evidence_spans": row.get("total_evidence_spans", 0),
-            "total_relationships": row.get("total_relationships", 0),
-            "occurrence_distribution": {r["code"]: r["cnt"] for r in occ_rows},
-            "severity_distribution": {r["sev"]: r["cnt"] for r in sev_rows},
-        }
+        return self._projection().get_stats()
 
     def list_investigations(
         self,
@@ -800,228 +836,136 @@ class Neo4jGraphStore:
         limit: int = 50,
         offset: int = 0,
     ) -> list[dict[str, Any]]:
-        where_clauses: list[str] = []
-        params: dict[str, Any] = {"limit": limit, "offset": offset}
-        if severity:
-            where_clauses.append("i.severity = $severity")
-            params["severity"] = severity.value
-        if start_date:
-            where_clauses.append("toString(i.event_date) >= $start_date")
-            params["start_date"] = start_date
-        if end_date:
-            where_clauses.append("toString(i.event_date) <= $end_date")
-            params["end_date"] = end_date
-        if occurrence:
-            where_clauses.append(
-                "EXISTS { MATCH (i)-[:CLASSIFIED_AS]->(:OccurrenceCategory {cictt_code: $occ}) }"
-            )
-            params["occ"] = occurrence.value
-
-        where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
-        rows = self.client.run_query(
-            f"""
-            MATCH (i:Investigation)
-            {where_sql}
-            OPTIONAL MATCH (i)-[:CLASSIFIED_AS]->(o:OccurrenceCategory)
-            OPTIONAL MATCH (i)-[:EXHIBITS_FACTOR]->(h:HFACSFactor)
-            RETURN i.ntsb_id AS ntsb_id,
-                   toString(i.event_date) AS event_date,
-                   i.location AS location,
-                   i.severity AS severity,
-                   i.probable_cause_text AS probable_cause_text,
-                   collect(DISTINCT o.cictt_code) AS occurrence_categories,
-                   collect(DISTINCT h.code) AS hfacs_factors
-            ORDER BY i.event_date DESC
-            SKIP $offset LIMIT $limit
-            """,
-            params,
+        return self._projection().list_investigations(
+            severity, occurrence, start_date, end_date, limit, offset
         )
-        return rows
 
     def get_investigation(self, ntsb_id: str) -> dict[str, Any] | None:
-        rows = self.client.run_query(
-            """
-            MATCH (i:Investigation {ntsb_id: $ntsb_id})
-            OPTIONAL MATCH (i)-[:CLASSIFIED_AS]->(o:OccurrenceCategory)
-            OPTIONAL MATCH (i)-[:EXHIBITS_FACTOR]->(h:HFACSFactor)
-            OPTIONAL MATCH (i)-[:OCCURRED_IN_PHASE]->(fp:FlightPhase)
-            OPTIONAL MATCH (i)-[:HAS_CLAIM]->(c:Claim)-[:SUPPORTED_BY]->(e:EvidenceSpan)
-            RETURN i.ntsb_id AS ntsb_id,
-                   toString(i.event_date) AS event_date,
-                   i.location AS location,
-                   i.severity AS severity,
-                   i.probable_cause_text AS probable_cause_text,
-                   i.report_url AS report_url,
-                   i.report_status AS report_status,
-                   i.far_part AS far_part,
-                   collect(DISTINCT o.cictt_code) AS occurrence_categories,
-                   collect(DISTINCT h.code) AS hfacs_factors,
-                   collect(DISTINCT fp.adrep_phase) AS flight_phases,
-                   collect(DISTINCT {
-                       source_doc_id: e.source_doc_id,
-                       section: e.section,
-                       verbatim_quote: e.verbatim_quote
-                   }) AS evidence_spans
-            """,
-            {"ntsb_id": ntsb_id},
-        )
-        return rows[0] if rows else None
-
-    def get_causal_paths(self, occurrence_code: str, max_depth: int = 3) -> list[dict[str, Any]]:
-        rows = self.client.run_query(
-            f"""
-            MATCH path = (h1:HFACSFactor)-[:ENABLES*0..{max_depth - 1}]->(h2:HFACSFactor)
-                         -[:CONTRIBUTED_TO]->(o:OccurrenceCategory {{cictt_code: $code}})
-            RETURN [
-                n IN nodes(path)[0..-1] |
-                {{code: n.code, level: n.level, label: n.label}}
-            ] AS hfacs_chain,
-                   o.cictt_code AS target_code,
-                   o.description AS target_description
-            """,
-            {"code": occurrence_code},
-        )
-        return rows
+        return self._projection().get_investigation(ntsb_id)
 
     def get_subgraph(self, center_id: str | None = None, limit: int = 80) -> dict[str, Any]:
-        rows = self.client.run_query(
-            """
-            MATCH (a)-[r]->(b)
-            WHERE $center IS NULL OR a.ntsb_id = $center OR b.cictt_code = $center
-            RETURN labels(a)[0] AS source_type,
-                   coalesce(a.ntsb_id, a.asrs_acn, a.code, a.cictt_code) AS source_id,
-                   type(r) AS type,
-                   labels(b)[0] AS target_type,
-                   coalesce(b.ntsb_id, b.asrs_acn, b.code, b.cictt_code) AS target_id
-            LIMIT $limit
-            """,
-            {"center": center_id, "limit": limit},
-        )
-        nodes: dict[str, dict[str, Any]] = {}
-        edges = []
-        for row in rows:
-            sid, tid = row["source_id"], row["target_id"]
-            if sid and tid:
-                nodes.setdefault(
-                    sid, {"id": sid, "label": sid, "type": row["source_type"], "data": {}}
-                )
-                nodes.setdefault(
-                    tid, {"id": tid, "label": tid, "type": row["target_type"], "data": {}}
-                )
-                edges.append(
-                    {
-                        "id": f"{sid}_{row['type']}_{tid}",
-                        "source": sid,
-                        "target": tid,
-                        "type": row["type"],
-                        "props": {},
-                    }
-                )
-        return {"nodes": list(nodes.values()), "edges": edges}
+        return self._projection().get_subgraph(center_id, limit)
 
     def get_searchable_documents(self) -> list[dict[str, Any]]:
-        rows = self.client.run_query(
-            """
-            MATCH (i:Investigation)
-            OPTIONAL MATCH (i)-[:HAS_CLAIM]->(:Claim)-[:SUPPORTED_BY]->(e:EvidenceSpan)
-            RETURN i.ntsb_id AS doc_id, 'ntsb' AS source_type,
-                   coalesce(i.probable_cause_text, '') AS text,
-                   properties(i) AS metadata,
-                   collect(properties(e)) AS evidence_spans
-            UNION ALL
-            MATCH (r:IncidentReport)
-            OPTIONAL MATCH (r)-[:HAS_CLAIM]->(:Claim)-[:SUPPORTED_BY]->(e:EvidenceSpan)
-            RETURN r.asrs_acn AS doc_id, 'asrs' AS source_type,
-                   coalesce(r.synopsis, '') + ' ' + coalesce(r.narrative, '') AS text,
-                   properties(r) AS metadata,
-                   collect(properties(e)) AS evidence_spans
-            """
+        return self._projection().get_searchable_documents()
+
+    def get_causal_paths(
+        self, occurrence_code: str, max_depth: int = 3, source_id: str | None = None
+    ) -> list[dict[str, Any]]:
+        if max_depth < 1:
+            return []
+        hops = min(max_depth, 4) - 1
+        paths = self.client.run_query(
+            f"""
+            MATCH p = (:AeroGraphNode:HFACSFactor)-[:ENABLES*0..{hops}]->
+                (:AeroGraphNode:HFACSFactor)-[last:CONTRIBUTED_TO]->
+                (o:AeroGraphNode:OccurrenceCategory {{cictt_code: $code}})
+            WHERE last.source_doc_id IS NOT NULL AND last.document_version IS NOT NULL
+              AND ($source_id IS NULL OR last.source_doc_id = $source_id)
+              AND all(r IN relationships(p) WHERE
+                r.source_doc_id = last.source_doc_id AND r.document_version = last.document_version
+                AND size(r.evidence_span_ids) > 0
+                AND all(span_id IN r.evidence_span_ids WHERE EXISTS {{
+                    MATCH (e:AeroGraphNode:EvidenceSpan {{span_id: span_id}})
+                    WHERE e.source_doc_id = last.source_doc_id
+                      AND e.document_version = last.document_version
+                }})
+              )
+            RETURN last.source_doc_id AS source_id, last.document_version AS document_version,
+                   o.cictt_code AS target_code, o.description AS target_description,
+                   [n IN nodes(p)[0..-1] | {{code: n.code, level: n.level, label: n.label}}]
+                   AS hfacs_chain,
+                   reduce(ids = [], r IN relationships(p) | ids + r.evidence_span_ids)
+                   AS evidence_span_ids
+            """,
+            {"code": occurrence_code, "source_id": source_id},
         )
-        return rows
+        for path in paths:
+            path["evidence_span_ids"] = list(dict.fromkeys(path["evidence_span_ids"]))
+        return sort_paths(paths)
 
     def get_causal_context_for_docs(self, doc_ids: list[str], max_hops: int = 3) -> dict[str, Any]:
-        occ_rows = self.client.run_query(
-            """
-            MATCH (n)-[:CLASSIFIED_AS|PRECURSOR_FOR]->(o:OccurrenceCategory)
-            WHERE n.ntsb_id IN $ids OR n.asrs_acn IN $ids
-            RETURN DISTINCT o.cictt_code AS code
-            """,
-            {"ids": doc_ids},
-        )
-        occurrences = [r["code"] for r in occ_rows]
-        causal_paths: list[dict[str, Any]] = []
-        for occ in occurrences:
-            causal_paths.extend(self.get_causal_paths(occ, max_depth=max_hops))
-        ev_rows = self.client.run_query(
-            "MATCH (e:EvidenceSpan) WHERE e.source_doc_id IN $ids RETURN properties(e) AS ev",
-            {"ids": doc_ids},
-        )
-        return {
-            "occurrences": occurrences,
-            "hfacs_factors": [],
-            "causal_paths": causal_paths,
-            "claims": [],
-            "superseded_revisions": [],
-            "evidence_spans": [r["ev"] for r in ev_rows],
-            "precursor_links": [],
+        view = self._projection()
+        context = view.get_causal_context_for_docs(doc_ids, max_hops=0)
+        occurrences = {
+            (edge["source_id"], edge["target_id"])
+            for edge in view.edges
+            if edge["type"] == "CLASSIFIED_AS" and edge["source_id"] in doc_ids
         }
+        available = {span["span_id"] for span in context["evidence_spans"]}
+        context["causal_paths"] = sort_paths(
+            [
+                path
+                for doc, code in sorted(occurrences)
+                for path in self.get_causal_paths(code, max_hops, source_id=doc)
+                if set(path["evidence_span_ids"]) <= available
+            ]
+        )
+        return context
+
+
+def build_graph(
+    store: GraphStore,
+    source: str = "all",
+    start_year: int = 2010,
+    end_year: int = 2025,
+    persist_path: Path | None = None,
+) -> tuple[GraphStore, dict[str, Any]]:
+    """Validate and publish the selected corpus, keeping the previous snapshot on errors."""
+    from aerograph.graph.linker import CrossDatasetLinker
+    from aerograph.ingestion.corpus import release_extractions
+    from aerograph.ontology.validator import OntologyManager
+
+    if source not in {"all", "ntsb", "asrs"} or start_year > end_year:
+        raise ValueError("Choose a valid source and an ordered year range.")
+    sources = ["ntsb", "asrs"] if source == "all" else [source]
+    validator = OntologyManager()
+    snapshot = LocalGraphStore()
+    records: dict[str, list[ExtractionResult]] = {"ntsb": [], "asrs": []}
+    for result in release_extractions(sources, start_year, end_year):
+        report = validator.validate_extraction_result(result)
+        if not report.validation_result.is_valid or report.rejected_count:
+            raise ValueError(f"Source validation failed for {result.source_id}: {report}")
+        snapshot.ingest_extraction_result(report.validated_result)
+        records[result.source_type.value].append(report.validated_result)
+
+    links = CrossDatasetLinker(min_score=0.035).link(records["asrs"], records["ntsb"])
+    snapshot.add_cross_dataset_links(links)
+    stats = snapshot.get_stats()
+    stats["related_report_links"] = sum(edge["type"] == "RELATED_REPORT" for edge in snapshot.edges)
+    stats["rejected_items"] = 0
+    if isinstance(store, Neo4jGraphStore):
+        store.replace(snapshot)
+        return store, stats
+    local_path = store.persist_path if isinstance(store, LocalGraphStore) else None
+    snapshot.save(persist_path or local_path or graph_path())
+    return snapshot, stats
 
 
 def build_and_populate_local_graph(
     persist_path: Path | None = None,
 ) -> tuple[LocalGraphStore, dict[str, Any]]:
-    """Run ingestion, extraction, SHACL validation, and cross-linking into LocalGraphStore."""
-    from aerograph.extraction.pipeline import ExtractionPipeline
-    from aerograph.graph.linker import CrossDatasetLinker
-    from aerograph.ingestion.pipeline import IngestionPipeline
-
-    settings = get_settings()
-    target_path = persist_path or (settings.ingestion.processed_data_dir / "knowledge_graph.json")
-    rejection_log = settings.ingestion.processed_data_dir / "rejected_triples.jsonl"
-
-    ing_res = IngestionPipeline().run(use_samples=True, fetch_remote=False)
-    ext = ExtractionPipeline()
-    store = LocalGraphStore()
-
-    ntsb_extracted: list[ExtractionResult] = []
-    asrs_extracted: list[ExtractionResult] = []
-    rejected_total = 0
-
-    for bundle in ing_res.ntsb_bundles:
-        raw_ext = ext.extract_from_ntsb_bundle(bundle)
-        report = ext.extract_and_validate(raw_ext, rejection_log_path=rejection_log)
-        rejected_total += report.rejected_count
-        if report.validation_result.is_valid:
-            store.ingest_extraction_result(report.validated_result)
-            ntsb_extracted.append(report.validated_result)
-
-    for bundle_asrs in ing_res.asrs_bundles:
-        raw_ext = ext.extract_from_asrs_bundle(bundle_asrs)
-        report = ext.extract_and_validate(raw_ext, rejection_log_path=rejection_log)
-        rejected_total += report.rejected_count
-        if report.validation_result.is_valid:
-            store.ingest_extraction_result(report.validated_result)
-            asrs_extracted.append(report.validated_result)
-
-    links = CrossDatasetLinker().link(asrs_extracted, ntsb_extracted)
-    store.add_cross_dataset_links(links)
-    store.save(target_path)
-
-    stats = store.get_stats()
-    stats["cross_dataset_links"] = len(links)
-    stats["rejected_items"] = rejected_total
+    store, stats = build_graph(LocalGraphStore(), persist_path=persist_path)
+    assert isinstance(store, LocalGraphStore)
     return store, stats
 
 
-def get_graph_store(prefer_neo4j: bool = True) -> GraphStore:
-    """Return Neo4jGraphStore if Neo4j is reachable, otherwise LocalGraphStore."""
-    if prefer_neo4j:
+def get_graph_store(prefer_neo4j: bool = True, load_local: bool = True) -> GraphStore:
+    settings = get_settings()
+    if prefer_neo4j and settings.graph_backend != "local":
         client = GraphClient()
         if client.verify_connectivity():
-            store = Neo4jGraphStore(client)
-            return store
-
-    if DEFAULT_GRAPH_PATH.exists():
-        return LocalGraphStore(persist_path=DEFAULT_GRAPH_PATH)
-    local_store, _ = build_and_populate_local_graph(DEFAULT_GRAPH_PATH)
-    return local_store
+            return Neo4jGraphStore(client)
+        client.close()
+        if settings.graph_backend == "neo4j":
+            raise RuntimeError("The configured Neo4j backend is unavailable.")
+    if not load_local:
+        return LocalGraphStore()
+    path = graph_path()
+    if path.exists():
+        try:
+            return LocalGraphStore(persist_path=path)
+        except ValueError as exc:
+            logger.warning(f"Ignoring outdated local graph: {exc}")
+    store, _ = build_and_populate_local_graph(path)
+    return store

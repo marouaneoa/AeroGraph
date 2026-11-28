@@ -10,6 +10,7 @@ This module handles:
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -22,9 +23,11 @@ from aerograph.config import get_settings
 from aerograph.models.domain import (
     CausalTriple,
     CICTTCode,
+    ClaimStatus,
     ExtractionResult,
     FlightPhaseCode,
     HFACSCategory,
+    SourceSection,
 )
 from aerograph.utils.logging import get_logger
 
@@ -160,21 +163,25 @@ class OntologyManager:
         """Load the OWL/Turtle ontology file."""
         if self.ontology_path.exists():
             self.ontology_graph.parse(str(self.ontology_path), format="turtle")
+            if not len(self.ontology_graph):
+                raise ValueError(f"Empty ontology: {self.ontology_path}")
             logger.info(
                 f"Loaded ontology with {len(self.ontology_graph)} triples from {self.ontology_path}"
             )
         else:
-            logger.warning(f"Ontology file not found: {self.ontology_path}")
+            raise FileNotFoundError(f"Ontology file not found: {self.ontology_path}")
 
     def _load_shapes(self) -> None:
         """Load the SHACL shapes file."""
         if self.shapes_path.exists():
             self.shapes_graph.parse(str(self.shapes_path), format="turtle")
+            if not len(self.shapes_graph):
+                raise ValueError(f"Empty SHACL shapes: {self.shapes_path}")
             logger.info(
                 f"Loaded SHACL shapes with {len(self.shapes_graph)} triples from {self.shapes_path}"
             )
         else:
-            logger.warning(f"SHACL shapes file not found: {self.shapes_path}")
+            raise FileNotFoundError(f"SHACL shapes file not found: {self.shapes_path}")
 
     def validate_data_graph(self, data_graph: Graph) -> ValidationResult:
         """Validate an RDF data graph against SHACL shapes (including SHACL-SPARQL)."""
@@ -242,42 +249,95 @@ class OntologyManager:
         rejected_triples: list[RejectedTriple] = []
         rejected_claims: list[str] = []
 
+        sections: dict[tuple[str | None, str | None, int | None, str | None], SourceSection] = {}
+        for source_section in result.source_sections:
+            if (
+                hashlib.sha256(source_section.text.encode()).hexdigest()
+                != source_section.text_sha256
+            ):
+                raise ValueError(f"Source section checksum changed for {result.source_id}")
+            locator = (
+                source_section.document_version,
+                source_section.section,
+                source_section.page,
+                str(source_section.source_url),
+            )
+            if locator in sections:
+                raise ValueError(f"Duplicate source section for {result.source_id}")
+            sections[locator] = source_section
+
+        def section_for(span: EvidenceSpan) -> SourceSection | None:
+            return sections.get((span.document_version, span.section, span.page, span.source_url))
+
+        valid_spans = {}
+        for span in result.evidence_spans:
+            if span.source_doc_id != result.source_id or span.source != result.source_type:
+                continue
+            section = section_for(span)
+            text = section.text if section is not None else source_text if not sections else None
+            start, end = span.char_start, span.char_end
+            if (
+                text is not None
+                and start is not None
+                and end is not None
+                and 0 <= start < end <= len(text)
+                and text[start:end] == span.verbatim_quote
+            ):
+                valid_spans[span.span_id] = span
+
         for triple in result.causal_triples:
             rejection = self._check_triple_rules(triple, valid_cictt, valid_hfacs, valid_phases)
+            if rejection is None and triple.predicate.upper() in {"ENABLES", "CONTRIBUTED_TO"}:
+                evidence = triple.evidence
+                section = section_for(evidence) if evidence else None
+                if (
+                    not triple.reviewed
+                    or evidence is None
+                    or evidence.span_id not in valid_spans
+                    or section is None
+                    or section.status != "final"
+                ):
+                    rejection = RejectedTriple(
+                        triple,
+                        "Causal assertion requires reviewed final source evidence",
+                        "UnreviewedCausalAssertion",
+                    )
             if rejection is not None:
                 rejected_triples.append(rejection)
             else:
                 accepted_triples.append(triple)
 
-        # Grounding check for claims & evidence spans
-        valid_spans = []
-        for span in result.evidence_spans:
-            if len(span.verbatim_quote.strip()) < 5:
-                continue
-            if source_text and not self._quote_in_source(span.verbatim_quote, source_text):
-                logger.warning(
-                    f"Dropping ungrounded EvidenceSpan for {result.source_id}: "
-                    f"{span.verbatim_quote[:50]!r}"
-                )
-                continue
-            valid_spans.append(span)
-
         accepted_claims = []
         for claim in result.claims:
-            if len(claim.statement.strip()) < 10:
-                rejected_claims.append(f"Claim too short: {claim.statement!r}")
+            supports = [valid_spans.get(span_id) for span_id in claim.evidence_span_ids]
+            if not supports or any(
+                span is None or span.verbatim_quote != claim.statement for span in supports
+            ):
+                rejected_claims.append(f"Claim lacks exact linked evidence: {claim.statement[:60]}")
                 continue
-            if not valid_spans:
-                rejected_claims.append(
-                    f"Claim lacks supporting verbatim EvidenceSpan: {claim.statement[:60]!r}"
-                )
+            for support in supports:
+                assert support is not None
+                section = section_for(support)
+                if section is not None:
+                    expected = {
+                        "final": ClaimStatus.ACTIVE,
+                        "reported": ClaimStatus.ACTIVE,
+                        "preliminary": ClaimStatus.PRELIMINARY,
+                        "superseded": ClaimStatus.SUPERSEDED,
+                    }[section.status]
+                    if claim.status != expected:
+                        break
+            else:
+                accepted_claims.append(claim)
                 continue
-            accepted_claims.append(claim)
+            rejected_claims.append(
+                f"Claim status disagrees with its source: {claim.statement[:60]}"
+            )
 
         sanitized = result.model_copy(
             update={
                 "causal_triples": accepted_triples,
-                "evidence_spans": valid_spans,
+                "evidence_spans": list(valid_spans.values()),
                 "claims": accepted_claims,
             }
         )
@@ -370,13 +430,6 @@ class OntologyManager:
         return None
 
     @staticmethod
-    def _quote_in_source(quote: str, source_text: str) -> bool:
-        """Verify that a quote appears in source_text (whitespace-normalized)."""
-        norm_quote = " ".join(quote.lower().split())
-        norm_src = " ".join(source_text.lower().split())
-        return norm_quote in norm_src
-
-    @staticmethod
     def _append_rejection_log(
         log_path: Path,
         source_id: str,
@@ -413,10 +466,7 @@ class OntologyManager:
                 g.add((inv_uri, AERO.occurred_in_phase, fp_uri))
 
         for rep in result.incident_reports:
-            rep_uri = self._add_incident_report(g, rep)
-            for occ in result.occurrence_categories:
-                occ_uri = self._add_occurrence(g, occ)
-                g.add((rep_uri, AERO.precursor_for, occ_uri))
+            self._add_incident_report(g, rep)
 
         for factor in result.hfacs_factors:
             self._add_hfacs_factor(g, factor)
@@ -424,14 +474,16 @@ class OntologyManager:
         for occ in result.occurrence_categories:
             self._add_occurrence(g, occ)
 
-        span_uris: list[URIRef] = []
-        for idx, span in enumerate(result.evidence_spans):
-            span_uris.append(self._add_evidence_span(g, span, idx))
+        span_uris = {
+            span.span_id: self._add_evidence_span(g, span, idx)
+            for idx, span in enumerate(result.evidence_spans)
+        }
 
         for idx, claim in enumerate(result.claims):
             claim_uri = self._add_claim(g, claim, result.source_id, idx)
-            if span_uris:
-                g.add((claim_uri, AERO.supported_by, span_uris[min(idx, len(span_uris) - 1)]))
+            for span_id in claim.evidence_span_ids:
+                if span_id in span_uris:
+                    g.add((claim_uri, AERO.supported_by, span_uris[span_id]))
 
         for triple in result.causal_triples:
             pred = triple.predicate.upper()

@@ -495,27 +495,6 @@ class ExtractionPipeline:
                 if occ.cictt_code not in existing:
                     result.occurrence_categories.append(occ)
                     existing.add(occ.cictt_code)
-            # Link extracted HFACS factors to seeded CICTT categories if needed
-            existing_links = {
-                (t.subject_id, t.object_id)
-                for t in result.causal_triples
-                if t.predicate == "CONTRIBUTED_TO"
-            }
-            for factor in result.hfacs_factors:
-                for occ in seed_occurrences:
-                    pair = (factor.code.value, occ.cictt_code.value)
-                    if pair not in existing_links:
-                        result.causal_triples.append(
-                            CausalTriple(
-                                subject_type="HFACSFactor",
-                                subject_id=factor.code.value,
-                                predicate="CONTRIBUTED_TO",
-                                object_type="OccurrenceCategory",
-                                object_id=occ.cictt_code.value,
-                                confidence=0.85,
-                            )
-                        )
-                        existing_links.add(pair)
 
         if seed_phases:
             existing_phases = {fp.adrep_phase for fp in result.flight_phases}
@@ -544,6 +523,7 @@ class ExtractionPipeline:
                     status=ClaimStatus.SUPERSEDED,
                     confidence=0.65,
                     source_investigation_id=ntsb_id,
+                    evidence_span_ids=[prelim_span.span_id],
                 )
             )
 
@@ -589,27 +569,6 @@ class ExtractionPipeline:
             text=combined_text,
             sections=sections,
         )
-
-        # Add PRECURSOR_FOR links for ASRS incidents mapped to CICTT occurrence categories
-        existing_precursors = {
-            (t.subject_id, t.object_id)
-            for t in result.causal_triples
-            if t.predicate == "PRECURSOR_FOR"
-        }
-        for occ in result.occurrence_categories:
-            pair = (asrs_acn, occ.cictt_code.value)
-            if pair not in existing_precursors:
-                result.causal_triples.append(
-                    CausalTriple(
-                        subject_type="IncidentReport",
-                        subject_id=asrs_acn,
-                        predicate="PRECURSOR_FOR",
-                        object_type="OccurrenceCategory",
-                        object_id=occ.cictt_code.value,
-                        confidence=0.8,
-                    )
-                )
-                existing_precursors.add(pair)
 
         return result
 
@@ -745,8 +704,6 @@ class ExtractionPipeline:
 
         # 3. Extract HFACS factors across tiers 1-4
         extracted_factors: list[HFACSFactor] = []
-        factor_sentences: dict[HFACSCategory, str] = {}
-
         sentences = self._split_sentences(text)
         for cat, (level, label, keywords) in HFACS_CATALOG.items():
             matched_sentence = self._find_matching_sentence(sentences, keywords)
@@ -759,50 +716,12 @@ class ExtractionPipeline:
                         description=f"Matched evidence: {matched_sentence[:140]}",
                     )
                 )
-                factor_sentences[cat] = matched_sentence
 
         # Sort highest tier (Level 4) -> lowest tier (Level 1)
         extracted_factors.sort(key=lambda f: f.level.value, reverse=True)
         result.hfacs_factors = extracted_factors
 
-        # 4. Build valid hierarchical ENABLES causal chains (higher level -> next lower level)
-        levels_present = sorted({f.level.value for f in extracted_factors}, reverse=True)
-        for idx in range(len(levels_present) - 1):
-            upper_lvl = levels_present[idx]
-            lower_lvl = levels_present[idx + 1]
-            uppers = [f for f in extracted_factors if f.level.value == upper_lvl]
-            lowers = [f for f in extracted_factors if f.level.value == lower_lvl]
-            for u in uppers:
-                for low in lowers:
-                    result.causal_triples.append(
-                        CausalTriple(
-                            subject_type="HFACSFactor",
-                            subject_id=u.code.value,
-                            predicate="ENABLES",
-                            object_type="HFACSFactor",
-                            object_id=low.code.value,
-                            confidence=0.82,
-                        )
-                    )
-
-        # 5. Link lowest-tier HFACS factors (or all if flat) to CICTT occurrence categories
-        if extracted_factors and result.occurrence_categories:
-            lowest_lvl = min(f.level.value for f in extracted_factors)
-            terminal_factors = [f for f in extracted_factors if f.level.value == lowest_lvl]
-            for factor in terminal_factors:
-                for occ in result.occurrence_categories:
-                    result.causal_triples.append(
-                        CausalTriple(
-                            subject_type="HFACSFactor",
-                            subject_id=factor.code.value,
-                            predicate="CONTRIBUTED_TO",
-                            object_type="OccurrenceCategory",
-                            object_id=occ.cictt_code.value,
-                            confidence=0.85,
-                        )
-                    )
-
-        # 6. Extract verbatim EvidenceSpans and Claims grounded in sections/sentences
+        # Taxonomy matches are candidate tags. Causal assertions require reviewed evidence.
         section_map = sections or [("Narrative", text)]
         seen_quotes: set[str] = set()
         for sec_name, sec_text in section_map:
@@ -827,6 +746,7 @@ class ExtractionPipeline:
                 result.claims.append(
                     Claim(
                         statement=clean_sent,
+                        evidence_span_ids=[span.span_id],
                         status=ClaimStatus.ACTIVE,
                         confidence=0.85 if sec_name == "Probable Cause" else 0.78,
                         source_investigation_id=(

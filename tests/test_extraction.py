@@ -21,7 +21,7 @@ from aerograph.models.domain import (
 class TestExtractionPipeline:
     """Test extraction pipeline in ontology-grounded local mode."""
 
-    def test_extract_multihop_hfacs_and_grounding(self) -> None:
+    def test_extract_candidate_taxonomy_and_grounding(self) -> None:
         pipeline = ExtractionPipeline()
         narrative = (
             "Execuflight flight 1526 impacted an apartment building during a localizer approach. "
@@ -51,7 +51,7 @@ class TestExtractionPipeline:
         assert CICTTCode.LOC_I in cictt_codes
 
         enables_triples = [t for t in result.causal_triples if t.predicate == "ENABLES"]
-        assert len(enables_triples) >= 1
+        assert not enables_triples
 
         # Verify verbatim EvidenceSpan grounding
         assert len(result.evidence_spans) >= 1
@@ -101,11 +101,15 @@ class TestExtractionPipeline:
             Aircraft(make="BOEING", model="737-9", category=AircraftCategory.AIRPLANE)
         ]
 
-        report = pipeline.extract_and_validate(result)
+        source_text = (
+            f"Probable Cause: {inv.probable_cause_text}\n\n"
+            "Analysis Narrative: Organizational process failures in rework documentation."
+        )
+        report = pipeline.extract_and_validate(result, source_text=source_text)
         assert report.validation_result.is_valid
         assert report.rejected_count == 0
 
-    def test_extract_from_asrs_creates_precursor_links(self) -> None:
+    def test_extract_from_asrs_keeps_taxonomy_without_causal_links(self) -> None:
         pipeline = ExtractionPipeline()
         result = pipeline.extract_from_incident_report(
             asrs_acn="2093064",
@@ -117,7 +121,8 @@ class TestExtractionPipeline:
             human_factors_hint=["Situational Awareness", "Communication Breakdown"],
         )
         precursors = [t for t in result.causal_triples if t.predicate == "PRECURSOR_FOR"]
-        assert any(t.object_id == "RI" for t in precursors)
+        assert not precursors
+        assert CICTTCode.RI in {item.cictt_code for item in result.occurrence_categories}
         hfacs_codes = {f.code.value for f in result.hfacs_factors}
         assert "PRE-CRM" in hfacs_codes
         assert "PRE-AMS" in hfacs_codes

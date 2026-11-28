@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore aviation investigation findings and their source evidence.">
+  <title>AeroGraph · Aviation Safety Explorer</title>
+  <link rel="stylesheet" href="/explorer/assets/explorer.css">
+  <script defer src="/explorer/assets/vendor/cytoscape.min.js"></script>
+  <script defer src="/explorer/assets/explorer.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="/explorer">AeroGraph<span> / </span>Explorer</a>
+      <nav aria-label="Resources"><a href="/docs">API reference</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Aviation safety explorer</h1>
+      <p>Trace reviewed causal paths back to NTSB findings and explore related NASA ASRS reports.</p>
+    </section>
+
+    <section class="panel query-panel" aria-labelledby="query-title">
+      <div>
+        <h2 id="query-title">Investigate a case</h2>
+        <label for="investigation">Browse verified NTSB investigations</label>
+        <select id="investigation" aria-describedby="catalog-state">
+          <option value="">Choose an investigation</option>
+        </select>
+        <p id="catalog-state" class="field-note" role="status"></p>
+      </div>
+      <form id="query-form">
+        <label for="question">Question</label>
+        <div class="query-row">
+          <input id="question" name="question" required minlength="5" maxlength="500"
+                 placeholder="What caused DCA24MA063?" autocomplete="off">
+          <button type="submit" id="query-button">Run query</button>
+        </div>
+        <div class="shortcuts" aria-label="Question examples">
+          <button type="button" data-template="What was the probable cause of {}?">Findings</button>
+          <button type="button" data-template="Show reviewed causal paths for {}.">Causal paths</button>
+          <button type="button" data-template="List related ASRS reports for {}.">Related ASRS</button>
+          <button type="button" data-template="Compare preliminary and final reports for {}.">Revisions</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="workspace">
+      <div class="primary">
+        <section class="panel response-panel" aria-labelledby="response-title">
+          <div class="panel-header">
+            <h2 id="response-title">Response</h2>
+            <span class="result-state" id="result-state" role="status"></span>
+          </div>
+          <div id="response" class="response" aria-live="polite">
+            Ask a question about an NTSB investigation ID or a NASA ASRS accession number.
+          </div>
+          <ul id="related" class="related" hidden></ul>
+        </section>
+
+        <section class="panel graph-panel" aria-labelledby="graph-title">
+          <div class="panel-header">
+            <h2 id="graph-title">Investigation graph</h2>
+            <button type="button" class="quiet" id="fit-graph" hidden>Fit view</button>
+          </div>
+          <p id="graph-state" class="field-note" role="status">Run a case query to load its graph.</p>
+          <div class="graph" id="graph" aria-label="Interactive graph of the selected investigation"></div>
+          <div id="graph-legend" class="legend" hidden>
+            <span><i class="case-swatch"></i>Investigation</span>
+            <span><i class="causal-swatch"></i>Reviewed causal relationship</span>
+            <span><i class="related-swatch"></i>Related ASRS report</span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel evidence-panel" aria-labelledby="evidence-title">
+        <div class="panel-header">
+          <h2 id="evidence-title">Source evidence</h2>
+          <span id="evidence-count" class="field-note"></span>
+        </div>
+        <div id="evidence" aria-live="polite"><p class="muted">Cited excerpts appear here.</p></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

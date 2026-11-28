@@ -2,95 +2,24 @@
 
 from __future__ import annotations
 
-from datetime import date
 from pathlib import Path
 
+import pytest
 from rdflib import RDF, XSD, Graph, Literal, URIRef
 
+from aerograph.ingestion.corpus import release_extractions
 from aerograph.models.domain import (
-    Aircraft,
-    AircraftCategory,
     CausalTriple,
-    CICTTCode,
-    Claim,
-    ClaimStatus,
-    DataSource,
-    EvidenceSpan,
     ExtractionResult,
-    HFACSCategory,
-    HFACSFactor,
-    HFACSLevel,
-    Investigation,
-    OccurrenceCategory,
-    PropulsionType,
-    Severity,
 )
 from aerograph.ontology.validator import AERO, OntologyManager
 
 
 def _valid_extraction_result() -> ExtractionResult:
-    """Create a valid ExtractionResult spanning HFACS Levels 4->2->1."""
-    inv = Investigation(
-        ntsb_id="DCA24MA063",
-        event_date=date(2024, 1, 5),
-        location="Portland, OR, USA",
-        severity=Severity.MINOR,
-        probable_cause_text="In-flight separation of the left mid exit door plug.",
-    )
-    ac = Aircraft(
-        make="BOEING",
-        model="737-9",
-        category=AircraftCategory.AIRPLANE,
-        propulsion_type=PropulsionType.TURBO_FAN,
-    )
-    occ = OccurrenceCategory(cictt_code=CICTTCode.SCF_NP)
-    org = HFACSFactor(
-        level=HFACSLevel.ORGANIZATIONAL_INFLUENCES,
-        code=HFACSCategory.ORG_ORGANIZATIONAL_PROCESS,
-        label="Organizational Process",
-    )
-    sup = HFACSFactor(
-        level=HFACSLevel.UNSAFE_SUPERVISION,
-        code=HFACSCategory.SUP_INADEQUATE_SUPERVISION,
-        label="Inadequate Supervision",
-    )
-    span = EvidenceSpan(
-        source_doc_id="DCA24MA063",
-        section="Probable Cause",
-        verbatim_quote="In-flight separation of the left mid exit door plug.",
-        source=DataSource.NTSB,
-    )
-    claim = Claim(
-        statement="Organizational process and oversight failures led to missing door plug bolts.",
-        status=ClaimStatus.ACTIVE,
-        confidence=0.92,
-        source_investigation_id="DCA24MA063",
-    )
-    return ExtractionResult(
-        source_id="DCA24MA063",
-        source_type=DataSource.NTSB,
-        investigations=[inv],
-        aircraft=[ac],
-        occurrence_categories=[occ],
-        hfacs_factors=[org, sup],
-        evidence_spans=[span],
-        claims=[claim],
-        causal_triples=[
-            CausalTriple(
-                subject_type="HFACSFactor",
-                subject_id="ORG-OP",
-                predicate="ENABLES",
-                object_type="HFACSFactor",
-                object_id="SUP-IS",
-            ),
-            CausalTriple(
-                subject_type="HFACSFactor",
-                subject_id="SUP-IS",
-                predicate="CONTRIBUTED_TO",
-                object_type="OccurrenceCategory",
-                object_id="SCF-NP",
-            ),
-        ],
+    return next(
+        result
+        for result in release_extractions(["ntsb"], 2024, 2024)
+        if result.source_id == "DCA24MA063"
     )
 
 
@@ -102,7 +31,6 @@ class TestSHACLValidation:
         result = _valid_extraction_result()
         report = manager.validate_extraction_result(
             result,
-            source_text="In-flight separation of the left mid exit door plug.",
         )
         assert report.validation_result.is_valid
         assert report.rejected_count == 0
@@ -172,7 +100,6 @@ class TestSHACLValidation:
         log_path = tmp_path / "rejected_triples.jsonl"
         report = manager.validate_extraction_result(
             result,
-            source_text="In-flight separation of the left mid exit door plug.",
             rejection_log_path=log_path,
         )
         assert report.accepted_count == 2
@@ -181,13 +108,21 @@ class TestSHACLValidation:
         log_lines = log_path.read_text(encoding="utf-8").strip().splitlines()
         assert len(log_lines) == 2
 
-    def test_claim_without_source_evidence_is_rejected(self) -> None:
-        """Claims referencing fabricated verbatim quotes fail grounding check."""
+    def test_claim_with_unrelated_linked_quote_is_rejected(self) -> None:
         manager = OntologyManager()
         result = _valid_extraction_result()
-        report = manager.validate_extraction_result(
-            result,
-            source_text="Completely unrelated text with no door plug mention.",
-        )
-        assert len(report.validated_result.evidence_spans) == 0
+        result.claims[0].statement = "Weather caused this accident."
+        report = manager.validate_extraction_result(result)
         assert len(report.rejected_claims) == 1
+        assert "Weather caused" in report.rejected_claims[0]
+
+    def test_mismatched_offsets_are_rejected(self) -> None:
+        result = _valid_extraction_result()
+        result.evidence_spans[0].char_end = 5
+        report = OntologyManager().validate_extraction_result(result)
+        assert len(report.validated_result.evidence_spans) == len(result.evidence_spans) - 1
+        assert len(report.rejected_claims) == 1
+
+    def test_missing_shapes_fail_closed(self, tmp_path: Path) -> None:
+        with pytest.raises(FileNotFoundError, match="SHACL"):
+            OntologyManager(shapes_path=tmp_path / "missing.ttl")

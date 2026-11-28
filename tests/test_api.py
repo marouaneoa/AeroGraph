@@ -2,19 +2,29 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import pytest
 from fastapi.testclient import TestClient
 
 from aerograph.api.main import app
 from aerograph.api.routes import set_active_store
-from aerograph.graph.store import LocalGraphStore
+from aerograph.graph.store import LocalGraphStore, build_and_populate_local_graph
+
+
+@pytest.fixture(scope="module")
+def populated_store(tmp_path_factory: pytest.TempPathFactory) -> LocalGraphStore:
+    path = tmp_path_factory.mktemp("api-graph") / "kg.json"
+    store, _ = build_and_populate_local_graph(path)
+    return store
 
 
 @pytest.fixture
-def client() -> TestClient:
-    """Create a test client backed by a fresh populated or reset store."""
+def client(populated_store: LocalGraphStore) -> Iterator[TestClient]:
+    set_active_store(populated_store)
+    with TestClient(app) as test_client:
+        yield test_client
     set_active_store(None)
-    return TestClient(app)
 
 
 class TestRootEndpoints:
@@ -71,13 +81,11 @@ class TestQueryEndpoints:
         assert data["abstention_reason"] is not None
 
     def test_query_returns_citations_when_populated(self, client: TestClient) -> None:
-        """Populated graph returns citation-grounded answer and causal path."""
+        """Populated graph returns a citation that resolves to the pinned source."""
         response = client.post(
             "/api/v1/query",
             json={
-                "question": (
-                    "What caused the door plug separation on Alaska Airlines 1282 DCA24MA063?"
-                ),
+                "question": ("What caused DCA24MA063?"),
                 "max_hops": 3,
             },
         )
@@ -85,7 +93,14 @@ class TestQueryEndpoints:
         data = response.json()
         assert data["is_abstention"] is False
         assert len(data["citations"]) >= 1
-        assert any(c["source_id"] == "DCA24MA063" for c in data["citations"])
+        citation = data["citations"][0]
+        assert citation["source_id"] == "DCA24MA063"
+        evidence = client.get(f"/api/v1/evidence/DCA24MA063/{citation['span_id']}").json()
+        assert evidence["citation"] == citation
+        assert (
+            evidence["section_text"][citation["char_start"] : citation["char_end"]]
+            == citation["verbatim_quote"]
+        )
 
     def test_query_abstains_on_unanswerable_question(self, client: TestClient) -> None:
         """Out-of-scope question triggers fail-closed abstention."""
@@ -137,7 +152,7 @@ class TestStatsEndpoint:
         response = client.get("/api/v1/stats")
         assert response.status_code == 200
         data = response.json()
-        assert data["total_investigations"] >= 35
+        assert data["total_investigations"] == 11
         assert data["total_incident_reports"] >= 60
 
 
@@ -148,3 +163,15 @@ class TestIngestionEndpoints:
         response = client.post("/api/v1/ingest/trigger?source=ntsb&start_year=2020&end_year=2023")
         assert response.status_code == 200
         assert response.json()["status"] == "completed"
+        stats = response.json()["stats"]
+        assert stats["total_incident_reports"] == 0
+        assert stats["total_investigations"] == 2
+        assert client.get("/api/v1/investigations/DCA24MA063").status_code == 404
+
+
+def test_explorer_and_readiness(client: TestClient) -> None:
+    assert client.get("/ready").json() == {"status": "ready"}
+    page = client.get("/explorer")
+    assert page.status_code == 200
+    assert "Aviation safety explorer" in page.text
+    assert client.get("/explorer/assets/vendor/cytoscape.min.js").status_code == 200

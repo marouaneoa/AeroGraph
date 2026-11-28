@@ -1,286 +1,159 @@
-"""Hybrid Graph-RAG retriever, fail-closed query engine, and Naive Vector RAG baseline.
-
-Implements:
-1. Vector similarity retrieval (sentence-transformers when installed, else TF-IDF cosine)
-2. Multi-hop causal graph traversal (HFACS ENABLES -> CONTRIBUTED_TO -> CICTT + ASRS precursors)
-3. Citation verification and temporal claim filtering (active vs. superseded)
-4. Fail-closed abstention when evidence is missing, below threshold, or contested
-5. NaiveVectorRAG baseline for quantitative evaluation comparison
-"""
+"""Evidence-gated, deterministic Graph-RAG for the portfolio corpus."""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import Any, Literal
 
-import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from aerograph.config import get_settings
-from aerograph.models.domain import CICTTCode, ClaimStatus
-from aerograph.utils.logging import get_logger
+from aerograph.graph.store import GraphStore, get_graph_store
+from aerograph.ingestion.corpus import FINDINGS_SECTIONS, NARRATIVE_SECTIONS
+from aerograph.models.domain import ClaimStatus
 
-if TYPE_CHECKING:
-    from aerograph.graph.store import GraphStore
+NTSB_ID = r"[A-Z]{3}\d{2}[A-Z]{2}\d{3}"
+ASRS_ID = r"\d{6,8}"
+EXPLICIT_ID = re.compile(rf"\b({NTSB_ID}|{ASRS_ID})\b", re.IGNORECASE)
+EVIDENCE_BUDGET = 8
+Intent = Literal["findings", "narrative", "hfacs", "related", "revision"]
 
-logger = get_logger(__name__)
-
-# Domain terms that boost taxonomy-grounded retrieval
-CICTT_ALIAS_MAP: dict[str, tuple[str, ...]] = {
-    "LOC-I": ("loc-i", "loss of control inflight", "loss of control", "aerodynamic stall", "upset"),
-    "LOC-G": ("loc-g", "loss of control ground", "dynamic rollover"),
-    "CFIT": ("cfit", "controlled flight into terrain", "terrain"),
-    "RI": ("runway incursion", "hold short", "taxiway c", "loss of separation"),
-    "RE": ("runway excursion", "runway overrun", "hydroplaning"),
-    "SCF-NP": ("scf-np", "door plug", "non-powerplant", "bolts", "maintenance", "brakes", "tires"),
-    "SCF-PP": ("scf-pp", "powerplant", "fan blade", "engine failure", "fuel exhaustion"),
-    "USOS": ("usos", "undershoot", "overshoot", "seawall"),
-    "TURB": ("turb", "turbulence"),
-    "WSTRW": ("windshear", "tailwind", "thunderstorm"),
-    "CTOL": ("ctol", "obstacle", "tree"),
-    "ARC": ("arc", "abnormal runway contact", "hard landing"),
+CASE = r"(?:(?:ntsb (?:case |investigation )?|case )?\{id\})"
+REPORT = r"(?:asrs (?:acn |report )?\{id\}|(?:acn |report )?\{id\})"
+INTENT_PATTERNS: dict[Intent, tuple[str, ...]] = {
+    "findings": (
+        rf"what (?:was|is) the (?:official |ntsb )?probable cause (?:of|for|in) {CASE}",
+        rf"what caused {CASE}",
+        r"(?:give me |show |quote |summarize )?(?:the )?(?:final )?"
+        rf"(?:findings|probable cause) (?:for|of|in) {CASE}",
+        rf"what (?:did the ntsb find|did investigators determine) (?:in|for) {CASE}",
+    ),
+    "narrative": (
+        rf"what happened (?:in|on|during) {CASE}",
+        rf"(?:describe|summarize|show me the narrative for) {CASE}",
+        rf"what (?:did|does) {REPORT} (?:report|say|describe)",
+        rf"(?:summarize|show|quote) {REPORT}",
+    ),
+    "hfacs": (
+        r"(?:show|trace|list|give me) (?:the )?(?:verified |reviewed )?"
+        rf"(?:hfacs )?causal (?:paths|chains) (?:for|in) {CASE}",
+        rf"what hfacs factors (?:contributed to|are documented for) {CASE}",
+        rf"which hfacs factors (?:are recorded|were identified) (?:in|for) {CASE}",
+    ),
+    "related": (
+        r"(?:show|list|find) (?:me )?(?:the )?(?:related |similar )?"
+        rf"asrs reports (?:for|related to) {CASE}",
+        rf"which asrs reports (?:are related to|resemble) {CASE}",
+    ),
+    "revision": (
+        rf"(?:show|compare) (?:the )?preliminary and final (?:reports|findings) (?:for|in) {CASE}",
+        r"what changed between (?:the )?preliminary and final "
+        rf"(?:reports|findings) (?:for|in) {CASE}",
+    ),
 }
 
 
 @dataclass
-class RetrievedContext:
-    """Context retrieved from the hybrid vector + graph retriever."""
-
-    narrative_chunks: list[dict[str, Any]] = field(default_factory=list)
-    similarity_scores: list[float] = field(default_factory=list)
-    causal_paths: list[dict[str, Any]] = field(default_factory=list)
-    related_investigations: list[dict[str, Any]] = field(default_factory=list)
-    evidence_spans: list[dict[str, Any]] = field(default_factory=list)
-    hfacs_factors: list[dict[str, Any]] = field(default_factory=list)
-    precursor_links: list[dict[str, Any]] = field(default_factory=list)
-    superseded_revisions: list[dict[str, Any]] = field(default_factory=list)
-    contested_claims: list[str] = field(default_factory=list)
-    matched_occurrences: list[str] = field(default_factory=list)
-
-    @property
-    def has_evidence(self) -> bool:
-        """Check if any grounded evidence was retrieved."""
-        return bool(self.narrative_chunks and self.evidence_spans)
-
-    @property
-    def has_causal_paths(self) -> bool:
-        """Check if multi-hop causal paths were found."""
-        return bool(self.causal_paths)
-
-
-@dataclass
 class RAGResponse:
-    """Response from GraphRAGEngine or NaiveVectorRAG."""
-
     answer: str
     confidence: float
     citations: list[dict[str, Any]] = field(default_factory=list)
     causal_path: list[dict[str, Any]] = field(default_factory=list)
     is_abstention: bool = False
     abstention_reason: str | None = None
-    precursor_count: int = 0
+    related_reports: list[dict[str, Any]] = field(default_factory=list)
     superseded_notes: list[str] = field(default_factory=list)
 
 
-class HybridRetriever:
-    """Hybrid retriever combining vector similarity and multi-hop graph traversal."""
+def abstain(reason: str) -> RAGResponse:
+    return RAGResponse(answer="", confidence=0.0, is_abstention=True, abstention_reason=reason)
 
-    def __init__(self, store: GraphStore | None = None) -> None:
-        self.settings = get_settings()
-        self._store = store
-        self._vectorizer: TfidfVectorizer | None = None
-        self._doc_matrix: Any = None
-        self._docs: list[dict[str, Any]] = []
-        self._embedder: Any = None
 
-    @property
-    def store(self) -> GraphStore:
-        """Lazy-resolve GraphStore if not injected."""
-        if self._store is None:
-            from aerograph.graph.store import get_graph_store
+def requested_intent(question: str, source_id: str) -> Intent | None:
+    normalized = " ".join(question.strip().rstrip("?.!").casefold().split())
+    normalized = normalized.replace(source_id.casefold(), "{id}", 1)
+    for intent, patterns in INTENT_PATTERNS.items():
+        if any(re.fullmatch(pattern, normalized) for pattern in patterns):
+            return intent
+    return None
 
-            self._store = get_graph_store(prefer_neo4j=False)
-        return self._store
 
-    def invalidate_index(self) -> None:
-        """Reset cached vector index when underlying graph changes."""
-        self._vectorizer = None
-        self._doc_matrix = None
-        self._docs = []
+def citation(span: dict[str, Any]) -> dict[str, Any] | None:
+    required = (
+        "span_id",
+        "source_doc_id",
+        "source_url",
+        "document_version",
+        "section",
+        "verbatim_quote",
+    )
+    if any(not span.get(key) for key in required):
+        return None
+    start, end = span.get("char_start"), span.get("char_end")
+    if not isinstance(start, int) or not isinstance(end, int):
+        return None
+    if start < 0 or end - start != len(span["verbatim_quote"]):
+        return None
+    return {
+        "source_id": span["source_doc_id"],
+        "source_type": span["source"],
+        "span_id": span["span_id"],
+        "source_url": span["source_url"],
+        "document_version": span["document_version"],
+        "section": span["section"],
+        "page": span.get("page"),
+        "char_start": start,
+        "char_end": end,
+        "verbatim_quote": span["verbatim_quote"],
+        "confidence": 1.0,
+    }
 
-    def _ensure_index(self) -> None:
-        """Build search index over indexed NTSB/ASRS documents."""
-        if self._vectorizer is not None and self._docs:
-            return
-        self._docs = self.store.get_searchable_documents()
-        if not self._docs:
-            return
-        corpus = [d["text"] for d in self._docs]
-        self._vectorizer = TfidfVectorizer(
-            stop_words="english",
-            ngram_range=(1, 2),
-            max_features=5000,
-        )
-        self._doc_matrix = self._vectorizer.fit_transform(corpus)
 
-    def retrieve(
-        self,
-        query: str,
-        max_hops: int = 3,
-        top_k: int = 8,
-        min_similarity: float = 0.10,
-    ) -> RetrievedContext:
-        """Retrieve context using hybrid vector search + multi-hop graph expansion."""
-        context = RetrievedContext()
-
-        # Step 1: Vector similarity search (with exact ID & taxonomy boost)
-        vector_results = self._vector_search(query, top_k=top_k, min_similarity=min_similarity)
-        context.narrative_chunks = vector_results
-        context.similarity_scores = [r["score"] for r in vector_results]
-
-        if not vector_results:
-            return context
-
-        # Step 2: Multi-hop graph traversal expansion from retrieved docs + query CICTT codes
-        doc_ids = [r["doc_id"] for r in vector_results]
-        graph_ctx = self.store.get_causal_context_for_docs(doc_ids, max_hops=max_hops)
-
-        query_occs = self._detect_query_cictt(query)
-        all_occs = list(dict.fromkeys([*query_occs, *graph_ctx.get("occurrences", [])]))
-        context.matched_occurrences = all_occs
-
-        causal_paths: list[dict[str, Any]] = list(graph_ctx.get("causal_paths", []))
-        for code in query_occs:
-            if code not in graph_ctx.get("occurrences", []):
-                causal_paths.extend(self.store.get_causal_paths(code, max_depth=max_hops))
-
-        # Deduplicate causal paths by (target_code, chain codes)
-        seen_paths: set[tuple[str, tuple[str, ...]]] = set()
-        unique_paths: list[dict[str, Any]] = []
-        for path in causal_paths:
-            chain_sig = tuple(n.get("code", "") for n in path.get("hfacs_chain", []))
-            key = (path.get("target_code", ""), chain_sig)
-            if key not in seen_paths:
-                seen_paths.add(key)
-                unique_paths.append(path)
-
-        context.causal_paths = unique_paths[:12]
-        context.hfacs_factors = graph_ctx.get("hfacs_factors", [])
-        context.precursor_links = graph_ctx.get("precursor_links", [])
-        context.superseded_revisions = graph_ctx.get("superseded_revisions", [])
-
-        # Step 3: Collect verified EvidenceSpans
-        spans = list(graph_ctx.get("evidence_spans", []))
-        if not spans:
-            for chunk in vector_results:
-                spans.extend(chunk.get("evidence_spans", []))
-        context.evidence_spans = self._dedupe_spans(spans)
-
-        # Step 4: Detect contested active claims if present
-        context.contested_claims = self._detect_conflicts(graph_ctx.get("claims", []))
-
-        return context
-
-    def _vector_search(
-        self,
-        query: str,
-        top_k: int,
-        min_similarity: float,
-    ) -> list[dict[str, Any]]:
-        """Rank documents using TF-IDF cosine similarity + exact doc/taxonomy boost."""
-        self._ensure_index()
-        if not self._docs or self._vectorizer is None or self._doc_matrix is None:
-            return []
-
-        q_vec = self._vectorizer.transform([query])
-        sims = cosine_similarity(q_vec, self._doc_matrix).ravel()
-        query_lower = query.lower()
-
-        # Check explicit NTSB/ASRS IDs mentioned in query
-        ntsb_pattern = r"\b(?:DCA|CEN|ERA|WPR|ANC)\d{2}[A-Z]{2}\d{3}\b"
-        explicit_ids = set(re.findall(ntsb_pattern, query.upper()))
-        explicit_acns = set(re.findall(r"\b\d{6,8}\b", query))
-        query_cictts = self._detect_query_cictt(query)
-
-        scored: list[tuple[float, dict[str, Any]]] = []
-        for idx, doc in enumerate(self._docs):
-            sim = float(sims[idx])
-            doc_id = doc["doc_id"]
-            if doc_id in explicit_ids or doc_id in explicit_acns:
-                sim = max(sim, 0.92)
-            # Boost documents matching explicit CICTT code or keyword alias in query
-            if query_cictts:
-                doc_text_low = doc["text"].lower()
-                for code in query_cictts:
-                    aliases = CICTT_ALIAS_MAP.get(code, (code.lower(),))
-                    if any(a in doc_text_low for a in aliases) and any(
-                        tok in doc_text_low for tok in re.findall(r"[a-z]{4,}", query_lower)
-                    ):
-                        sim = max(sim, sim + 0.12)
-
-            if sim >= min_similarity:
-                scored.append((min(1.0, sim), doc))
-
-        scored.sort(key=lambda item: item[0], reverse=True)
-        results: list[dict[str, Any]] = []
-        for score, doc in scored[:top_k]:
-            results.append({**doc, "score": round(score, 4)})
-        return results
-
-    @staticmethod
-    def _detect_query_cictt(query: str) -> list[str]:
-        """Identify CICTT occurrence codes referenced directly or via domain aliases."""
-        q_upper = query.upper()
-        q_lower = query.lower()
-        found: list[str] = []
-        for code in CICTTCode:
-            if re.search(rf"\b{re.escape(code.value)}\b", q_upper):
-                found.append(code.value)
-        for code_str, aliases in CICTT_ALIAS_MAP.items():
-            if code_str not in found and any(alias in q_lower for alias in aliases):
-                found.append(code_str)
-        return found
-
-    @staticmethod
-    def _dedupe_spans(spans: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        seen: set[tuple[str, str]] = set()
-        unique: list[dict[str, Any]] = []
-        for sp in spans:
-            quote = sp.get("verbatim_quote", "").strip()
-            doc_id = sp.get("source_doc_id", "")
-            if quote and (doc_id, quote) not in seen:
-                seen.add((doc_id, quote))
-                unique.append(sp)
-        return unique
-
-    @staticmethod
-    def _detect_conflicts(claims: list[dict[str, Any]]) -> list[str]:
-        """Flag contradictory active claims for the same investigation (fail-closed safety)."""
-        by_doc: dict[str, list[str]] = {}
-        for c in claims:
-            if c.get("status") == ClaimStatus.ACTIVE.value:
-                doc_id = c.get("source_doc_id", "")
-                by_doc.setdefault(doc_id, []).append(c.get("statement", "").lower())
-
-        conflicts: list[str] = []
-        for doc_id, stmts in by_doc.items():
-            joined = " ".join(stmts)
-            if "no mechanical failure" in joined and "mechanical failure" in joined.replace(
-                "no mechanical failure", ""
+def cited_claims(
+    context: dict[str, Any], sections: frozenset[str], statuses: frozenset[str]
+) -> list[dict[str, Any]]:
+    spans = {span["span_id"]: span for span in context["evidence_spans"]}
+    matches: list[dict[str, Any]] = []
+    for claim in context["claims"]:
+        if claim["status"] not in statuses:
+            continue
+        for span_id in claim["evidence_span_ids"]:
+            span = spans.get(span_id)
+            if (
+                span
+                and span["section"] in sections
+                and claim["statement"] == span["verbatim_quote"]
             ):
-                conflicts.append(f"Contradictory active mechanical failure claims in {doc_id}")
-        return conflicts
+                rendered = citation(span)
+                if rendered:
+                    matches.append(rendered)
+    return sorted(
+        matches,
+        key=lambda item: (
+            item["section"] != "Synopsis",
+            item["page"] or 0,
+            item["span_id"],
+        ),
+    )
+
+
+def active_findings(context: dict[str, Any]) -> list[dict[str, Any]]:
+    return cited_claims(context, FINDINGS_SECTIONS, frozenset({ClaimStatus.ACTIVE}))
+
+
+def contested_findings(findings: list[dict[str, Any]]) -> bool:
+    return (
+        len({item["document_version"] for item in findings}) > 1
+        and len({item["verbatim_quote"] for item in findings}) > 1
+    )
 
 
 class GraphRAGEngine:
-    """Fail-closed Graph-RAG query engine enforcing span-level citations."""
+    """Answer supported single-case requests only when their evidence is available."""
 
     def __init__(self, store: GraphStore | None = None) -> None:
-        self.settings = get_settings()
-        self.retriever = HybridRetriever(store=store)
-        self._llm_client: Any = None
+        self.store = store if store is not None else get_graph_store()
 
     def query(
         self,
@@ -289,279 +162,212 @@ class GraphRAGEngine:
         min_confidence: float = 0.25,
         require_evidence: bool = True,
     ) -> RAGResponse:
-        """Execute a Graph-RAG query with strict citation grounding and fail-closed abstention."""
-        logger.info(f"Graph-RAG query: {question[:100]}")
-
-        context = self.retriever.retrieve(
-            question,
-            max_hops=max_hops,
-            top_k=8,
-            min_similarity=0.10,
+        # These parameters remain compatible with CLI/API callers. Evidence is always required.
+        if not 0.0 <= min_confidence <= 1.0:
+            raise ValueError("Minimum confidence must be within [0, 1].")
+        ids = set(EXPLICIT_ID.findall(question.upper()))
+        if len(ids) != 1:
+            return abstain("Ask about one NTSB investigation ID or NASA ASRS accession number.")
+        source_id = ids.pop()
+        intent = requested_intent(question, source_id)
+        context = self.store.get_causal_context_for_docs(
+            [source_id], max_hops if intent == "hfacs" else 0
         )
-
-        # Fail-closed check 1: Missing evidence
-        if require_evidence and not context.has_evidence:
-            return RAGResponse(
-                answer="",
-                confidence=0.0,
-                is_abstention=True,
-                abstention_reason=(
-                    "Fail-closed abstention: no supporting EvidenceSpans or matching "
-                    "investigation records were found in the knowledge graph."
-                ),
+        if not context["evidence_spans"]:
+            return abstain(f"{source_id} is outside the verified corpus.")
+        if intent is None:
+            return abstain(
+                "The verified corpus cannot answer this request. Try findings or a case summary."
             )
-
-        # Fail-closed check 2: Contested active claims
-        if context.contested_claims:
-            return RAGResponse(
-                answer="",
-                confidence=0.0,
-                is_abstention=True,
-                abstention_reason=(
-                    "Fail-closed abstention: contested or contradictory active claims found — "
-                    + "; ".join(context.contested_claims)
-                ),
+        findings = active_findings(context)
+        if contested_findings(findings):
+            return abstain("The available final findings conflict across source versions.")
+        if intent == "findings":
+            return self._extractive(findings, "NTSB findings")
+        if intent == "narrative":
+            narratives = cited_claims(
+                context,
+                NARRATIVE_SECTIONS,
+                frozenset({ClaimStatus.ACTIVE, ClaimStatus.PRELIMINARY}),
             )
-
-        # Compute calibrated confidence from retrieval similarity + graph path coverage
-        top_sim = max(context.similarity_scores) if context.similarity_scores else 0.0
-        graph_bonus = 0.20 if context.has_causal_paths else 0.0
-        span_bonus = min(0.15, 0.03 * len(context.evidence_spans))
-        confidence = round(min(0.98, top_sim * 0.75 + graph_bonus + span_bonus), 4)
-
-        # Fail-closed check 3: Below minimum confidence threshold
-        if confidence < min_confidence:
-            return RAGResponse(
-                answer="",
-                confidence=confidence,
-                is_abstention=True,
-                abstention_reason=(
-                    f"Fail-closed abstention: retrieval confidence ({confidence:.2f}) is below "
-                    f"the required threshold ({min_confidence:.2f})."
-                ),
+            label = (
+                "NASA ASRS reporter account"
+                if source_id.isdecimal()
+                else "NTSB investigation narrative"
             )
-
-        # Build verified citations from EvidenceSpans (prioritize top retrieved docs)
-        doc_rank = {c["doc_id"]: c["score"] for c in context.narrative_chunks}
-        sorted_spans = sorted(
-            context.evidence_spans,
-            key=lambda s: doc_rank.get(s.get("source_doc_id", ""), 0.0),
-            reverse=True,
-        )
-
-        citations: list[dict[str, Any]] = []
-        for sp in sorted_spans[:8]:
-            doc_id = sp.get("source_doc_id", "")
-            citations.append(
-                {
-                    "source_id": doc_id,
-                    "source_type": sp.get("source", "ntsb"),
-                    "section": sp.get("section") or "Narrative",
-                    "verbatim_quote": sp.get("verbatim_quote", ""),
-                    "confidence": round(doc_rank.get(doc_id, confidence), 4),
-                }
-            )
-
-        superseded_notes = [
-            (
-                f"Superseded preliminary claim: '{rev['superseded_claim']}' "
-                f"-> Final: '{rev['active_claim']}'"
-            )
-            for rev in context.superseded_revisions
-        ]
-
-        answer = self._synthesize_grounded_answer(question, context, citations, superseded_notes)
-
-        return RAGResponse(
-            answer=answer,
-            confidence=confidence,
-            citations=citations,
-            causal_path=context.causal_paths,
-            is_abstention=False,
-            abstention_reason=None,
-            precursor_count=len(context.precursor_links),
-            superseded_notes=superseded_notes,
-        )
-
-    def _synthesize_grounded_answer(
-        self,
-        question: str,
-        context: RetrievedContext,
-        citations: list[dict[str, Any]],
-        superseded_notes: list[str],
-    ) -> str:
-        """Generate grounded answer using LLM if configured, else deterministic synthesis."""
-        provider = self.settings.llm.provider.lower()
-        if provider in ("openai", "openai_compatible") and (
-            self.settings.llm.api_key or self.settings.llm.base_url
-        ):
-            try:
-                return self._call_grounded_llm(question, context, citations)
-            except Exception as e:
-                logger.warning(f"LLM synthesis failed ({e}); falling back to structured synthesis")
-
-        return self._deterministic_synthesis(context, citations, superseded_notes)
-
-    def _call_grounded_llm(
-        self,
-        question: str,
-        context: RetrievedContext,
-        citations: list[dict[str, Any]],
-    ) -> str:
-        from openai import OpenAI
-
-        if self._llm_client is None:
-            kwargs: dict[str, Any] = {"api_key": self.settings.llm.api_key or "local-key"}
-            if self.settings.llm.base_url:
-                kwargs["base_url"] = self.settings.llm.base_url
-            self._llm_client = OpenAI(**kwargs)
-
-        evidence_block = "\n".join(
-            f'- [{c["source_id"]} | {c["section"]}]: "{c["verbatim_quote"]}"' for c in citations
-        )
-        paths_block = "\n".join(
-            " -> ".join(f"{n['code']} ({n['label']})" for n in p.get("hfacs_chain", []))
-            + f" => {p.get('target_code')}"
-            for p in context.causal_paths[:5]
-        )
-        prompt = (
-            f"Question: {question}\n\n"
-            f"Verified Causal Paths:\n{paths_block or 'None'}\n\n"
-            f"Verified Evidence Spans (cite using [source_id]):\n{evidence_block}\n\n"
-            "Write a concise, strictly grounded aviation safety answer citing ONLY the "
-            "provided Evidence Spans and causal chains."
-        )
-        resp = self._llm_client.chat.completions.create(
-            model=self.settings.llm.model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "You are AeroGraph, a fail-closed aviation safety assistant. "
-                        "Cite every claim."
-                    ),
-                },
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0.0,
-            max_tokens=600,
-        )
-        return str(resp.choices[0].message.content or "")
+            if narratives and narratives[0]["section"] == "Preliminary Narrative":
+                label = "NTSB preliminary narrative"
+            return self._extractive(narratives, label)
+        if intent == "hfacs":
+            return self._paths(context)
+        if intent == "related":
+            return self._related(source_id, context)
+        return self._revision(context)
 
     @staticmethod
-    def _deterministic_synthesis(
-        context: RetrievedContext,
-        citations: list[dict[str, Any]],
-        superseded_notes: list[str],
-    ) -> str:
-        """Synthesize a structured, citation-grounded explanation directly from graph evidence."""
-        lines: list[str] = []
+    def _extractive(citations: list[dict[str, Any]], label: str) -> RAGResponse:
+        if not citations:
+            return abstain(f"No supporting {label.lower()} is available in the verified corpus.")
+        item = citations[0]
+        return RAGResponse(
+            answer=f"{label} [{item['source_id']}]\n\n{item['verbatim_quote']}",
+            confidence=1.0,
+            citations=[item],
+        )
 
-        ntsb_chunks = [c for c in context.narrative_chunks if c["source_type"] == "ntsb"]
-        asrs_chunks = [c for c in context.narrative_chunks if c["source_type"] == "asrs"]
+    @staticmethod
+    def _paths(context: dict[str, Any]) -> RAGResponse:
+        available = {}
+        for span in context["evidence_spans"]:
+            if rendered := citation(span):
+                available[rendered["span_id"]] = rendered
+        paths = []
+        evidence: dict[str, dict[str, Any]] = {}
+        for path in context["causal_paths"]:
+            span_ids = path["evidence_span_ids"]
+            if not span_ids or len(set(evidence) | set(span_ids)) > EVIDENCE_BUDGET:
+                continue
+            if any(
+                span_id not in available
+                or available[span_id]["source_id"] != path["source_id"]
+                or available[span_id]["document_version"] != path["document_version"]
+                for span_id in span_ids
+            ):
+                continue
+            paths.append(path)
+            evidence.update((span_id, available[span_id]) for span_id in span_ids)
+        if not paths:
+            return abstain(
+                "No reviewed causal path with source evidence is available for this case."
+            )
+        lines = [
+            " → ".join(
+                [
+                    *(f"{node['label']} ({node['code']})" for node in path["hfacs_chain"]),
+                    path["target_code"],
+                ]
+            )
+            for path in paths
+        ]
+        return RAGResponse(
+            answer="AeroGraph HFACS annotations of NTSB findings\n\n" + "\n".join(lines),
+            confidence=1.0,
+            citations=list(evidence.values()),
+            causal_path=paths,
+        )
 
-        if ntsb_chunks:
-            top = ntsb_chunks[:3]
-            ids = ", ".join(c["doc_id"] for c in top)
-            lines.append(f"Relevant NTSB Investigations: {ids}.")
-        if asrs_chunks:
-            acns = ", ".join(f"ASRS {c['doc_id']}" for c in asrs_chunks[:3])
-            lines.append(f"Related Near-Miss Incident Reports: {acns}.")
+    def _related(self, source_id: str, context: dict[str, Any]) -> RAGResponse:
+        links = context["related_reports"][:3]
+        related_context = self.store.get_causal_context_for_docs(
+            [edge["source_id"] for edge in links], max_hops=0
+        )
+        synopses = {
+            item["source_id"]: item
+            for item in cited_claims(
+                related_context, frozenset({"Synopsis"}), frozenset({ClaimStatus.ACTIVE})
+            )
+        }
+        reports = [
+            {
+                "asrs_acn": edge["source_id"],
+                "ntsb_id": source_id,
+                "score": edge["props"]["score"],
+                "span_id": synopses[edge["source_id"]]["span_id"],
+            }
+            for edge in links
+            if edge["source_id"] in synopses
+        ]
+        if not reports:
+            return abstain(
+                "No ASRS similarity links with source citations are available for this case."
+            )
+        ids = ", ".join(item["asrs_acn"] for item in reports)
+        return RAGResponse(
+            answer=f"Textually similar NASA ASRS reports for {source_id}. "
+            f"These are voluntary reporter accounts.\n\nASRS {ids}.",
+            confidence=1.0,
+            citations=[synopses[item["asrs_acn"]] for item in reports],
+            related_reports=reports,
+        )
 
-        if context.causal_paths:
-            lines.append("Validated HFACS Causal Chains:")
-            for path in context.causal_paths[:4]:
-                chain_str = " -> ".join(
-                    f"L{n.get('level', '?')} {n.get('code')} ({n.get('label')})"
-                    for n in path.get("hfacs_chain", [])
+    @staticmethod
+    def _revision(context: dict[str, Any]) -> RAGResponse:
+        spans = {span["span_id"]: span for span in context["evidence_spans"]}
+        for pair in context["superseded_revisions"]:
+            items = []
+            for key in ("superseded_claim", "active_claim"):
+                claim = pair[key]
+                for span_id in claim["evidence_span_ids"]:
+                    span = spans.get(span_id)
+                    if (
+                        span
+                        and claim["statement"] == span["verbatim_quote"]
+                        and (item := citation(span))
+                    ):
+                        items.append(item)
+                        break
+            if len(items) == 2:
+                note = "The later final findings supersede the preliminary report."
+                return RAGResponse(
+                    answer=f"{note}\n\nSee the preliminary and final excerpts.",
+                    confidence=1.0,
+                    citations=items,
+                    superseded_notes=[note],
                 )
-                lines.append(f"- {chain_str} -> {path.get('target_code')}")
-
-        if context.precursor_links:
-            precursor_ids = sorted(
-                {
-                    lnk.get("source_id", "")
-                    for lnk in context.precursor_links
-                    if lnk.get("source_id")
-                }
-            )[:5]
-            if precursor_ids:
-                lines.append(f"Cross-Dataset ASRS Precursors Linked: {', '.join(precursor_ids)}.")
-
-        if citations:
-            lines.append("Primary Source Citations:")
-            for cit in citations[:4]:
-                lines.append(f'- [{cit["source_id"]} | {cit["section"]}] "{cit["verbatim_quote"]}"')
-
-        if superseded_notes:
-            lines.append("Docket Revision Notes:")
-            lines.extend(f"- {note}" for note in superseded_notes[:2])
-
-        return "\n".join(lines)
+        return abstain(
+            "No linked preliminary and final source versions are available for this case."
+        )
 
 
 class NaiveVectorRAG:
-    """Baseline Naive Vector-only RAG without ontology, graph traversal, or abstention."""
+    """TF-IDF search over the same pinned spans, without graph relationships."""
 
     def __init__(self, store: GraphStore | None = None) -> None:
-        self._store = store
-        self._vectorizer: TfidfVectorizer | None = None
-        self._doc_matrix: Any = None
-        self._docs: list[dict[str, Any]] = []
-
-    @property
-    def store(self) -> GraphStore:
-        if self._store is None:
-            from aerograph.graph.store import get_graph_store
-
-            self._store = get_graph_store(prefer_neo4j=False)
-        return self._store
-
-    def _ensure_index(self) -> None:
-        if self._vectorizer is not None and self._docs:
-            return
-        self._docs = self.store.get_searchable_documents()
-        if not self._docs:
-            return
-        self._vectorizer = TfidfVectorizer(stop_words="english", max_features=3000)
-        self._doc_matrix = self._vectorizer.fit_transform([d["text"] for d in self._docs])
-
-    def query(self, question: str, top_k: int = 3) -> RAGResponse:
-        """Retrieve top-k chunks by raw vector similarity and answer unconditionally."""
-        self._ensure_index()
-        if not self._docs or self._vectorizer is None or self._doc_matrix is None:
-            return RAGResponse(
-                answer="Unable to retrieve documents.",
-                confidence=0.0,
-                is_abstention=False,
+        self.store = store if store is not None else get_graph_store(prefer_neo4j=False)
+        self._spans = [
+            span
+            for doc in self.store.get_searchable_documents()
+            for span in doc["evidence_spans"]
+            if citation(span)
+        ]
+        self._vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
+        self._matrix = (
+            self._vectorizer.fit_transform(
+                [
+                    f"{span['source_doc_id']} {span['section']} {span['verbatim_quote']}"
+                    for span in self._spans
+                ]
             )
-
-        q_vec = self._vectorizer.transform([question])
-        sims = cosine_similarity(q_vec, self._doc_matrix).ravel()
-        top_indices = np.argsort(sims)[::-1][:top_k]
-
-        chunks: list[dict[str, Any]] = []
-        citations: list[dict[str, Any]] = []
-        for idx in top_indices:
-            doc = self._docs[int(idx)]
-            score = float(sims[int(idx)])
-            chunks.append({**doc, "score": score})
-            citations.append(
-                {
-                    "source_id": doc["doc_id"],
-                    "source_type": doc["source_type"],
-                    "section": "Raw Chunk",
-                    "verbatim_quote": doc["text"][:220],
-                    "confidence": round(score, 4),
-                }
-            )
-
-        best_score = float(sims[int(top_indices[0])]) if len(top_indices) > 0 else 0.0
-        summary = " ".join(c["text"][:260] for c in chunks)
-        return RAGResponse(
-            answer=f"Based on text similarity: {summary}",
-            confidence=round(best_score, 4),
-            citations=citations,
-            causal_path=[],
-            is_abstention=False,
+            if self._spans
+            else None
         )
+
+    def query(self, question: str, top_k: int = EVIDENCE_BUDGET) -> RAGResponse:
+        if self._matrix is None:
+            return abstain("No source text available.")
+        vector = self._vectorizer.transform([question])
+        scores = cosine_similarity(vector, self._matrix).ravel()
+        ids = set(EXPLICIT_ID.findall(question.upper()))
+        intent = requested_intent(question, next(iter(ids))) if len(ids) == 1 else None
+        sections = (
+            FINDINGS_SECTIONS
+            if intent == "findings"
+            else (NARRATIVE_SECTIONS if intent == "narrative" else frozenset())
+        )
+        candidates = sorted(
+            range(len(self._spans)),
+            key=lambda i: (-float(scores[i]), self._spans[i]["span_id"]),
+        )
+        citations: list[dict[str, Any]] = []
+        for index in candidates:
+            if len(citations) == min(top_k, EVIDENCE_BUDGET) or scores[index] <= 0:
+                break
+            span = self._spans[index]
+            if sections and span["section"] not in sections:
+                continue
+            if (item := citation(span)) is not None:
+                citations.append(item)
+        if not citations:
+            return abstain("No matching source text.")
+        # Use the same one-excerpt answer budget as the graph's direct answers.
+        return GraphRAGEngine._extractive(citations, "Top text match")

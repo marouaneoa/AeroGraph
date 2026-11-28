@@ -1,0 +1,76 @@
+{
+  "DCA23FA149": [
+    {
+      "section": "What We Found",
+      "document_version": "8a514d29ac200f90838a4fc59f560e3b782bc8b3fb50c20829509a46d75009be",
+      "quote": "Contributing to the controller’s incorrect assumption were his expectation bias regarding the SWA airplane’s departure, his lack of situational awareness regarding the SWA airplane’s position when the flight crew requested takeoff clearance, and the air traffic control tower’s lack of training (before the incident) on low-visibility operations.",
+      "subject": "PRE-AMS",
+      "predicate": "ENABLES",
+      "object": "ACT-DE"
+    },
+    {
+      "section": "What We Found",
+      "document_version": "8a514d29ac200f90838a4fc59f560e3b782bc8b3fb50c20829509a46d75009be",
+      "quote": "We determined that the probable cause of this incident was the local controller’s incorrect assumption that the Southwest Airlines (SWA) airplane would depart from the runway before the Federal Express airplane arrived on the same runway, which resulted in a loss of separation between both airplanes.",
+      "subject": "ACT-DE",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "RI"
+    }
+  ],
+  "DCA24MA063": [
+    {
+      "section": "What We Found",
+      "document_version": "3da00ad273d291470f069e35897838b8a9d60ef3e2045562194119d99a4338dc",
+      "quote": "We determined that the probable cause of this accident was the in-flight separation of the left MED plug due to Boeing’s failure to provide adequate training, guidance, and oversight necessary to ensure that manufacturing personnel could consistently and correctly comply with its parts removal process, which was intended to document and ensure that the securing bolts and hardware that were removed to facilitate rework during the manufacturing process were properly reinstalled.",
+      "subject": "SUP-IS",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "SCF-NP"
+    },
+    {
+      "section": "What We Found",
+      "document_version": "3da00ad273d291470f069e35897838b8a9d60ef3e2045562194119d99a4338dc",
+      "quote": "Contributing to the accident was the FAA’s ineffective compliance enforcement surveillance and audit planning activities, which failed to adequately identify and ensure that Boeing addressed the repetitive and systemic nonconformance issues associated with its parts removal process.",
+      "subject": "ORG-OP",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "SCF-NP"
+    }
+  ],
+  "DCA19MA086": [
+    {
+      "section": "What We Found",
+      "document_version": "20971d59ca70d64079cb423dd8b4167fe2b5b8dc3850d19d70684560e6ddc445",
+      "quote": "The probable cause of this accident was the inappropriate response by the first officer as the pilot flying to an inadvertent activation of the go-around mode, which led to his spatial disorientation and nose-down control inputs that placed the airplane in a steep descent from which the crew did not recover.",
+      "subject": "ACT-SBE",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "LOC-I"
+    }
+  ],
+  "CEN16MA036": [
+    {
+      "section": "What We Found",
+      "document_version": "f0c29548c48fe4392b1096f3e87bd9fd101d5ee99bb6e458dce8d8e87bf47c63",
+      "quote": "We determined that the probable cause of this accident was the flight crew’s mismanagement of the approach and multiple deviations from company standard operating procedures, which placed the airplane in an unsafe situation and led to an unstabilized approach, a descent below minimum descent altitude without visual contact with the runway environment, and an aerodynamic stall.",
+      "subject": "ACT-DE",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "LOC-I"
+    },
+    {
+      "section": "What We Found",
+      "document_version": "f0c29548c48fe4392b1096f3e87bd9fd101d5ee99bb6e458dce8d8e87bf47c63",
+      "quote": "Contributing to the accident were Execuflight’s casual attitude toward compliance with standards; its inadequate hiring, training, and operational oversight of the flight crew; the company’s lack of a formal safety program; and the Federal Aviation Administration’s insufficient oversight of the company’s training program and flight operations.",
+      "subject": "SUP-IS",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "LOC-I"
+    }
+  ],
+  "DCA13MA133": [
+    {
+      "section": "What We Found",
+      "document_version": "e09967a1e43c11cd6692908a557f85ce0d7ec02ae70d8f02f3fc48b080f623b1",
+      "quote": "We determined that the probable cause of this accident was the flight crew’s continuation of an unstabilized approach and their failure to monitor the aircraft’s altitude during the approach, which led to an inadvertent descent below the minimum approach altitude and subsequently into terrain.",
+      "subject": "ACT-DE",
+      "predicate": "CONTRIBUTED_TO",
+      "object": "CFIT"
+    }
+  ]
+}

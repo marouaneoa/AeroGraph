@@ -1,6 +1,6 @@
 """AeroGraph configuration management.
 
-Loads settings from environment variables and .env files using pydantic-settings pattern.
+Loads settings from environment variables and an optional .env file.
 """
 
 from __future__ import annotations
@@ -8,11 +8,16 @@ from __future__ import annotations
 import os
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 # Project root directory
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_RESOURCES = Path(__file__).resolve().parent / "resources"
+RESOURCE_ROOT = PACKAGE_RESOURCES if PACKAGE_RESOURCES.is_dir() else PROJECT_ROOT
+DEFAULT_DATA_DIR = Path.cwd() / "data" if PACKAGE_RESOURCES.is_dir() else PROJECT_ROOT / "data"
 
 
 class Neo4jSettings(BaseModel):
@@ -54,11 +59,11 @@ class IngestionSettings(BaseModel):
     """Data ingestion configuration."""
 
     raw_data_dir: Path = Field(
-        default=PROJECT_ROOT / "data" / "raw",
+        default=DEFAULT_DATA_DIR / "raw",
         description="Directory for raw data files",
     )
     processed_data_dir: Path = Field(
-        default=PROJECT_ROOT / "data" / "processed",
+        default=DEFAULT_DATA_DIR / "processed",
         description="Directory for processed data files",
     )
     ntsb_start_year: int = Field(default=2010, description="NTSB data start year")
@@ -71,12 +76,13 @@ class Settings(BaseModel):
 
     environment: str = Field(default="development", description="Runtime environment")
     log_level: str = Field(default="INFO", description="Logging level")
+    graph_backend: Literal["auto", "local", "neo4j"] = "auto"
     neo4j: Neo4jSettings = Field(default_factory=Neo4jSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
     embedding: EmbeddingSettings = Field(default_factory=EmbeddingSettings)
     ingestion: IngestionSettings = Field(default_factory=IngestionSettings)
     ontology_dir: Path = Field(
-        default=PROJECT_ROOT / "ontology",
+        default=RESOURCE_ROOT / "ontology",
         description="Directory containing ontology files",
     )
 
@@ -84,6 +90,7 @@ class Settings(BaseModel):
 @lru_cache
 def get_settings() -> Settings:
     """Load and cache application settings from environment variables."""
+    load_dotenv(Path.cwd() / ".env", override=False)
     # Load from environment with prefix mapping
     neo4j = Neo4jSettings(
         uri=os.getenv("NEO4J_URI", "bolt://localhost:7687"),
@@ -95,10 +102,11 @@ def get_settings() -> Settings:
     anthropic_key = os.getenv("ANTHROPIC_API_KEY", "")
     default_provider = "openai" if openai_key else ("anthropic" if anthropic_key else "local")
 
+    provider = os.getenv("LLM_PROVIDER", default_provider)
     llm = LLMSettings(
-        provider=os.getenv("LLM_PROVIDER", default_provider),
+        provider=provider,
         model=os.getenv("LLM_MODEL", "gpt-4o"),
-        api_key=openai_key or anthropic_key,
+        api_key=anthropic_key if provider == "anthropic" else openai_key,
         base_url=os.getenv("LLM_BASE_URL") or None,
         temperature=float(os.getenv("LLM_TEMPERATURE", "0.0")),
         max_tokens=int(os.getenv("LLM_MAX_TOKENS", "4096")),
@@ -107,10 +115,18 @@ def get_settings() -> Settings:
         model_name=os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2"),
     )
 
-    return Settings(
-        environment=os.getenv("ENVIRONMENT", "development"),
-        log_level=os.getenv("LOG_LEVEL", "INFO"),
-        neo4j=neo4j,
-        llm=llm,
-        embedding=embedding,
+    data_dir = Path(os.getenv("AEROGRAPH_DATA_DIR", str(DEFAULT_DATA_DIR))).resolve()
+    return Settings.model_validate(
+        dict(
+            environment=os.getenv("ENVIRONMENT", "development"),
+            log_level=os.getenv("LOG_LEVEL", "INFO"),
+            graph_backend=os.getenv("GRAPH_BACKEND", "auto"),
+            neo4j=neo4j,
+            llm=llm,
+            embedding=embedding,
+            ingestion=IngestionSettings(
+                raw_data_dir=data_dir / "raw",
+                processed_data_dir=data_dir / "processed",
+            ),
+        )
     )

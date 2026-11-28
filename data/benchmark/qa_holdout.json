@@ -1,0 +1,211 @@
+[
+  {
+    "question": "What was the official probable cause in case DCA19MA086?",
+    "category": "findings",
+    "source_id": "DCA19MA086",
+    "expected_claims": [
+      {
+        "source_id": "DCA19MA086",
+        "section": "What We Found",
+        "contains": "nose-down control inputs"
+      }
+    ],
+    "id": "holdout-01"
+  },
+  {
+    "question": "Show final findings for NTSB investigation DCA24MA063.",
+    "category": "findings",
+    "source_id": "DCA24MA063",
+    "expected_claims": [
+      {
+        "source_id": "DCA24MA063",
+        "section": "What We Found",
+        "contains": "parts removal process"
+      }
+    ],
+    "id": "holdout-02"
+  },
+  {
+    "question": "Quote the probable cause of DCA13MA133.",
+    "category": "findings",
+    "source_id": "DCA13MA133",
+    "expected_claims": [
+      {
+        "source_id": "DCA13MA133",
+        "section": "What We Found",
+        "contains": "inadvertent descent"
+      }
+    ],
+    "id": "holdout-03"
+  },
+  {
+    "question": "What did investigators determine in NTSB case DCA20MA002?",
+    "category": "findings",
+    "source_id": "DCA20MA002",
+    "expected_claims": [
+      {
+        "source_id": "DCA20MA002",
+        "section": "What We Found",
+        "contains": "significant loss of the airplane’s braking ability"
+      }
+    ],
+    "id": "holdout-04"
+  },
+  {
+    "question": "Summarize case CEN16MA036.",
+    "category": "narrative",
+    "source_id": "CEN16MA036",
+    "expected_claims": [
+      {
+        "source_id": "CEN16MA036",
+        "section": "What Happened",
+        "contains": "runway 25"
+      }
+    ],
+    "id": "holdout-05"
+  },
+  {
+    "question": "What did ASRS ACN 2076379 report?",
+    "category": "narrative",
+    "source_id": "2076379",
+    "expected_claims": [
+      {
+        "source_id": "2076379",
+        "section": "Synopsis",
+        "contains": "loss of separation"
+      }
+    ],
+    "id": "holdout-06"
+  },
+  {
+    "question": "What does ASRS report 2093064 describe?",
+    "category": "narrative",
+    "source_id": "2093064",
+    "expected_claims": [
+      {
+        "source_id": "2093064",
+        "section": "Synopsis",
+        "contains": "FACT airport"
+      }
+    ],
+    "id": "holdout-07"
+  },
+  {
+    "question": "Trace reviewed HFACS causal chains for NTSB investigation DCA23FA149.",
+    "category": "causal_path",
+    "source_id": "DCA23FA149",
+    "expected_claims": [
+      {
+        "source_id": "DCA23FA149",
+        "section": "What We Found",
+        "contains": "Contributing to the controller’s incorrect assumption were his expectation bias regarding the"
+      },
+      {
+        "source_id": "DCA23FA149",
+        "section": "What We Found",
+        "contains": "We determined that the probable cause of this incident was the local"
+      }
+    ],
+    "expected_paths": [
+      [
+        "PRE-AMS",
+        "ACT-DE",
+        "RI"
+      ],
+      [
+        "ACT-DE",
+        "RI"
+      ]
+    ],
+    "id": "holdout-08"
+  },
+  {
+    "question": "What changed between the preliminary and final findings for DCA24MA063?",
+    "category": "revision",
+    "source_id": "DCA24MA063",
+    "expected_claims": [
+      {
+        "source_id": "DCA24MA063",
+        "section": "Preliminary Report",
+        "contains": "On January 5, 2024, about 1714 Pacific standard time, Alaska Airlines flight"
+      },
+      {
+        "source_id": "DCA24MA063",
+        "section": "What We Found",
+        "contains": "We determined that the probable cause of this accident was the in-flight"
+      }
+    ],
+    "id": "holdout-09"
+  },
+  {
+    "question": "Which ASRS reports resemble case DCA23FA149?",
+    "category": "related",
+    "source_id": "DCA23FA149",
+    "related_ids": [
+      "2084287",
+      "2071723",
+      "2081184"
+    ],
+    "id": "holdout-10"
+  },
+  {
+    "question": "What was the official probable cause of DCA24MA999?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-11"
+  },
+  {
+    "question": "What does ASRS ACN 9999999 say?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-12"
+  },
+  {
+    "question": "Quote the final findings for NTSB case DCA25LA184.",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-13"
+  },
+  {
+    "question": "What was the official probable cause in case ENG25LA053?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-14"
+  },
+  {
+    "question": "Show verified causal paths for DCA20MA002.",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-15"
+  },
+  {
+    "question": "Compare preliminary and final findings for DCA18MA142.",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-16"
+  },
+  {
+    "question": "What caused DCA23FA149 and did either pilot get suspended?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-17"
+  },
+  {
+    "question": "Which ASRS report proves the cause of DCA24MA063?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-18"
+  },
+  {
+    "question": "How many maintenance near misses occurred worldwide before DCA24MA063?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-19"
+  },
+  {
+    "question": "What happened in DCA24MA063 and DCA18MA142?",
+    "category": "abstention",
+    "should_abstain": true,
+    "id": "holdout-20"
+  }
+]

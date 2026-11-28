@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from aerograph.config import PROJECT_ROOT, get_settings
+from aerograph.config import RESOURCE_ROOT, get_settings
 from aerograph.ingestion.asrs import ASRSIngestor, ASRSRecordBundle
 from aerograph.ingestion.ntsb import NTSBIngestor, NTSBRecordBundle
 from aerograph.models.domain import IncidentReport, Investigation
@@ -19,7 +19,7 @@ from aerograph.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-SAMPLES_DIR = PROJECT_ROOT / "data" / "samples"
+SAMPLES_DIR = RESOURCE_ROOT / "data" / "samples"
 
 
 @dataclass
@@ -54,8 +54,8 @@ class IngestionPipeline:
 
     Lookup priority per source:
     1. Raw files in `data/raw/{ntsb,asrs}/` (JSON, CSV, PDF)
-    2. Curated sample datasets in `data/samples/` (if `use_samples=True`)
-    3. Live fetch from NTSB CAROL API or ASRS Report Set downloads (if `fetch_remote=True`)
+    2. Live fetch from NTSB CAROL API or ASRS Report Set downloads (if requested)
+    3. Legacy sample fixtures in `data/samples/` as fallback
     """
 
     def __init__(self, samples_dir: Path | None = None) -> None:
@@ -147,7 +147,12 @@ class IngestionPipeline:
             logger.info(f"Loading curated NTSB sample dataset from {sample_file}")
             raw_records = self.ntsb.parse_json_file(sample_file)
 
-        return self.ntsb.parse_bundles(raw_records)
+        bundles = self.ntsb.parse_bundles(raw_records)
+        return [
+            bundle
+            for bundle in bundles
+            if start_year <= bundle.investigation.event_date.year <= end_year
+        ]
 
     def _ingest_asrs(
         self,

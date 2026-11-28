@@ -135,6 +135,7 @@ class NTSBIngestor(BaseIngestor):
         self.ntsb_dir = self.raw_data_dir / "ntsb"
         self.ntsb_dir.mkdir(parents=True, exist_ok=True)
         self.proxy_url = proxy_url
+        self._unmapped_event_terms: set[tuple[str, str]] = set()
 
     def fetch(
         self,
@@ -564,6 +565,8 @@ class NTSBIngestor(BaseIngestor):
                         adrep_phase=phase_code,
                         description=event.get("cm_tier1Name"),
                     )
+                elif raw_phase:
+                    self._report_unmapped_term("flight phase", raw_phase)
 
                 raw_occ = str(event.get("cicttEventSOEGroup", "")).lower().strip()
                 if raw_occ in CAROL_CICTT_MAPPING:
@@ -572,6 +575,8 @@ class NTSBIngestor(BaseIngestor):
                         cictt_code=cictt_code,
                         description=event.get("cm_tier2Name"),
                     )
+                elif raw_occ:
+                    self._report_unmapped_term("occurrence", raw_occ)
 
         # Also support pre-annotated occurrence_categories / flight_phases in curated records
         for code_str in record.get("occurrence_categories", []):
@@ -579,16 +584,22 @@ class NTSBIngestor(BaseIngestor):
                 cictt_code = CICTTCode(code_str)
                 occurrences[cictt_code] = OccurrenceCategory(cictt_code=cictt_code)
             except ValueError:
-                pass
+                self._report_unmapped_term("occurrence code", code_str)
 
         for phase_str in record.get("flight_phases", []):
             try:
                 phase_code = FlightPhaseCode(phase_str)
                 phases[phase_code] = FlightPhase(adrep_phase=phase_code)
             except ValueError:
-                pass
+                self._report_unmapped_term("flight phase code", phase_str)
 
         return list(phases.values()), list(occurrences.values())
+
+    def _report_unmapped_term(self, field: str, value: str) -> None:
+        key = (field, value)
+        if key not in self._unmapped_event_terms:
+            self._unmapped_event_terms.add(key)
+            logger.warning("Unmapped NTSB %s: %s", field, value)
 
     @staticmethod
     def _clean_text(value: Any) -> str:

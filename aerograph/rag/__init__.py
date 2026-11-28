@@ -1,17 +1,5 @@
-"""Graph-RAG retriever, query engine, and baseline RAG."""
+"""Evidence-gated graph retrieval and a text-only baseline."""
 
-from aerograph.rag.engine import (
-    GraphRAGEngine,
-    HybridRetriever,
-    NaiveVectorRAG,
-    RAGResponse,
-    RetrievedContext,
-)
+from aerograph.rag.engine import GraphRAGEngine, NaiveVectorRAG, RAGResponse
 
-__all__ = [
-    "GraphRAGEngine",
-    "HybridRetriever",
-    "NaiveVectorRAG",
-    "RAGResponse",
-    "RetrievedContext",
-]
+__all__ = ["GraphRAGEngine", "NaiveVectorRAG", "RAGResponse"]

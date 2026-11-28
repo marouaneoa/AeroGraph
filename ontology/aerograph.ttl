@@ -19,7 +19,7 @@
     """ ;
     dcterms:creator "AeroGraph Project" ;
     dcterms:license <https://opensource.org/licenses/MIT> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 # =============================================================================
 # Core Classes
@@ -245,6 +245,12 @@
     rdfs:range :OccurrenceCategory ;
     rdfs:label "Precursor For" ;
     rdfs:comment "Cross-dataset link: ASRS near-miss as precursor for NTSB occurrence type." .
+
+:related_report a owl:ObjectProperty ;
+    rdfs:domain :IncidentReport ;
+    rdfs:range :Investigation ;
+    rdfs:label "Related Report" ;
+    rdfs:comment "A similarity association between an ASRS report and an NTSB investigation." .
 
 :supported_by a owl:ObjectProperty ;
     rdfs:domain :Claim ;

@@ -1,6 +1,6 @@
 """Neo4j and local knowledge graph operations."""
 
-from aerograph.graph.client import GraphClient, GraphIngestor
+from aerograph.graph.client import GraphClient
 from aerograph.graph.linker import CrossDatasetLink, CrossDatasetLinker
 from aerograph.graph.store import (
     DEFAULT_GRAPH_PATH,
@@ -16,7 +16,6 @@ __all__ = [
     "CrossDatasetLink",
     "CrossDatasetLinker",
     "GraphClient",
-    "GraphIngestor",
     "GraphStore",
     "LocalGraphStore",
     "Neo4jGraphStore",

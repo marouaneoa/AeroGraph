@@ -1,4 +1,4 @@
-"""Cross-dataset causal linker connecting NASA ASRS near-misses to NTSB accidents.
+"""Cross-dataset similarity linking for NASA ASRS reports and NTSB investigations.
 
 Links near-miss IncidentReports (ASRS) to NTSB OccurrenceCategories and
 Investigation chains using shared HFACS signatures, flight phases, CICTT
@@ -13,7 +13,7 @@ from typing import Any
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from aerograph.models.domain import CausalTriple, ExtractionResult
+from aerograph.models.domain import ExtractionResult
 from aerograph.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -21,7 +21,7 @@ logger = get_logger(__name__)
 
 @dataclass
 class CrossDatasetLink:
-    """A validated precursor link between an ASRS report and NTSB occurrences."""
+    """A similarity candidate between ASRS reports and NTSB investigations."""
 
     asrs_acn: str
     target_cictt_code: str
@@ -46,7 +46,7 @@ class CrossDatasetLink:
 
 
 class CrossDatasetLinker:
-    """Computes cross-dataset PRECURSOR_FOR links between ASRS and NTSB."""
+    """Computes cross-dataset similarity candidates."""
 
     def __init__(self, min_score: float = 0.25) -> None:
         self.min_score = min_score
@@ -56,7 +56,7 @@ class CrossDatasetLinker:
         asrs_results: list[ExtractionResult],
         ntsb_results: list[ExtractionResult],
     ) -> list[CrossDatasetLink]:
-        """Find causal precursor links from ASRS reports to NTSB occurrence chains."""
+        """Find related NTSB cases for ASRS reports using text and taxonomy."""
         if not asrs_results or not ntsb_results:
             return []
 
@@ -152,7 +152,7 @@ class CrossDatasetLinker:
                 )
 
         logger.info(
-            f"Generated {len(links)} cross-dataset PRECURSOR_FOR links across "
+            f"Generated {len(links)} cross-dataset similarity candidates across "
             f"{len(asrs_results)} ASRS and {len(ntsb_results)} NTSB extractions"
         )
         return links
@@ -173,18 +173,3 @@ class CrossDatasetLinker:
         for factor in result.hfacs_factors:
             parts.append(factor.label)
         return " ".join(parts)
-
-    @staticmethod
-    def to_causal_triples(links: list[CrossDatasetLink]) -> list[CausalTriple]:
-        """Convert CrossDatasetLinks to CausalTriple instances."""
-        return [
-            CausalTriple(
-                subject_type="IncidentReport",
-                subject_id=lnk.asrs_acn,
-                predicate="PRECURSOR_FOR",
-                object_type="OccurrenceCategory",
-                object_id=lnk.target_cictt_code,
-                confidence=lnk.combined_score,
-            )
-            for lnk in links
-        ]

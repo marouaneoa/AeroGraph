@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Annotated
+
 import typer
 from rich.console import Console
 
@@ -19,6 +21,9 @@ def ingest(
     start_year: int = typer.Option(2010, help="Start year for NTSB data"),
     end_year: int = typer.Option(2025, help="End year for NTSB data"),
     batch_size: int = typer.Option(50, help="Batch size for processing"),
+    asrs_topic: Annotated[
+        list[str] | None, typer.Option("--asrs-topic", help="ASRS report-set topic, repeatable")
+    ] = None,
     fetch_remote: bool = typer.Option(
         False, "--fetch-remote", help="Fetch fresh records from remote NTSB/ASRS sources"
     ),
@@ -29,6 +34,8 @@ def ingest(
     console.print(f"[bold green]Starting ingestion from {source}...[/bold green]")
     console.print(f"  Year range: {start_year}-{end_year} (batch size: {batch_size})")
 
+    if source.lower() not in {"all", "ntsb", "asrs"} or start_year > end_year:
+        raise typer.BadParameter("Choose a valid source and ordered years.")
     sources = ["ntsb", "asrs"] if source.lower() == "all" else [source.lower()]
     pipeline = IngestionPipeline()
     result = pipeline.run(
@@ -37,6 +44,7 @@ def ingest(
         end_year=end_year,
         use_samples=True,
         fetch_remote=fetch_remote,
+        asrs_topics=(asrs_topic or ["rwy_incur", "mechanic", "upsets"]) if fetch_remote else None,
     )
 
     console.print(
@@ -51,83 +59,51 @@ def ingest(
 
 @app.command()
 def validate(
-    ontology_path: str = typer.Option("ontology/aerograph.ttl", help="Path to ontology file"),
-    shapes_path: str = typer.Option("ontology/shapes.shacl.ttl", help="Path to SHACL shapes file"),
+    ontology_path: str | None = typer.Option(None, help="Path to ontology file"),
+    shapes_path: str | None = typer.Option(None, help="Path to SHACL shapes file"),
 ) -> None:
     """Validate extracted aviation safety data against OWL & SHACL shapes."""
     from pathlib import Path
 
-    from aerograph.extraction.pipeline import ExtractionPipeline
-    from aerograph.ingestion.pipeline import IngestionPipeline
+    from aerograph.ingestion.corpus import release_extractions
     from aerograph.ontology.validator import OntologyManager
 
-    console.print(f"[bold green]Validating dataset against {shapes_path}...[/bold green]")
-    ontology_mgr = OntologyManager(
-        ontology_path=Path(ontology_path),
-        shapes_path=Path(shapes_path),
+    validator = OntologyManager(
+        ontology_path=Path(ontology_path) if ontology_path else None,
+        shapes_path=Path(shapes_path) if shapes_path else None,
     )
-    ing_res = IngestionPipeline().run(use_samples=True, fetch_remote=False)
-    ext = ExtractionPipeline(ontology_manager=ontology_mgr)
-
-    total, valid, rejected = 0, 0, 0
-    for bundle in ing_res.ntsb_bundles:
+    total, valid = 0, 0
+    for result in release_extractions(["ntsb", "asrs"], 2010, 2025):
         total += 1
-        rep = ext.extract_and_validate(ext.extract_from_ntsb_bundle(bundle))
-        if rep.validation_result.is_valid:
+        report = validator.validate_extraction_result(result)
+        if report.validation_result.is_valid and not report.rejected_count:
             valid += 1
-        rejected += rep.rejected_count
-
-    for bundle_asrs in ing_res.asrs_bundles:
-        total += 1
-        rep = ext.extract_and_validate(ext.extract_from_asrs_bundle(bundle_asrs))
-        if rep.validation_result.is_valid:
-            valid += 1
-        rejected += rep.rejected_count
-
-    console.print(
-        f"[bold cyan]Validation complete:[/bold cyan] {valid}/{total} records conformed "
-        f"({rejected} rejected items quarantined)."
-    )
+        else:
+            console.print(f"[red]Validation failed for {result.source_id}[/red]")
+    console.print(f"[bold cyan]{valid}/{total} records conformed.[/bold cyan]")
+    if valid != total or not total:
+        raise typer.Exit(code=1)
 
 
 @app.command("build-graph")
-def build_graph() -> None:
-    """Build and populate the Knowledge Graph (Neo4j if available, else local store)."""
-    from aerograph.extraction.pipeline import ExtractionPipeline
-    from aerograph.graph.client import GraphClient
-    from aerograph.graph.linker import CrossDatasetLinker
-    from aerograph.graph.store import Neo4jGraphStore, build_and_populate_local_graph
-    from aerograph.ingestion.pipeline import IngestionPipeline
-    from aerograph.models.domain import ExtractionResult
+def build_graph_command(
+    source: str = typer.Option("all", help="Build the verified ntsb, asrs, or all records"),
+    start_year: int = typer.Option(2010, help="First NTSB event year (inclusive)"),
+    end_year: int = typer.Option(2025, help="Last NTSB event year (inclusive)"),
+) -> None:
+    """Validate and replace the active graph with the selected portfolio corpus."""
+    from aerograph.graph.store import Neo4jGraphStore, build_graph, get_graph_store
 
-    client = GraphClient()
-    if client.verify_connectivity():
-        console.print("[bold green]Connected to Neo4j — populating graph...[/bold green]")
-        neo_store = Neo4jGraphStore(client)
-        neo_store.initialize()
-        ing = IngestionPipeline().run(use_samples=True, fetch_remote=False)
-        ext = ExtractionPipeline()
-        ntsb_ext: list[ExtractionResult] = []
-        asrs_ext: list[ExtractionResult] = []
-        for b in ing.ntsb_bundles:
-            rep = ext.extract_and_validate(ext.extract_from_ntsb_bundle(b))
-            if rep.validation_result.is_valid:
-                neo_store.ingest_extraction_result(rep.validated_result)
-                ntsb_ext.append(rep.validated_result)
-        for ba in ing.asrs_bundles:
-            rep = ext.extract_and_validate(ext.extract_from_asrs_bundle(ba))
-            if rep.validation_result.is_valid:
-                neo_store.ingest_extraction_result(rep.validated_result)
-                asrs_ext.append(rep.validated_result)
-        links = CrossDatasetLinker().link(asrs_ext, ntsb_ext)
-        neo_store.add_cross_dataset_links(links)
-        stats = neo_store.get_stats()
-        stats["cross_dataset_links"] = len(links)
-        client.close()
-    else:
-        console.print("[yellow]Neo4j unavailable — building local knowledge graph...[/yellow]")
-        _, stats = build_and_populate_local_graph()
-
+    try:
+        store = get_graph_store(load_local=False)
+        try:
+            _, stats = build_graph(store, source, start_year, end_year)
+        finally:
+            if isinstance(store, Neo4jGraphStore):
+                store.client.close()
+    except (ValueError, RuntimeError) as exc:
+        console.print(str(exc), markup=False)
+        raise typer.Exit(code=1) from exc
     console.print(f"[bold cyan]Graph built successfully:[/bold cyan] {stats}")
 
 
@@ -181,19 +157,45 @@ def query(
         console.print(f"[yellow]ABSTAINED:[/yellow] {resp.abstention_reason}")
         return
     console.print(f"[bold green]Answer (confidence={resp.confidence:.2f}):[/bold green]")
-    console.print(resp.answer)
+    console.print(resp.answer, markup=False)
+    for citation in resp.citations:
+        section = citation["section"]
+        console.print(
+            f"[{citation['source_id']}] {section} · {citation['source_url']}", markup=False
+        )
 
 
 @app.command()
-def benchmark() -> None:
-    """Run the 50-question Graph-RAG vs Naive Vector RAG evaluation benchmark."""
-    from aerograph.evaluation.benchmark import BenchmarkRunner
+def benchmark(
+    split: str = typer.Option("both", help="Evaluate dev, holdout, or both"),
+    json_output: bool = typer.Option(False, "--json", help="Print per-question results as JSON"),
+) -> None:
+    """Compare graph retrieval and TF-IDF on the pinned evaluation questions."""
+    import json
+
+    from aerograph.evaluation.benchmark import (
+        DEFAULT_BENCHMARK_PATH,
+        HOLDOUT_BENCHMARK_PATH,
+        BenchmarkRunner,
+    )
     from aerograph.graph.store import get_graph_store
 
+    paths = {"dev": DEFAULT_BENCHMARK_PATH, "holdout": HOLDOUT_BENCHMARK_PATH}
+    if split not in {"dev", "holdout", "both"}:
+        raise typer.BadParameter("Choose dev, holdout, or both.", param_hint="--split")
     store = get_graph_store(prefer_neo4j=False)
-    runner = BenchmarkRunner(store=store)
-    results = runner.run()
-    console.print(runner.format_markdown_table(results))
+    selected = paths if split == "both" else {split: paths[split]}
+    output = {}
+    for name, path in selected.items():
+        runner = BenchmarkRunner(store, path)
+        results = runner.run()
+        if json_output:
+            output[name] = {key: result.to_dict() for key, result in results.items()}
+        else:
+            console.print(f"\n{name.capitalize()} split", markup=False)
+            console.print(runner.format_markdown_table(results), markup=False, soft_wrap=True)
+    if json_output:
+        typer.echo(json.dumps(output, indent=2))
 
 
 if __name__ == "__main__":

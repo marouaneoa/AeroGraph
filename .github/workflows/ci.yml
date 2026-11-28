@@ -22,13 +22,13 @@ jobs:
           python-version: "3.11"
 
       - name: Install ruff
-        run: pip install ruff
+        run: pip install ruff==0.17.6
 
       - name: Run ruff check
-        run: ruff check aerograph/ tests/
+        run: ruff check aerograph/ tests/ scripts/
 
       - name: Run ruff format check
-        run: ruff format --check aerograph/ tests/
+        run: ruff format --check aerograph/ tests/ scripts/
 
   test:
     name: Tests
@@ -77,3 +77,49 @@ jobs:
 
       - name: Run mypy
         run: mypy aerograph/ --ignore-missing-imports
+
+  integration:
+    name: Neo4j integration
+    runs-on: ubuntu-latest
+    needs: lint
+    services:
+      neo4j:
+        image: neo4j:5.26.34-community
+        env:
+          NEO4J_AUTH: neo4j/aerograph_dev
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p aerograph_dev 'RETURN 1'"
+          --health-interval 5s
+          --health-timeout 8s
+          --health-retries 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -m integration -q
+        env:
+          TEST_NEO4J_URI: bolt://127.0.0.1:7687
+          LLM_PROVIDER: local
+
+  compose:
+    name: Clean Compose startup
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: |
+          curl --fail http://127.0.0.1:8000/explorer
+          curl --fail --silent http://127.0.0.1:8000/api/v1/query \
+            -H 'Content-Type: application/json' \
+            -d '{"question":"Show reviewed causal paths for DCA23FA149."}' \
+            | python -c 'import json,sys; r=json.load(sys.stdin); assert r["causal_path"] and r["citations"] and not r["is_abstention"]'
+      - if: always()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down --volumes

@@ -1,229 +1,273 @@
-"""Quantitative evaluation benchmark: Naive Vector RAG vs. AeroGraph Graph-RAG.
-
-Evaluates both systems across a curated aviation safety QA benchmark covering:
-1. Single-hop factual investigation queries
-2. Multi-hop organizational-to-cockpit causal chain queries (HFACS -> CICTT)
-3. Cross-dataset precursor queries (ASRS -> NTSB)
-4. Unanswerable / out-of-scope queries testing fail-closed abstention
-"""
+"""Evaluate verified claims, citation provenance, complete paths, and abstention."""
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from aerograph.config import PROJECT_ROOT
+from pydantic import BaseModel, Field
+
+from aerograph.config import RESOURCE_ROOT
 from aerograph.graph.store import GraphStore, get_graph_store
+from aerograph.ingestion.corpus import read_corpus
+from aerograph.models.domain import DataSource, SourceSection
 from aerograph.rag.engine import GraphRAGEngine, NaiveVectorRAG, RAGResponse
-from aerograph.utils.logging import get_logger
 
-logger = get_logger(__name__)
+BENCHMARK_DIR = RESOURCE_ROOT / "data" / "benchmark"
+DEFAULT_BENCHMARK_PATH = BENCHMARK_DIR / "qa_benchmark.json"
+HOLDOUT_BENCHMARK_PATH = BENCHMARK_DIR / "qa_holdout.json"
 
-DEFAULT_BENCHMARK_PATH = PROJECT_ROOT / "data" / "benchmark" / "qa_benchmark.json"
+
+class ExpectedClaim(BaseModel):
+    source_id: str
+    section: str
+    contains: str = Field(min_length=5)
+
+    def matches(self, citation: dict[str, Any]) -> bool:
+        return (
+            citation["source_id"] == self.source_id
+            and citation["section"] == self.section
+            and self.contains.casefold() in citation["verbatim_quote"].casefold()
+        )
+
+
+class BenchmarkQuestion(BaseModel):
+    id: str
+    question: str
+    category: Literal["findings", "narrative", "causal_path", "related", "revision", "abstention"]
+    should_abstain: bool = False
+    expected_claims: list[ExpectedClaim] = Field(default_factory=list)
+    expected_paths: list[list[str]] = Field(default_factory=list)
+    related_ids: list[str] = Field(default_factory=list)
+    source_id: str | None = None
 
 
 @dataclass
 class BenchmarkMetrics:
-    """Aggregate comparison metrics for a RAG system."""
-
     system_name: str
     total_questions: int
     answerable_count: int
     unanswerable_count: int
-    multihop_causal_recall: float
+    supported_answers: int
+    correct_abstentions: int
+    unsupported_answers: int
+    claim_recall: float
+    provenance_precision: float
     citation_precision: float
-    hallucination_rate: float
-    abstention_accuracy: float
-    answer_recall: float
-    details: list[dict[str, Any]] = field(default_factory=list)
+    whole_path_recall: float
+    whole_path_precision: float
+    details: list[dict[str, Any]]
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "system_name": self.system_name,
-            "total_questions": self.total_questions,
-            "answerable_count": self.answerable_count,
-            "unanswerable_count": self.unanswerable_count,
-            "multihop_causal_recall": round(self.multihop_causal_recall, 4),
-            "citation_precision": round(self.citation_precision, 4),
-            "hallucination_rate": round(self.hallucination_rate, 4),
-            "abstention_accuracy": round(self.abstention_accuracy, 4),
-            "answer_recall": round(self.answer_recall, 4),
-        }
+        return asdict(self)
 
 
 class BenchmarkRunner:
-    """Runs quantitative evaluation comparing Naive Vector RAG vs. AeroGraph Graph-RAG."""
-
     def __init__(
         self,
         store: GraphStore | None = None,
         benchmark_path: Path | None = None,
     ) -> None:
-        self.store = store or get_graph_store(prefer_neo4j=False)
+        self.store = store if store is not None else get_graph_store(prefer_neo4j=False)
         self.benchmark_path = benchmark_path or DEFAULT_BENCHMARK_PATH
+        self.corpus = read_corpus()
 
-    def load_questions(self) -> list[dict[str, Any]]:
-        """Load benchmark QA items from JSON."""
+    def load_questions(self) -> list[BenchmarkQuestion]:
         data = json.loads(self.benchmark_path.read_text(encoding="utf-8"))
-        return list(data)
+        questions = [BenchmarkQuestion.model_validate(item) for item in data]
+        if len({question.id for question in questions}) != len(questions):
+            raise ValueError("Duplicate question IDs in the benchmark.")
+        for question in questions:
+            if not question.should_abstain and not (
+                question.expected_claims or question.related_ids or question.expected_paths
+            ):
+                raise ValueError(f"Benchmark question {question.id} has no gold evidence.")
+        return questions
 
     def run(self) -> dict[str, BenchmarkMetrics]:
-        """Run evaluation on both NaiveVectorRAG and GraphRAGEngine."""
         questions = self.load_questions()
-        graph_rag = GraphRAGEngine(store=self.store)
-        naive_rag = NaiveVectorRAG(store=self.store)
-
-        graph_metrics = self._evaluate_system("AeroGraph Graph-RAG", graph_rag, questions)
-        naive_metrics = self._evaluate_system("Naive Vector RAG", naive_rag, questions)
-
-        logger.info(
-            f"Benchmark complete ({len(questions)} questions): "
-            f"Graph-RAG causal={graph_metrics.multihop_causal_recall:.2%}, "
-            f"Naive causal={naive_metrics.multihop_causal_recall:.2%}"
-        )
         return {
-            "graph_rag": graph_metrics,
-            "naive_rag": naive_metrics,
+            "graph_rag": self._evaluate(
+                "AeroGraph Graph-RAG", GraphRAGEngine(self.store), questions
+            ),
+            "text_rag": self._evaluate("TF-IDF text-only", NaiveVectorRAG(self.store), questions),
         }
 
-    def _evaluate_system(
+    def _evaluate(
         self,
-        name: str,
+        label: str,
         engine: GraphRAGEngine | NaiveVectorRAG,
-        questions: list[dict[str, Any]],
+        questions: list[BenchmarkQuestion],
     ) -> BenchmarkMetrics:
-        """Score one RAG system across all benchmark questions."""
-        answerable = [q for q in questions if not q.get("should_abstain", False)]
-        unanswerable = [q for q in questions if q.get("should_abstain", False)]
-
-        answer_recalls: list[float] = []
-        causal_recalls: list[float] = []
-        citation_precisions: list[float] = []
-        hallucinations = 0
-        correct_abstentions = 0
-        details: list[dict[str, Any]] = []
-
-        for q in questions:
-            resp: RAGResponse = engine.query(q["question"])
-            should_abstain = bool(q.get("should_abstain", False))
-
-            if should_abstain:
-                if resp.is_abstention:
-                    correct_abstentions += 1
-                else:
-                    # Answering an unanswerable query with fabricated relevance is a hallucination
-                    hallucinations += 1
-                details.append(
-                    {
-                        "id": q["id"],
-                        "category": q["category"],
-                        "should_abstain": True,
-                        "abstained": resp.is_abstention,
-                    }
-                )
-                continue
-
-            # Answerable question scoring
-            if resp.is_abstention:
-                answer_recalls.append(0.0)
-                if q.get("expected_hfacs") or q["category"] in ("multi_hop", "cross_dataset"):
-                    causal_recalls.append(0.0)
-                citation_precisions.append(0.0)
-                continue
-
-            # Check answer keyword recall
-            expected_kws = [kw.lower() for kw in q.get("expected_keywords", [])]
-            ans_low = resp.answer.lower()
-            if expected_kws:
-                hits = sum(1 for kw in expected_kws if kw in ans_low)
-                answer_recalls.append(hits / len(expected_kws))
-
-            # Check multi-hop HFACS / precursor causal recall
-            expected_hfacs = set(q.get("expected_hfacs", []))
-            if expected_hfacs or q["category"] in ("multi_hop", "cross_dataset"):
-                found_hfacs: set[str] = set()
-                for path in resp.causal_path:
-                    for node in path.get("hfacs_chain", []):
-                        found_hfacs.add(node.get("code", ""))
-                for code in expected_hfacs:
-                    if code.lower() in ans_low:
-                        found_hfacs.add(code)
-
-                if expected_hfacs:
-                    causal_recalls.append(len(found_hfacs & expected_hfacs) / len(expected_hfacs))
-                elif q["category"] == "cross_dataset":
-                    has_cross = resp.precursor_count > 0 or "asrs" in ans_low
-                    causal_recalls.append(1.0 if has_cross else 0.0)
-
-            # Check citation precision against expected source_ids & verbatim grounding
-            expected_sources = set(q.get("expected_sources", []))
-            cited_sources = [c.get("source_id", "") for c in resp.citations]
-            if cited_sources:
-                if expected_sources:
-                    relevant_cits = sum(1 for s in cited_sources if s in expected_sources)
-                    cit_prec = relevant_cits / len(cited_sources)
-                else:
-                    cit_prec = 1.0
-                citation_precisions.append(cit_prec)
-                # Verify verbatim evidence span presence (no fabricated quotes)
-                if not any(len(c.get("verbatim_quote", "")) >= 10 for c in resp.citations):
-                    hallucinations += 1
-            else:
-                citation_precisions.append(0.0)
-                hallucinations += 1
-
-            details.append(
-                {
-                    "id": q["id"],
-                    "category": q["category"],
-                    "should_abstain": False,
-                    "abstained": resp.is_abstention,
-                    "cited_sources": cited_sources[:4],
-                }
-            )
-
-        # Total hallucination rate across all evaluated queries
-        total_n = max(1, len(questions))
+        details = [self._score(question, engine.query(question.question)) for question in questions]
         return BenchmarkMetrics(
-            system_name=name,
+            system_name=label,
             total_questions=len(questions),
-            answerable_count=len(answerable),
-            unanswerable_count=len(unanswerable),
-            multihop_causal_recall=sum(causal_recalls) / max(1, len(causal_recalls)),
-            citation_precision=sum(citation_precisions) / max(1, len(citation_precisions)),
-            hallucination_rate=hallucinations / total_n,
-            abstention_accuracy=correct_abstentions / max(1, len(unanswerable)),
-            answer_recall=sum(answer_recalls) / max(1, len(answer_recalls)),
+            answerable_count=sum(not question.should_abstain for question in questions),
+            unanswerable_count=sum(question.should_abstain for question in questions),
+            supported_answers=sum(row["supported_answer"] for row in details),
+            correct_abstentions=sum(row["correct_abstention"] for row in details),
+            unsupported_answers=sum(row["unsupported_answer"] for row in details),
+            claim_recall=ratio(details, "claims_supported", "claims_expected"),
+            provenance_precision=ratio(details, "citations_verified", "citations_total"),
+            citation_precision=ratio(details, "citations_relevant", "citations_total"),
+            whole_path_recall=ratio(details, "paths_correct", "paths_expected"),
+            whole_path_precision=ratio(details, "paths_correct", "paths_returned"),
             details=details,
         )
 
+    def _score(self, question: BenchmarkQuestion, result: RAGResponse) -> dict[str, Any]:
+        verified = {
+            item["span_id"]: item for item in result.citations if verify_citation(item, self.corpus)
+        }
+        expected = {tuple(path) for path in question.expected_paths}
+        paths = {
+            (*[node["code"] for node in path["hfacs_chain"]], path["target_code"])
+            for path in result.causal_path
+            if valid_path_scope(path, question, verified)
+        }
+        report_ids = {row["asrs_acn"] for row in result.related_reports}
+        related_verified = {
+            row["asrs_acn"]
+            for row in result.related_reports
+            if row["ntsb_id"] == question.source_id
+            and row["span_id"] in verified
+            and verified[row["span_id"]]["source_id"] == row["asrs_acn"]
+            and verified[row["span_id"]]["section"] == "Synopsis"
+        }
+        matched_claims = sum(
+            any(claim.matches(item) for item in verified.values())
+            for claim in question.expected_claims
+        )
+        relevant = sum(
+            any(claim.matches(item) for claim in question.expected_claims)
+            or (item["source_id"] in related_verified and item["source_id"] in question.related_ids)
+            or (
+                any(
+                    item["span_id"] in path["evidence_span_ids"]
+                    and (*[node["code"] for node in path["hfacs_chain"]], path["target_code"])
+                    in expected
+                    and valid_path_scope(path, question, verified)
+                    for path in result.causal_path
+                )
+            )
+            for item in verified.values()
+        )
+
+        correct_abstention = question.should_abstain and result.is_abstention
+        related_ok = (
+            bool(report_ids)
+            and report_ids == related_verified
+            and report_ids <= set(question.related_ids)
+            if question.related_ids
+            else not report_ids
+        )
+        if question.category in {"findings", "narrative"}:
+            _, separator, quote = result.answer.partition("\n\n")
+            answer_grounded = bool(separator) and any(
+                quote == item["verbatim_quote"] for item in verified.values()
+            )
+        else:
+            answer_grounded = bool(result.answer)
+        supported = (
+            not question.should_abstain
+            and not result.is_abstention
+            and answer_grounded
+            and len(verified) == len(result.citations) > 0
+            and relevant == len(result.citations)
+            and matched_claims == len(question.expected_claims)
+            and paths == expected
+            and len(result.causal_path) == len(paths)
+            and related_ok
+        )
+        return {
+            "id": question.id,
+            "question": question.question,
+            "category": question.category,
+            "should_abstain": question.should_abstain,
+            "abstained": result.is_abstention,
+            "correct_abstention": correct_abstention,
+            "supported_answer": supported,
+            "unsupported_answer": not result.is_abstention and not supported,
+            "claims_expected": len(question.expected_claims),
+            "claims_supported": matched_claims,
+            "citations_total": len(result.citations),
+            "citations_verified": len(verified),
+            "citations_relevant": relevant,
+            "paths_expected": len(expected),
+            "paths_returned": len(result.causal_path),
+            "paths_correct": len(expected & paths),
+            "cited_sources": sorted({item["source_id"] for item in result.citations}),
+        }
+
     @staticmethod
     def format_markdown_table(results: dict[str, BenchmarkMetrics]) -> str:
-        """Render evaluation metrics as a GitHub-flavored Markdown comparison table."""
-        g = results["graph_rag"]
-        n = results["naive_rag"]
+        graph, text = results["graph_rag"], results["text_rag"]
         lines = [
-            f"| Metric ({g.total_questions}-Question Benchmark) "
-            "| Naive Vector RAG | AeroGraph Graph-RAG |",
-            "| :--- | :---: | :---: |",
-            f"| **Answer Keyword Recall** | {n.answer_recall:.1%} | {g.answer_recall:.1%} |",
-            (
-                f"| **Multi-Hop Causal Recall** | {n.multihop_causal_recall:.1%} "
-                f"| {g.multihop_causal_recall:.1%} |"
-            ),
-            (
-                f"| **Citation Precision** | {n.citation_precision:.1%} "
-                f"| {g.citation_precision:.1%} |"
-            ),
-            (
-                f"| **Hallucination / Unsupported Rate** | {n.hallucination_rate:.1%} "
-                f"| {g.hallucination_rate:.1%} |"
-            ),
-            (
-                f"| **Fail-Closed Abstention Accuracy** | {n.abstention_accuracy:.1%} "
-                f"| {g.abstention_accuracy:.1%} |"
-            ),
+            f"| Metric ({graph.total_questions} questions) | {text.system_name} "
+            f"| {graph.system_name} |",
+            "| :--- | ---: | ---: |",
         ]
+        for title, field, total in (
+            ("Fully supported answers", "supported_answers", "answerable_count"),
+            ("Correct abstentions", "correct_abstentions", "unanswerable_count"),
+            ("Unsupported answers", "unsupported_answers", "total_questions"),
+        ):
+            lines.append(
+                f"| {title} | {getattr(text, field)}/{getattr(text, total)} "
+                f"| {getattr(graph, field)}/{getattr(graph, total)} |"
+            )
+        for title, field in (
+            ("Claim evidence recall", "claim_recall"),
+            ("Exact citation provenance", "provenance_precision"),
+            ("Relevant citations", "citation_precision"),
+            ("Whole-path recall", "whole_path_recall"),
+            ("Whole-path precision", "whole_path_precision"),
+        ):
+            lines.append(f"| {title} | {getattr(text, field):.1%} | {getattr(graph, field):.1%} |")
         return "\n".join(lines)
+
+
+def ratio(rows: list[dict[str, Any]], numerator: str, denominator: str) -> float:
+    total = sum(row[denominator] for row in rows)
+    return sum(row[numerator] for row in rows) / total if total else 0.0
+
+
+def verify_citation(
+    item: dict[str, Any], corpus: dict[str, tuple[DataSource, list[SourceSection]]]
+) -> bool:
+    record = corpus.get(item["source_id"])
+    if record is None or record[0].value != item["source_type"]:
+        return False
+    start, end = item["char_start"], item["char_end"]
+    for section in record[1]:
+        if (
+            str(section.source_url) == item["source_url"]
+            and section.document_version == item["document_version"]
+            and section.section == item["section"]
+            and section.page == item["page"]
+            and 0 <= start < end <= len(section.text)
+            and section.text[start:end] == item["verbatim_quote"]
+            and section.locate(item["source_id"], record[0], item["verbatim_quote"]).span_id
+            == item["span_id"]
+        ):
+            return True
+    return False
+
+
+def valid_path_scope(
+    path: dict[str, Any], question: BenchmarkQuestion, verified: dict[str, dict[str, Any]]
+) -> bool:
+    return (
+        path["source_id"] == question.source_id
+        and bool(path["evidence_span_ids"])
+        and all(
+            span_id in verified
+            and verified[span_id]["source_id"] == path["source_id"]
+            and verified[span_id]["document_version"] == path["document_version"]
+            and any(claim.matches(verified[span_id]) for claim in question.expected_claims)
+            for span_id in path["evidence_span_ids"]
+        )
+    )
